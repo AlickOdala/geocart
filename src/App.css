@@ -1,0 +1,15 @@
+.dbg{
+  border: 1px solid #808080 !important;
+}
+.red {
+  border-color: red !important;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+  box-sizing: border-box;
+  position: relative;
+}

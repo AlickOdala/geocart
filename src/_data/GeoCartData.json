@@ -1,0 +1,205 @@
+{
+  "site": "GeoCart Spatial Solutions",
+  "welcome": {
+    "heading": "Turning Spatial Data Into Ready-Maps.",
+    "subhead": ", helps Researchers, NGOs and Organizations transform complex geospatial data into clear, publication-ready maps."
+  },
+  "pages": {
+    "about": {
+      "title": "About GeoCart Spatial Solutions",
+      "description": "GeoCart Spatial Solutions is a geospatial analysis and cartography partner based in Malawi. We turn complex spatial data into clear, decision-ready maps that meet international publication standards.",
+      "audience": [
+        "Researchers",
+        "NGOs",
+        "Gvt-linked programmes",
+        "Private sector teams"
+      ],
+      "offerings": ["Geospatial analysis", "Map production", "GIS training"]
+    },
+    "goals": {
+      "overall_goal": "make high-quality geospatial analysis and mapping accessible to support better reseach, planning, and decisions.",
+      "ambition": "become a leading geospatial data analysis firm in Malawi and globally.",
+      "objectives": [
+        "Deliver reliable spatial insight",
+        "Set a high standard in cartography",
+        "Build local GIS capacity",
+        "Support research and development",
+        "Promote data-driven decision-making",
+        "Grow as a trusted partner",
+        "Become a leading geospatial analysis firm"
+      ]
+    },
+    "services": {
+      "geospatial_analysis": [
+        "Spatial data processing and management",
+        "Field data integration",
+        "Spatial pattern and hotspot analysis",
+        "Site suitability and land-use analysis",
+        "Remote sensing and image analysis",
+        "Watershed and terrain analysis",
+        "Proximity and accessibility analysis",
+        "Spatial support for research"
+      ],
+      "cartography": "Design clear, accurate and visually engaging maps for reports, publications, proposals and presentations.",
+      "gis_training": "Structured courses and workshops tailored to participants' background and tools.",
+      "individual_coaching": "One-on-one coaching shaped around specific needs and projects."
+    },
+    "our_work": [
+      {
+        "title": "Introduction to GIS and QGIS: Free Beginner's Course",
+        "date": "September 2026",
+        "details": "Five-day online course for 89 participants, covering data loading, styling maps, basic spatial analysis, and producing professional maps."
+      },
+      {
+        "title": "Individualised Training: Applied Spatial Analysis for Nutrition and Food Security Research",
+        "details": "24.5-hour one-on-one training programme covering GIS fundamentals, survey data integration, proximity analysis, network analysis, and trade mapping."
+      },
+      {
+        "title": "Study Area Maps for Researchers",
+        "details": "Produced over 25 publication-ready study area maps for theses, articles, and technical reports."
+      }
+    ],
+    "why_choose_us": [
+      "Publication-standard maps",
+      "Research-informed expertise",
+      "Strong field-to-map workflow",
+      "Local knowledge, global standards",
+      "Skills that stay with you",
+      "Tailored to your needs",
+      "Clear communication and reliable delivery"
+    ],
+    "team": [
+      {
+        "name": "Gabriel Ngwira",
+        "role": "Managing Director and Lead Geospatial Analyst",
+        "skills": ["Geospatial analysis", "Cartography", "GIS training"],
+        "education": "B.Sc. in Aquaculture and Fisheries Science (LUANAR)",
+        "experience": "Produced 25+ study area maps, aquaculture site suitability analysis, multiple GIS trainings and consultancy assignments."
+      },
+      {
+        "name": "Samuel Lymon",
+        "role": "Operations and Marketing Coordinator, Geospatial Analyst",
+        "skills": [
+          "Weighted overlay analysis",
+          "Remote sensing",
+          "Land use classification"
+        ],
+        "education": "B.Sc. in Aquaculture and Fisheries Science (LUANAR)",
+        "experience": "Coordinates workflows and market outreach, applies QGIS for environmental mapping and climate-smart insights."
+      },
+      {
+        "name": "Tikondwere Chilinde",
+        "role": "Treasurer and Geospatial Analyst",
+        "skills": [
+          "GIS",
+          "Remote sensing",
+          "Spatial data analysis",
+          "GPS mapping",
+          "Cartography"
+        ],
+        "education": [
+          "B.Sc. in Natural Resources Management (Land and Water), LUANAR",
+          "M.Sc. in Disaster Risk Management (ongoing), Malawi University of Science and Technology (MUST)"
+        ],
+        "experience": "Applies GIS and cartographic techniques to environmental management, land and water resources, climate change adaptation, disaster risk reduction, and community development. Supports field data collection, spatial analysis, and research projects for evidence-based planning.",
+        "contribution": "As Treasurer, ensures financial stewardship and sustainability of GeoCart Spatial Solutions, supporting long-term strategic development.",
+        "interests": [
+          "GIS applications",
+          "Disaster risk reduction",
+          "Climate resilience",
+          "Environmental sustainability",
+          "Capacity building through research and training"
+        ]
+      }
+    ],
+    "contacts": [
+      {
+        "name": "Email",
+        "link": "emailto :geocartspatialsolutions@gmail.com",
+        "contact": "geocartspatialsolutions@gmail.com"
+      },
+      {
+        "name": "WhatsApp",
+        "link": "https://wame/265991607629",
+        "contact": "+265 991 607 629"
+      },
+      {
+        "name": "Call",
+        "link": "tel:+265882968479",
+        "contact": "+265 882 968 479"
+      }
+    ],
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "hero_banner": {
+        "title": "Frequently Asked Questions",
+        "sub_text": "Find quick answers to common questions about our services, training, and support.",
+        "background": "subtle question-mark or map overlay"
+      },
+      "search_bar": {
+        "placeholder": "Search FAQs...",
+        "purpose": "Helps users quickly locate answers"
+      },
+      "accordion_sections": [
+        {
+          "category": "Services",
+          "questions": [
+            {
+              "question": "What types of geospatial analysis do you offer?",
+              "answer": "Spatial data processing, hotspot analysis, site suitability, remote sensing, terrain analysis."
+            },
+            {
+              "question": "Do you provide cartography for publications?",
+              "answer": "Yes, we design maps that meet international publication standards."
+            }
+          ]
+        },
+        {
+          "category": "Training",
+          "icon": "🎓",
+          "questions": [
+            {
+              "question": "What GIS training courses are available?",
+              "answer": "Beginner workshops, applied analysis, and tailored institutional training."
+            },
+            {
+              "question": "Can I request one-on-one coaching?",
+              "answer": "Yes, we offer personalized coaching for researchers and professionals."
+            }
+          ]
+        },
+        {
+          "category": "Support",
+          "questions": [
+            {
+              "question": "How do I get technical support?",
+              "answer": "Submit a support request via the Support page or email support@geocart.mw."
+            },
+            {
+              "question": "What is your response time?",
+              "answer": "Within 24 hours on weekdays."
+            }
+          ]
+        },
+        {
+          "category": "Account & Billing",
+
+          "questions": [
+            {
+              "question": "How do I request an invoice?",
+              "answer": "Contact our billing team via email or Support page."
+            },
+            {
+              "question": "Do you offer refunds for training courses?",
+              "answer": "Refunds are available if cancellation is made within 7 days before course start."
+            }
+          ]
+        }
+      ],
+      "helpful_links": ["Support Center", "Policy", "Terms", "Contact Us"],
+      "call_to_action": {
+        "label": "Submit a Question"
+      }
+    }
+  }
+}

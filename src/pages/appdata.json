@@ -1,0 +1,31 @@
+{
+  "project": "GeoCart Spatial Solutions",
+  "pages": {
+ 
+    "footer": {
+      "company_identity": {
+        "logo": "GeoCart Spatial Solutions",
+        "tagline": "Turning spatial data into decision-ready maps."
+      },
+      "quick_links": {
+        "Company": ["About", "Team", "Our Work"],
+        "Services": [
+          "Geospatial Analysis",
+          "Cartography",
+          "GIS Training",
+          "Coaching"
+        ],
+        "Support": ["FAQ", "Support", "Policy", "Terms"]
+      },
+      "contact": {
+        "email": "info@geocart.mw",
+        "phone": "+265 999 000 000",
+        "location": "Malawi"
+      },
+      "social_media": {
+        "platforms": ["LinkedIn", "Facebook", "YouTube"]
+      },
+      "legal": "© 2026 GeoCart Spatial Solutions. All rights reserved."
+    }
+  }
+}
