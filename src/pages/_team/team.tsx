@@ -24,9 +24,9 @@ const Team = ({ ads }: TeamProps) => {
   }, [bioParam]);
 
   const teamImg = [
-    { name: "Tikondwere Chilinde", img: "/team/tiko.jpg" },
-    { name: "Gabriel Ngwira", img: "/team/gab.jpg" },
-    { name: "Samuel Lymon", img: "/team/samu.jpg" },
+    { name: "Tikondwere Chilinde", img: "/team/tiko.webp" },
+    { name: "Gabriel Ngwira", img: "/team/gab.webp" },
+    { name: "Samuel Lymon", img: "/team/samu.webp" },
   ];
 
   const cleaned = team.map((member) => {
@@ -38,7 +38,7 @@ const Team = ({ ads }: TeamProps) => {
   if (member && cleaned !== "") {
     return (
       <BioSection members={cleaned} memberIn={member} setMember={setMember} />
-    )
+    );
   } else {
     return (
       <>

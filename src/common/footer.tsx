@@ -36,17 +36,21 @@ type ListProps = {
   icon: React.ReactNode;
 };
 
+const menuIcon = {
+  fontSize:{xs:"1em", sm:"1.3em"}
+}
+
 const menu = [
-  { label: "Home", icon: <Home />, link: "/" },
-  { label: "Contacts", icon: <Call />, link: "contact" },
-  { label: "About", icon: <Info />, link: "about" },
-  { label: "Team", icon: <Groups />, link: "team" },
-  { label: "Services", link: "/service", icon: <Build /> },
-  { label: "Courses", link: "/course", icon: <School /> },
-  { label: "Support", link: "/support", icon: <SupportAgent /> },
-  { label: "Policy", link: "/policy", icon: <Policy /> },
-  { label: "Terms", link: "/terms", icon: <Gavel /> },
-  { label: "FAQ", link: "/faq", icon: <Help /> },
+  { label: "Home", icon: <Home sx={menuIcon}/>, link: "/" },
+  { label: "Contacts", icon: <Call sx={menuIcon}/>, link: "contact" },
+  { label: "About", icon: <Info sx={menuIcon}/>, link: "about" },
+  { label: "Team", icon: <Groups sx={menuIcon}/>, link: "team" },
+  { label: "Services", link: "/service", icon: <Build sx={menuIcon}/> },
+  { label: "Courses", link: "/course", icon: <School sx={menuIcon}/> },
+  { label: "Support", link: "/support", icon: <SupportAgent sx={menuIcon}/> },
+  { label: "Policy", link: "/policy", icon: <Policy sx={menuIcon}/> },
+  { label: "Terms", link: "/terms", icon: <Gavel sx={menuIcon}/> },
+  { label: "FAQ", link: "/faq", icon: <Help sx={menuIcon}/> },
 ];
 
 const size = {
@@ -97,7 +101,7 @@ const Footer = ({ dataset }: { dataset: any }) => {
                       sx={{ borderRadius: "unset", color: "white", pt: 0 }}
                     >
                       {item.icon}
-                      <IText fm={0.8}>{item.label}</IText>
+                      <IText fm={1.5} fx={0.6}>{item.label}</IText>
                     </IconButton>
                   </Box>
                 ))}

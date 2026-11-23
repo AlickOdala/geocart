@@ -25,7 +25,7 @@ const SnapService = () => {
     {
       label: "Geospatial Analysis",
       service: service[0],
-      img: "/sample/Malingunde.jpeg",
+      img: "/sample/Malingunde.webp",
       icon: <Insights sx={iconSize} />,
     },
     {

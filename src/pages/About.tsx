@@ -10,7 +10,6 @@ import {
 import { Box, Grid, Stack } from "@mui/material";
 import { useNavigate, useOutletContext } from "react-router-dom";
 
-
 import Purposecomp from "./_whyUs/purposecomp";
 
 interface AboutProps {
@@ -79,7 +78,7 @@ const About = ({ ads }: AboutProps) => {
               className=" flex-col justify-center gap-[5em] sm:pt-[8em] h-[60dvh] pt-[20%]"
               sx={{}}
             >
-              <IText style="title"  color="primary.light">
+              <IText style="title" color="primary.light">
                 {about.title}
               </IText>
               <Box className=" mt-[5em]">
@@ -103,19 +102,11 @@ const About = ({ ads }: AboutProps) => {
             <IText style="title" center>
               Who We Are
             </IText>
-            <IText
-              center
- 
-              sx={{ width: { sm: "80%" }, margin: "auto" }}
-            >
+            <IText center sx={{ width: { sm: "80%" }, margin: "auto" }}>
               {about.description}
             </IText>
             <Box className=" sm:mt-[8em]">
-              <IText
-                center
-                bold
-                sx={{ width: { sm: "80%" }, margin: "auto" }}
-              >
+              <IText center bold sx={{ width: { sm: "80%" }, margin: "auto" }}>
                 Our Audience
               </IText>
               <Stack
@@ -125,7 +116,7 @@ const About = ({ ads }: AboutProps) => {
               >
                 {listToAud.map((item, i) => (
                   <ICard
-                  key={i}
+                    key={i}
                     className="flex justify-center"
                     sx={{
                       aspectRatio: 1 / 1,
@@ -149,10 +140,10 @@ const About = ({ ads }: AboutProps) => {
           <ISection>
             <>
               <Box className="flex flex-col justify-evenly items-center">
-                <IText style="title"  center>
+                <IText style="title" center>
                   Our Goals & Mission
                 </IText>
-                <IText center  sx={{ width: { sm: "80%" }, mx: "10%" }}>
+                <IText center sx={{ width: { sm: "80%" }, mx: "10%" }}>
                   {goals.overall_goal}
                 </IText>
               </Box>
@@ -173,9 +164,7 @@ const About = ({ ads }: AboutProps) => {
                     {item.icon}
                   </Box>
                   <Box className="">
-                    <IText  className="w-fit">
-                      {item.label}
-                    </IText>
+                    <IText className="w-fit">{item.label}</IText>
                   </Box>
                 </Box>
               ))}
@@ -211,7 +200,7 @@ const SnapService = () => {
     {
       label: "Geospatial Analysis",
       service: service[0],
-      img: "/sample/Malingunde.jpeg",
+      img: "/sample/Malingunde.webp",
       icon: <Insights sx={iconSize} />,
     },
     {
@@ -303,15 +292,11 @@ const SnapService = () => {
                 </Box>
                 <Box>
                   {typeof service == "object" ? (
-                    service.slice(0, 2).map((item) => (
-                      <IText center>
-                        {item}{" "}
-                      </IText>
-                    ))
+                    service
+                      .slice(0, 2)
+                      .map((item) => <IText center>{item} </IText>)
                   ) : (
-                    <IText center>
-                      {service}
-                    </IText>
+                    <IText center>{service}</IText>
                   )}
                 </Box>
                 <Box className=" w-full relative overflow-hidden">

@@ -35,12 +35,12 @@ const AdsSection = ({ team }: AdsProps) => {
               <Grid size={{ xs: 12, sm: 4 }} className="">
                 <IProfile style="card" name={name} role={role} img={img} />
               </Grid>
-            )
+            );
           })}
         </Grid>
         <ICard>
           <>
-            <IText >Learn More About Our Team.</IText>
+            <IText>Learn More About Our Team.</IText>
             <ITextIcon onClick={() => navigate("/team")}>
               Explore More
             </ITextIcon>
@@ -48,9 +48,7 @@ const AdsSection = ({ team }: AdsProps) => {
         </ICard>
       </Box>
     </ISection>
-  )
+  );
 };
 
 export default AdsSection;
-
-

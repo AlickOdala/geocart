@@ -86,7 +86,7 @@ type BtnProps = ButtonProps & {
 
 type TectIconProps = IconButtonProps & {
   children: Elements;
-  color?: string;
+  textcolor?: string;
   bgcolor?: string;
   disableStyle?: boolean;
   sx?: any;
@@ -94,6 +94,7 @@ type TectIconProps = IconButtonProps & {
   className?: any;
   textSx?: any;
   onCLick?: () => void;
+  bolder?: boolean;
 };
 interface ImageProps {
   src?: string;
@@ -157,7 +158,7 @@ export const IText = ({
               ? { xs: `${fx * 1.3}em`, md: `${fm || fx * 3}em` }
               : caption
                 ? { xs: `${fx * 0.7}em`, md: `${fm || fx * 0.9}em` }
-                : { xs: `${fx}em`, md: `${fm || fx * 1.3}em` },
+                : { xs: `${fx}em`, md: `${fm || fx * 1.5}em` },
             lineHeight: title ? 1.1 : 1.3,
             letterSpacing: title ? "-0.02em" : "0.01em",
             fontWeight: bold ? "bold" : title ? "bold" : 400,
@@ -262,13 +263,12 @@ export const IButton = ({
 
 export const ITextIcon = ({
   children,
-  color,
+  textcolor,
   bgcolor,
   disableStyle,
   sx,
-  fx,
+  bolder,
   className,
-  textSx,
 
   ...props
 }: TectIconProps) => {
@@ -281,43 +281,36 @@ export const ITextIcon = ({
           width: "fit-content",
           border: "2px solid",
           px: "1em",
-          py: 0.5,
-          color: color || "white",
+          py: { xs: "0.2em", sm: 0.6 },
+          color: textcolor || "background.default",
           backdropFilter: "blur(5px)",
           position: "relative",
           isolation: "isolate",
           overflow: "hidden",
+          fontSize: { xs: "1.1rem", sm: "1.5rem" },
+          bgcolor: bgcolor || "primary.main",
           "&:hover": {
             bgcolor: "#0680b048 !important",
-          },
-          "&:before": {
-            content: '""',
-            position: "absolute",
-            opacity: 0.8,
-            bgcolor: bgcolor || "background.paper",
-            inset: 0,
           },
         },
         sx,
         disableStyle && {
           py: 1,
           px: 2,
-          borderColor: "unset",
+          borderColor: !bolder
+            ? "unset"
+            : textcolor == ""
+              ? "white"
+              : textcolor,
+          color: textcolor,
           width: "fit-content",
-          border: "unset",
+          border: bolder ? "solid" : "unset",
+          bgcolor: "transparent",
         },
       ]}
       className={`w-full items-left  ${className}`}
     >
-      <IText
-        fx={fx || 0.7}
-        bold={false}
-        className=" gap-[0.5em]"
-        color={color}
-        sx={textSx}
-      >
-        <>{children}</>
-      </IText>
+      {children}
     </IconButton>
   );
 };
@@ -354,7 +347,7 @@ export const ICard = ({
         {
           borderRadius: "2em",
           width: width,
-          bgcolor:"#1743747c",
+          bgcolor: "#1743747c",
           boxShadow: 3,
           flexFlow: direction,
         },
@@ -417,7 +410,7 @@ export const IImage = ({ src, disableClick }: ImageProps) => {
           },
         ]}
       >
-        <Image src={src} width="100%" />
+        <Image src={src || "./pcmap.webp"} width="100%" />
       </Box>
     </motion.div>
   );
@@ -428,11 +421,13 @@ export const IBgImage = ({
   width = "60%",
   img,
   children,
+  sx,
 }: {
   height?: string;
   width?: string;
   img?: string;
   children?: React.ReactNode;
+  sx?: any;
 }) => {
   return (
     <Box
@@ -446,7 +441,7 @@ export const IBgImage = ({
             content: '""',
             position: "absolute",
             zIndex: -1,
-            backgroundImage: `url(${img})`,
+            backgroundImage: `url(${img || "/pcmap.webp"})`,
             backgroundSize: "cover",
             backgroundRepeat: "no-repeat",
             opacity: 0.4,
@@ -471,6 +466,7 @@ export const IBgImage = ({
             },
           },
         },
+        sx,
       ]}
     >
       {children}
@@ -510,7 +506,7 @@ export const ISection = ({
     borderRadius: "2em 2em 0 0",
     flexFlow: "column",
     isolation: "isolate",
-    background:"linear-gradient(to top, transparent, #42697e2b)",
+    background: "linear-gradient(to top, transparent, #42697e2b)",
     "&::before": {
       content: '""',
       position: "absolute",
@@ -520,14 +516,14 @@ export const ISection = ({
       pointerEvents: "none",
     },
     pt: "3em",
-    px: disableGitter ? 0 :"1em",
+    px: disableGitter ? 0 : "1em",
   };
 
   const noStyle = {
-    background:"unset",
-    px: disableGitter ? "0" :"1em",
-    pt:"2em",
-  }
+    background: "unset",
+    px: disableGitter ? "0" : "1em",
+    pt: "2em",
+  };
 
   return (
     <motion.div
@@ -633,8 +629,45 @@ export const IProfile = ({
           justifyContent: "space-between",
         }}
       >
-        <>
-          <IText fx={1.5} fm={3.4} style="title" center>
+        <Box className="flex flex-col gap-[1em]">
+          <Box className="">
+            <IText fx={1.5} fm={3} style="title" center>
+              {name}
+            </IText>
+          </Box>
+          <Box className="">
+            <IImage src={img} />
+          </Box>
+          <Box className="">
+            <IText center fx={1.3}>
+              {role}
+            </IText>
+            <Stack
+              className="items-center  w-full rounded-[2em]"
+              direction="row"
+            >
+              {skills &&
+                skills.map((item: any, i: number) => (
+                  <ITextIcon disableStyle={!iconStyle} color={color} fx={1.2}>
+                    {item?.icon}
+                  </ITextIcon>
+                ))}
+            </Stack>
+            <ITextIcon
+              textcolor="primary.main"
+              onClick={() => navigate(`/team/${name}`)}
+              sx={{ mt: "1em" }}
+            >
+              View Bio
+            </ITextIcon>
+          </Box>
+        </Box>
+      </ICard>
+    );
+  }
+
+  /**
+   *  <IText fx={1.5} fm={3.4} style="title" center>
             {name}
           </IText>
 
@@ -649,7 +682,7 @@ export const IProfile = ({
                 </ITextIcon>
               ))}
           </Stack>
-          <IImage src={img} />
+          
 
           <ITextIcon
             onClick={() => navigate(`/team/${name}`)}
@@ -657,11 +690,7 @@ export const IProfile = ({
           >
             View Bio
           </ITextIcon>
-        </>
-      </ICard>
-    );
-  }
-
+   */
   return (
     <Box
       className=" gap-[1em] flex flow-col p-[1em] rounded-[2em]  my-[1em] "
@@ -963,39 +992,96 @@ export const IMenu = ({
 
 interface ItemsProps {
   list: string;
+  disableTyle?: boolean;
+  isTab?: boolean;
 }
 
-export const AdsCard = ({ list }: { list: ItemsProps }) => {
+export const AdsCard = ({ list, disableTyle }: ItemsProps) => {
   type listProps = {
     label: string;
     service: string;
     img: string;
   };
+
   return (
     <Grid container spacing={{ xs: "3em", sm: "3em" }}>
       {list.map((item: listProps) => {
         const { label, service, img } = item;
         return (
-          <Grid size={{ xs: 12, sm: 6 }}>
+          <Grid size={12}>
+            <Grid className="" size={12}>
+              <Box className=" flex gap-[2em] px-[1em] sm:px-[6em] py-[1em]">
+                <IText style="title">{label}</IText>
+                <Box className="flex items-center justify-center">
+                  {item.icon ?? ""}
+                </Box>
+              </Box>
+            </Grid>
             <ICard
               sx={{
                 mt: "0",
                 cursor: "pointer",
                 mx: { sm: "4em" },
-                minHeight: { xs: "80dvh", md: "85dvh" },
+                //minHeight: { xs: "80dvh", md: "85dvh" },
                 display: "flex",
                 justifyContent: "space-arround",
               }}
             >
               <>
+                <Grid
+                  className=""
+                  container
+                  spacing={4}
+                  direction={{ xs: "column-reverse", sm: "row" }}
+                >
+                  <Grid className="" size={{ xs: 12, sm: 4 }}>
+                    <IImage src={img} />
+                  </Grid>
+                  <Grid
+                    className="flex items-center align-center"
+                    size={{ xs: 12, sm: 8 }}
+                  >
+                    <Box className="w-full">
+                      {typeof service == "object" ? (
+                        service.slice(0, 3).map((item) => (
+                          <IText center smAlign="left" fm={2} fx={1.2}>
+                            {item}{" "}
+                          </IText>
+                        ))
+                      ) : (
+                        <IText center smAlign="left" fm={2} fx={1.2}>
+                          {service}
+                        </IText>
+                      )}
+                    </Box>
+                  </Grid>
+                </Grid>
+                <Box className="pt-[1em]">
+                  <ITextIcon bolder textcolor="white" disableStyle>
+                    Read More
+                  </ITextIcon>
+                </Box>
+              </>
+            </ICard>
+          </Grid>
+        );
+      })}
+    </Grid>
+  );
+};
+/**
+ *    <>
                 <Box>
                   <ITextIcon
                     sx={{
                       borderRadius: "50px",
                       height: "2em",
-                      bgcolor: "#174374",
+                      //bgcolor: "#174374",
+                      fontSize:disableTyle ? "2.5em" : "1.5em"
                     }}
-                    fx={0.8}
+                    disableStyle = {disableTyle}
+                    bgcolor={[disableTyle && "transparent"]}
+                    color= {[disableTyle && "white"]}
                     textSx={{ p: 0 }}
                   >
                     {label}
@@ -1021,10 +1107,4 @@ export const AdsCard = ({ list }: { list: ItemsProps }) => {
 
                 <IImage src={img} />
               </>
-            </ICard>
-          </Grid>
-        );
-      })}
-    </Grid>
-  );
-};
+ */
