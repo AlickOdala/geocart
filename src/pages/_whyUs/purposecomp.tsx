@@ -1,4 +1,4 @@
-import React from "react";
+;
 import {Box, Stack} from "@mui/material"
 import { ICard, IText, ITextIcon } from "../../iui/i-material";
 import { motion } from "framer-motion";

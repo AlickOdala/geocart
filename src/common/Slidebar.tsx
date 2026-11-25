@@ -10,18 +10,16 @@ import {
   useMediaQuery,
 } from "@mui/material";
 import {
-  ArrowBack,
   Build,
   Close,
   Gavel,
   Help,
-  NotificationAdd,
   NotificationImportant,
   Policy,
   School,
   SupportAgent,
 } from "@mui/icons-material";
-import React, { useState } from "react";
+import { useState, type Dispatch, type SetStateAction } from "react";
 import {
   ICard,
   IIcon,
@@ -31,14 +29,13 @@ import {
   ITextIcon,
 } from "../iui/i-material";
 
-
 type ListProps = {
-  id:number;
-  name:string;
-  link:string;
-  icon:React.ReactNode;
-}
-const top :ListProps = [
+  id: number;
+  name: string;
+  link: string;
+  icon: React.ReactNode;
+};
+const top: ListProps = [
   { id: 1, name: "Services", link: "/service", icon: <Build /> },
   { id: 2, name: "Courses", link: "/course", icon: <School /> },
   { id: 3, name: "Support", link: "/render/support", icon: <SupportAgent /> },
@@ -52,7 +49,7 @@ const Slidebar = ({
   setClose,
 }: {
   open?: boolean;
-  setClose?: () => void;
+  setClose: Dispatch<SetStateAction<boolean>>;
 }) => {
   const theme = useTheme();
   const xs = useMediaQuery(theme.breakpoints.only("xs"), { noSsr: true });
@@ -113,9 +110,7 @@ const Slidebar = ({
                   </ITextIcon>
                   <Box className=" items-center justify-center flex gap-4">
                     <School sx={{ fontSize: "8em" }} />
-                    <IText  bold>
-                      Online Class Sessions
-                    </IText>
+                    <IText bold>Online Class Sessions</IText>
                   </Box>
                 </>
               </ICard>
@@ -124,7 +119,7 @@ const Slidebar = ({
                 <IText bold className="pl-[1em] italic underline">
                   Up Next
                 </IText>
-                <ITextIcon  className="py-[1.5em] w-full">
+                <ITextIcon className="py-[1.5em] w-full">
                   Introduction to GIS
                 </ITextIcon>
               </Box>

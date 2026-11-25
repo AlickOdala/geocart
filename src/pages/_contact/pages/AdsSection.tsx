@@ -1,6 +1,5 @@
-import React from "react";
+;
 import {
-  ICard,
   IContactButton,
   IForm,
   ISection,
@@ -8,7 +7,7 @@ import {
   IBgImage,
 } from "../../../iui/i-material";
 import { Box } from "@mui/material";
-import { WhatsApp } from "@mui/icons-material";
+import type {FormImputProps} from "../../../iui/i-material"
 
 type contactsTypes = {
   name: string;
@@ -21,7 +20,7 @@ interface AdsProps {
 }
 
 const AdsSection = ({ contacts }: AdsProps) => {
-  const formInput = [
+  const formInput: FormImputProps = [
     {
       name: "name",
       placeholder: "Enter Your Full Name ",
@@ -87,7 +86,7 @@ const AdsSection = ({ contacts }: AdsProps) => {
                 You Can Contact Us Direct
               </IText>
               <Box className="items-center flex">
-                {contacts.map((item: contactsTypes, i: number) => {
+                {contacts.map((item: any, i: number) => {
                   const { icon, link, name } = item;
                   return (
                     <IContactButton i={i} url={link}>

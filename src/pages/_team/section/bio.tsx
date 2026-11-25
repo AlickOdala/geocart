@@ -1,4 +1,4 @@
-import React, { useState, type Dispatch, SetStateAction } from "react";
+import { useState, type Dispatch, SetStateAction } from "react";
 import { Box, Grid } from "@mui/material";
 import {
   IIcon,
@@ -40,7 +40,7 @@ const BioSection = ({ members, memberIn, setMember }: BioProps) => {
         </Box>
 
         <Box component={motion.div} className="pt-[2em]" layout>
-          <IText sx={{ height: "2em" }}  style="title">
+          <IText sx={{ height: "2em" }} style="title">
             Biography
           </IText>
           <Box
@@ -59,9 +59,7 @@ const BioSection = ({ members, memberIn, setMember }: BioProps) => {
                   >
                     <IImage src={img} />
                     <Box className="">
-                      <IText style="title">
-                        {name}
-                      </IText>
+                      <IText style="title">{name}</IText>
                     </Box>
                   </Box>
                 </Grid>
@@ -79,9 +77,7 @@ const BioSection = ({ members, memberIn, setMember }: BioProps) => {
                                   className="rounded-full px-4"
                                   sx={{ bgcolor: "#9595951e" }}
                                 >
-                                  <IText bold>
-                                    {key.toUpperCase()}
-                                  </IText>
+                                  <IText bold>{key.toUpperCase()}</IText>
                                 </Box>
                               </Grid>
                               <Grid size={12}>
@@ -100,7 +96,7 @@ const BioSection = ({ members, memberIn, setMember }: BioProps) => {
                                 </Box>
                               </Grid>
                             </Grid>
-                          )
+                          );
                       })}
                   </Box>
                 </Grid>
@@ -127,13 +123,13 @@ const BioSection = ({ members, memberIn, setMember }: BioProps) => {
                       />
                     </Box>
                   </Grid>
-                )
+                );
             })}
           </Grid>
         </Box>
       </ISection>
     </>
-  )
+  );
 };
 
 export default BioSection;

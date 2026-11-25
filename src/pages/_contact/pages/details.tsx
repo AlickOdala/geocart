@@ -1,4 +1,3 @@
-import React from "react";
 import {
   ICard,
   IForm,
@@ -8,7 +7,7 @@ import {
 } from "../../../iui/i-material";
 import { Box, Grid, Stack } from "@mui/material";
 import { useNavigate } from "react-router-dom";
-
+import type { formImputProps } from "../../../iui/i-material";
 type contactItemProps = {
   name: string;
   icon: React.ReactElement;
@@ -17,7 +16,7 @@ type contactItemProps = {
 };
 
 interface DetailProps {
-  formImput: string;
+  formImput: formImputProps;
   contact: contactItemProps;
 }
 
@@ -26,9 +25,7 @@ const DetailSection = ({ formImput, contact }: DetailProps) => {
   return (
     <ISection title="Contact Details">
       <>
-        <IText style="title" >
-          Send to US Direct
-        </IText>
+        <IText style="title">Send to US Direct</IText>
         <IText>
           Fill the form to send us request or contact us direct thrrough on of
           our contacts.
@@ -40,7 +37,7 @@ const DetailSection = ({ formImput, contact }: DetailProps) => {
             <Grid size={{ xs: 12, sm: 6 }}>
               <ICard>
                 <Stack spacing={4}>
-                  {contact.map((item) => (
+                  {contact.map((item: any) => (
                     <Box className="">
                       <IText bold sx={{ lineHeight: "0.5" }}>
                         {item.name}:

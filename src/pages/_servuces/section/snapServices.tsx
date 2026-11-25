@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import { useRef } from "react";
 import { Box, Stack } from "@mui/material";
 import { Map, Insights, School } from "@mui/icons-material";
 import { useNavigate, useOutletContext } from "react-router-dom";

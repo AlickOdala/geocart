@@ -1,4 +1,4 @@
-import React, { lazy, useEffect, useState } from "react";
+import { lazy, useEffect, useState } from "react";
 import { useOutletContext, useParams } from "react-router-dom";
 
 const AdsSection = lazy(() => import("./section/adsSection"));

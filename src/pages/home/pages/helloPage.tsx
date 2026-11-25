@@ -1,20 +1,24 @@
-import React from "react";
-import {
-  IButton,
-  IIcon,
-  ISection,
-  IText,
-  ITextIcon,
-  IBgImage,
-} from "../../../iui/i-material";
+import { IText, ITextIcon, IBgImage } from "../../../iui/i-material";
 import { motion } from "framer-motion";
 import { useOutletContext } from "react-router-dom";
 import { Insights, Map, Public, School } from "@mui/icons-material";
-import { Box, Grid, Stack } from "@mui/material";
+import { Box, Stack } from "@mui/material";
+
+type Welcome = {
+  heading: string;
+  subhead: string;
+};
+type datasetProps = {
+  welcome: Welcome;
+  site: string;
+};
+
+type DatasetType = datasetProps;
 
 const HelloPage = () => {
-  const dataset = useOutletContext() as any;
+  const dataset: DatasetType = useOutletContext();
   const hello = dataset.welcome;
+
   const { heading, subhead } = hello;
   const fontSize = { fontSize: { xs: "2.5em", sm: "4em" } };
 
@@ -70,7 +74,9 @@ const HelloPage = () => {
               justifyContent: { xs: "center", sm: "left" },
             }}
           >
-            <ITextIcon disableStyle bolder textcolor="white">Get Started</ITextIcon>
+            <ITextIcon disableStyle bolder textcolor="white">
+              Get Started
+            </ITextIcon>
           </Box>
         </Box>
         <Box className="">
@@ -83,14 +89,14 @@ const HelloPage = () => {
           >
             {CIA.map((item, i) => (
               <Box
+                key={i}
                 component={motion.div}
                 className=" flex gap-[1em] items-center"
-                //initial={{ x: "100%" }}
-                /*animate={{
+                initial={{ x: "100%" }}
+                animate={{
                   x: [0, "-100%"],
                   transition: { repeat: Infinity, duration: 10 },
                 }}
-                  */
                 sx={{ width: { xs: "300px", sm: "30%" }, flexShrink: 0 }}
               >
                 <Box className=" h-[3em] sm:h-[4em] aspect-[1/1]">

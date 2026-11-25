@@ -1,19 +1,11 @@
-import {
-  Box,
-  Paper,
-  Typography,
-  Dialog,
-  IconButton,
-  Grid,
-} from "@mui/material";
-import React, { useEffect, useState } from "react";
+import { Box, Dialog, Grid } from "@mui/material";
 import {
   isRouteErrorResponse,
   useNavigate,
   useRouteError,
 } from "react-router-dom";
 import { ICard, IIcon, ISection, IText } from "../iui/i-material";
-import { Error, Home, LinkOff } from "@mui/icons-material";
+import { Home, LinkOff } from "@mui/icons-material";
 
 const ErrorPage = () => {
   const error = useRouteError();
@@ -56,29 +48,19 @@ const ErrorPage = () => {
           </Grid>
           <Grid className="" size={{ xs: 12, sm: 9 }}>
             <Box className=" m-auto flex flex-col gap-[2em]">
-              <IText
-                style="title"
-                align="center"
-                smAlign="left"
-                color="white"
-              >
+              <IText style="title" align="center" smAlign="left" color="white">
                 {title}
               </IText>
-              <ICard className="min:h-[50vh]" sx={{}} direction="column">
+              <ICard className="min:h-[50vh]"  direction="column">
                 <>
-                  <IText  color="#dfb21ff7" center smAlign="left" bold>
+                  <IText color="#dfb21ff7" center smAlign="left" bold>
                     {message}
                   </IText>
                   <Box
                     className=" grow justify-around flex flex-col"
                     sx={{ flexFlow: "column" }}
                   >
-                    <IText
-                      style="caption"
-                      color="white"
-                      center
-                      smAlign="left"
-                    >
+                    <IText style="caption" color="white" center smAlign="left">
                       Error occured while running the page request or
                       interaction. <br /> Kindly return Home.
                     </IText>

@@ -1,13 +1,13 @@
-import React,{lazy}from "react"
+import { lazy } from "react";
 
-const AdsPage = lazy(()=>import("./section/ourwork"))
+const AdsPage = lazy(() => import("./section/ourwork"));
 
-interface PortifolioProps{
-ads?:boolean
-                                }
-
-const Portifolio =({ads}:PortifolioProps)=>{
-    if(ads) return <AdsPage/>
+interface PortifolioProps {
+  ads?: boolean;
 }
 
-export default Portifolio
+const Portifolio = ({ ads }: PortifolioProps) => {
+  if (ads) return <AdsPage />;
+};
+
+export default Portifolio;

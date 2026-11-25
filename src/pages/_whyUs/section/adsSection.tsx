@@ -1,4 +1,4 @@
-import React from "react";
+;
 import { ICard, IImage, ISection, IText } from "../../../iui/i-material";
 import { Box, Grid } from "@mui/material";
 import Purposecomp from "../purposecomp";

@@ -1,4 +1,4 @@
-import React, { lazy } from "react";
+import { lazy } from "react";
 import { Box } from "@mui/material";
 
 const HelloPage = lazy(() => import("./pages/helloPage"));

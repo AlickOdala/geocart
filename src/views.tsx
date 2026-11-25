@@ -1,4 +1,4 @@
-import React, { lazy } from "react";
+import  { lazy } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import ErrorPage from "./pages/errorPage";
 import appdata from "./_data/GeoCartData.json";
@@ -16,7 +16,7 @@ export const views = createBrowserRouter([
   {
     path: "/",
     element: <MainLayout />,
-    //errorElement: <ErrorPage />,
+    errorElement: <ErrorPage />,
     loader: async () => {
       const data = await appdata;
       return data;

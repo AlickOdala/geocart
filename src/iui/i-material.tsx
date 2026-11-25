@@ -1,9 +1,4 @@
-import React, {
-  useEffect,
-  useState,
-  type Dispatch,
-  type SetStateAction,
-} from "react";
+import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import {
   Alert,
   Box,
@@ -14,8 +9,6 @@ import {
   Stack,
   TextField,
   Typography,
-  useMediaQuery,
-  useTheme,
 } from "@mui/material";
 import { motion } from "framer-motion";
 import Image from "mui-image";
@@ -39,7 +32,7 @@ type Elements = React.ReactNode;
 
 interface TextProps {
   children: React.ReactNode;
-  props?: any;
+  props?: BoxProps;
   center?: boolean;
   fx?: number;
   fm?: number;
@@ -49,9 +42,9 @@ interface TextProps {
   align?: Align;
   smAlign?: Align;
   mdAlign?: Align;
-  className?: any;
-  sx?: any;
-  cap?: boolean;
+  className?: string;
+  sx?: string;
+  caps?: boolean;
 }
 
 type IconProps = IconButtonProps & {
@@ -60,16 +53,16 @@ type IconProps = IconButtonProps & {
   bgcolor?: string;
   color?: string;
   disableStyle?: boolean;
-  sx?: any;
+  sx?: string;
 };
 interface CardProps {
   fcolor?: string;
   scolor?: string;
-  width?: any;
+  width?: string;
   children: React.ReactElement;
   direction?: string;
-  sx?: any;
-  className?: any;
+  sx?: string;
+  className?: string;
   background?: string;
 }
 
@@ -77,22 +70,22 @@ type BtnProps = ButtonProps & {
   children?: Elements;
   startIcon?: Elements;
   endIcon?: Elements;
-  color?: string;
+  allcolor?: string;
   bgcolor?: string;
 
-  sx?: any;
+  sx?: string;
   className?: string;
 };
 
-type TectIconProps = IconButtonProps & {
+type TectIconProps = {
   children: Elements;
   textcolor?: string;
   bgcolor?: string;
   disableStyle?: boolean;
-  sx?: any;
+  sx?: string;
   fx?: number;
-  className?: any;
-  textSx?: any;
+  className?: string;
+  textSx?: string;
   onCLick?: () => void;
   bolder?: boolean;
 };
@@ -269,12 +262,9 @@ export const ITextIcon = ({
   sx,
   bolder,
   className,
-
-  ...props
 }: TectIconProps) => {
   return (
     <IconButton
-      {...props}
       sx={[
         {
           borderRadius: "2em",
@@ -361,8 +351,8 @@ export const ICard = ({
 };
 
 export const IImage = ({ src, disableClick }: ImageProps) => {
-  const theme = useTheme();
-  const isSm = useMediaQuery(theme.breakpoints.up("sm"), { noSsr: true });
+  //const theme = useTheme();
+  //const isSm = useMediaQuery(theme.breakpoints.up("sm"), { noSsr: true });
 
   const [expanded, setExpanded] = useState(false);
 
@@ -383,13 +373,14 @@ export const IImage = ({ src, disableClick }: ImageProps) => {
     objectPosition: disableClick && "top",
   };
 
-  const style = { ...interStyle };
+  //const style = { interStyle };
 
   return (
-    <motion.div
+    <Box
+      component={motion.div}
       layout
       onClick={() => setExpanded(!expanded && !disableClick)}
-      style={style}
+      sx={interStyle}
       transition={{ duration: 0.4, ease: "easeInOut" }}
     >
       <Box
@@ -412,7 +403,7 @@ export const IImage = ({ src, disableClick }: ImageProps) => {
       >
         <Image src={src || "./pcmap.webp"} width="100%" />
       </Box>
-    </motion.div>
+    </Box>
   );
 };
 
@@ -427,7 +418,7 @@ export const IBgImage = ({
   width?: string;
   img?: string;
   children?: React.ReactNode;
-  sx?: any;
+  sx?:{};
 }) => {
   return (
     <Box
@@ -482,8 +473,8 @@ interface SectionProps {
   title?: string;
   disableStyle?: boolean;
   disableGitter?: boolean;
-  className?: any;
-  sx?: any;
+  className?: string;
+  sx?:{};
   bgimage?: boolean;
   color?: string;
 }
@@ -589,19 +580,24 @@ type StyleType = "card" | "default";
 interface ProfileProps {
   iconStyle?: boolean;
   color?: string;
-  skills?: Any;
+  skills?: string;
   role?: string;
-  name?: string;
+  name: string;
   img?: string;
   style?: StyleType;
   setMember?: Dispatch<SetStateAction<string>>;
 }
 
+type ListProp = {
+  name: string;
+  icon: React.ReactElement;
+  link: string;
+};
 type MenuProps = [BoxProps, StackProps] & {
-  list: any;
+  list: ListProp;
   f?: number;
   l?: number;
-  sx?: any;
+  sx?:{};
   bold?: boolean;
   className?: string;
   setClick?: Dispatch<SetStateAction<string>>;
@@ -647,7 +643,7 @@ export const IProfile = ({
               direction="row"
             >
               {skills &&
-                skills.map((item: any, i: number) => (
+                skills.map((item: any) => (
                   <ITextIcon disableStyle={!iconStyle} color={color} fx={1.2}>
                     {item?.icon}
                   </ITextIcon>
@@ -794,7 +790,7 @@ export const IContactButton = ({
   );
 };
 
-type formImputProps = {
+export type formImputProps = {
   name?: string;
   placeholder?: string;
   type?: string;
@@ -809,12 +805,11 @@ export const IForm = ({
   formInput,
   message,
 }: {
-  formInput?: formImputProps;
+  formInput: formImputProps;
   message?: string;
 }) => {
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState({ open: false, type: "success", msg: "" });
-  const [toSubmit, setToSubmit] = useState("");
 
   useEffect(() => {
     const timeOut = setTimeout(() => {
@@ -829,7 +824,7 @@ export const IForm = ({
     return () => clearTimeout(timeOut);
   }, [loading]);
 
-  const hundleSubmit = async (e) => {
+  const hundleSubmit = async (e: any) => {
     e.preventDefault();
     setLoading(true);
 
@@ -845,7 +840,7 @@ export const IForm = ({
       `Web ${message ?? ""} request`.toUpperCase(),
     );
 
-    const res = await fetch("https://api.web3forms.com/submit", {
+    const res: Response = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
       body: formMessage,
     });
@@ -875,7 +870,7 @@ export const IForm = ({
     <Box component="form" onSubmit={(e) => hundleSubmit(e)} className="">
       <input type="checkbox" name="botcheck" style={{ display: "none" }} />
       <Grid container spacing={2}>
-        {formInput?.map((input) => {
+        {formInput.map((input: any) => {
           const {
             name,
             placeholder,
@@ -927,7 +922,7 @@ export const IForm = ({
         autoHideDuration={4000}
         onClose={() => setToast({ ...toast, open: false })}
       >
-        <Alert severity={toast.type}>{toast.msg}</Alert>
+        <Alert>{toast.msg}</Alert>
       </Snackbar>
     </Box>
   );
@@ -947,8 +942,9 @@ export const IMenu = ({
 
   return (
     <Stack spacing={1.2} className={` ${className}`} {...rootProps}>
-      {list.slice(f, l).map((item, i) => (
+      {list.slice(f, l).map((item: ListProp, i: number) => (
         <motion.div
+          key={i}
           style={{ width: "100%" }}
           layout
           whileHover={{ x: 10 }}
@@ -963,10 +959,7 @@ export const IMenu = ({
               }
               setClick(item.name);
             }}
-            className=" rounded-lg"
-            sx={{
-              width: "100%",
-            }}
+            className="rounded-lg w-full"
           >
             <IconButton
               classMame=""
@@ -989,23 +982,22 @@ export const IMenu = ({
     </Stack>
   );
 };
+type listProps = {
+  label: string;
+  service: string;
+  img: string;
+  icon: React.ReactNode;
+};
 
 interface ItemsProps {
-  list: string;
-  disableTyle?: boolean;
+  list: listProps;
   isTab?: boolean;
 }
 
-export const AdsCard = ({ list, disableTyle }: ItemsProps) => {
-  type listProps = {
-    label: string;
-    service: string;
-    img: string;
-  };
-
+export const AdsCard = ({ list }: ItemsProps) => {
   return (
     <Grid container spacing={{ xs: "3em", sm: "3em" }}>
-      {list.map((item: listProps) => {
+      {list.map((item:any) => {
         const { label, service, img } = item;
         return (
           <Grid size={12}>
@@ -1018,8 +1010,8 @@ export const AdsCard = ({ list, disableTyle }: ItemsProps) => {
               </Box>
             </Grid>
             <ICard
+            className="mt-[0]"
               sx={{
-                mt: "0",
                 cursor: "pointer",
                 mx: { sm: "4em" },
                 //minHeight: { xs: "80dvh", md: "85dvh" },
@@ -1028,12 +1020,7 @@ export const AdsCard = ({ list, disableTyle }: ItemsProps) => {
               }}
             >
               <>
-                <Grid
-                  className=""
-                  container
-                  spacing={4}
-                  direction={{ xs: "column-reverse", sm: "row" }}
-                >
+                <Grid container spacing={4}>
                   <Grid className="" size={{ xs: 12, sm: 4 }}>
                     <IImage src={img} />
                   </Grid>
@@ -1043,7 +1030,7 @@ export const AdsCard = ({ list, disableTyle }: ItemsProps) => {
                   >
                     <Box className="w-full">
                       {typeof service == "object" ? (
-                        service.slice(0, 3).map((item) => (
+                        service.slice(0, 3).map((item: any) => (
                           <IText center smAlign="left" fm={2} fx={1.2}>
                             {item}{" "}
                           </IText>

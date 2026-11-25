@@ -1,21 +1,18 @@
-import React, { lazy } from "react";
+import  { lazy } from "react";
 import { useOutletContext } from "react-router-dom";
 import {
-  AccountBalance,
-  Biotech,
-  Business,
+
   EmojiEvents,
   Insights,
-  LibraryBooks,
   Map,
   School,
   Science,
   Troubleshoot,
   VerifiedUser,
-  VolunteerActivism,
+
 } from "@mui/icons-material";
 import { ISection, IForm, IText } from "../../iui/i-material";
-
+import type {FormImputProps} from "../../iui/i-material"
 interface AboutType {
   ads?: any;
 }
@@ -31,28 +28,6 @@ const About = ({ ads }: AboutType) => {
   const page = dataset.pages;
   const about = page.about;
   const goal = page.goals;
-
-  const audience = about.audience;
-  const whyUs = page.why_choose_us;
-
-  const listToAud = [
-    {
-      label: audience[0],
-      icon: <Biotech sx={{ fontSize: { xs: "4em", sm: "5em" } }} />,
-    },
-    {
-      label: audience[1],
-      icon: <VolunteerActivism sx={{ fontSize: { xs: "4em", sm: "5em" } }} />,
-    },
-    {
-      label: audience[2],
-      icon: <AccountBalance sx={{ fontSize: { xs: "4em", sm: "5em" } }} />,
-    },
-    {
-      label: audience[3],
-      icon: <Business sx={{ fontSize: { xs: "4em", sm: "5em" } }} />,
-    },
-  ];
 
   const size = {
     fontSize: { xs: "3em", sm: "4em" },
@@ -73,48 +48,48 @@ const About = ({ ads }: AboutType) => {
 
   const mission = {...goal, objectives:inGoal};
 
-  const formImput =[
-   {
-         name: "name",
-         placeholder: "Enter Your Full Name ",
-         type: "text",
-         required: true,
-         rows: 1,
-         fieldText: "Enter Your Name",
-         xs: 12,
-         sm: 4,
-       },
-       {
-         name: "email",
-         placeholder: "Enter Email e.g example@email.com",
-         type: "email",
-         required: true,
-         rows: 1,
-         fieldText: "Enter Your Email",
-         xs: 12,
-         sm: 4,
-       },
-       {
-         name: "phone",
-         placeholder: "Enter Active Phone Number ",
-         type: "phone",
-         required: true,
-         rows: 1,
-         fieldText: "WhatsApp or Call Number",
-         xs: 12,
-         sm: 4,
-       },
-       {
-         name: "message",
-         placeholder: "Leave Message",
-         type: "text",
-         required: false,
-         rows: 4,
-         fieldText: "Send Your Message",
-         multiline: true,
-         xs: 12,
-         sm: 12,
-       },
+  const formImput : FormImputProps = [
+    {
+      name: "name",
+      placeholder: "Enter Your Full Name ",
+      type: "text",
+      required: true,
+      rows: 1,
+      fieldText: "Enter Your Name",
+      xs: 12,
+      sm: 4,
+    },
+    {
+      name: "email",
+      placeholder: "Enter Email e.g example@email.com",
+      type: "email",
+      required: true,
+      rows: 1,
+      fieldText: "Enter Your Email",
+      xs: 12,
+      sm: 4,
+    },
+    {
+      name: "phone",
+      placeholder: "Enter Active Phone Number ",
+      type: "phone",
+      required: true,
+      rows: 1,
+      fieldText: "WhatsApp or Call Number",
+      xs: 12,
+      sm: 4,
+    },
+    {
+      name: "message",
+      placeholder: "Leave Message",
+      type: "text",
+      required: false,
+      rows: 4,
+      fieldText: "Send Your Message",
+      multiline: true,
+      xs: 12,
+      sm: 12,
+    },
   ]
 
   if (ads) return <AdsSection />;

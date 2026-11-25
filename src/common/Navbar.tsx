@@ -1,4 +1,4 @@
-import React, { useEffect, type Dispatch, type SetStateAction } from "react";
+import { useEffect, type Dispatch, type SetStateAction } from "react";
 import {
   AppBar,
   Box,
@@ -27,8 +27,6 @@ import { useMatch, useNavigate } from "react-router-dom";
 import { IIcon } from "../iui/i-material";
 import Geocart from "./geocart";
 
-
-
 const HideOnScroll = ({ children }: { children: React.ReactElement }) => {
   const trigger = useScrollTrigger();
   return (
@@ -45,13 +43,13 @@ const Navbar = ({
   const theme = useTheme();
   const md = useMediaQuery(theme.breakpoints.only("xs"), { noSsr: true });
   const isHome = useMatch("/");
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const menu = [
-    { label: "Home", icon: <Home /> , link:()=>navigate('/')},
-    { label: "Contacts", icon: <Call />, link:()=>navigate('contact')},
-    { label: "About", icon: <Info />, link:()=>navigate('about') },
-    { label: "Team", icon: <Groups />, link:()=>navigate('team') },
+    { label: "Home", icon: <Home />, link: () => navigate("/") },
+    { label: "Contacts", icon: <Call />, link: () => navigate("contact") },
+    { label: "About", icon: <Info />, link: () => navigate("about") },
+    { label: "Team", icon: <Groups />, link: () => navigate("team") },
   ];
 
   const socialMedia = [
@@ -85,7 +83,10 @@ const Navbar = ({
         <AppBar
           position="fixed"
           elevation={0}
-          sx={{ "& .MuiAppBar-paper": { bgcolor: "background.default" }, bgcolor:"background.default" }}
+          sx={{
+            "& .MuiAppBar-paper": { bgcolor: "background.default" },
+            bgcolor: "background.default",
+          }}
         >
           <Toolbar
             disableGutters
@@ -96,11 +97,11 @@ const Navbar = ({
               direction={"row"}
               spacing={{ sm: 2, md: 3 }}
             >
-              <IIcon disableStyle onClick={()=>openSlide(true)} >
+              <IIcon disableStyle onClick={() => openSlide(true)}>
                 <Menu />
               </IIcon>
 
-              <Geocart/>
+              <Geocart />
             </Stack>
             <Stack
               className=" h-[2.8rem] xs:max-w-[70%] items-right pr-2 context-border"

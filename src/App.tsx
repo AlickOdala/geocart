@@ -1,4 +1,4 @@
-import React from "react";
+;
 import "./App.css";
 import { RouterProvider } from "react-router-dom";
 import { views } from "./views";

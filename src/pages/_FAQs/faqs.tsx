@@ -1,4 +1,4 @@
-import React, { lazy } from "react";
+import { lazy } from "react";
 import { useOutletContext } from "react-router-dom";
 
 const AdsSection = lazy(() => import("./section/ads"));
@@ -8,7 +8,7 @@ const Faqs = ({ ads }: { ads?: boolean }) => {
   const dataset = useOutletContext() as any;
   const faq = dataset.pages.faq;
 
-  const { title, heo_banner, call_to_action, accordion_sections } = faq;
+  const { accordion_sections } = faq;
 
   if (ads) return <AdsSection list={accordion_sections} />;
 

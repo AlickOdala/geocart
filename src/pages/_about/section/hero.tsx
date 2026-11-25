@@ -1,8 +1,16 @@
-import React from "react";
 import { Box } from "@mui/material";
 import { IText, IBgImage } from "../../../iui/i-material";
 
-const Hero = ({ about }: { about: string }) => {
+interface aboutEntires {
+  title: string;
+  description: string;
+}
+
+interface AboutTypes {
+  about: aboutEntires;
+}
+
+const Hero = ({ about }: AboutTypes) => {
   return (
     <IBgImage img="/pcmap.webp">
       <Box className="dbg h-[92dvh] pt-[40%] sm:pt-[15%] flex flex-col gap-[3em] px-[1em]">

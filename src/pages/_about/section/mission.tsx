@@ -1,9 +1,21 @@
-import React from "react";
 import { Box, Stack, Grid } from "@mui/material";
-import { ISection, IText, ICard } from "../../../iui/i-material";
+import { ISection, IText } from "../../../iui/i-material";
 import { motion } from "framer-motion";
 
-const Mission = ({ mission }: { mission: string }) => {
+interface missionProps {
+  ambition:string; objectives:string; overall_goal:string;
+}
+
+type itemTypes = {
+  icon: React.ReactElement;
+  label:string
+}
+interface MissionType  {
+  mission:missionProps
+}
+
+
+const Mission = ({ mission }: MissionType) => {
   const { ambition, objectives, overall_goal } = mission;
 
   return (
@@ -16,7 +28,7 @@ const Mission = ({ mission }: { mission: string }) => {
                 Our Goals & Mission
               </IText>
             </Grid>
-            <Grid size={{ xs: 12 }} className={{ height: { sm: "80%" } }}>
+            <Grid size={{ xs: 12 }}>
               <Box
                 className=" h-full sm:pt-[40%] sm:gap-[4em] flex flex-col"
                 sx={{ margin: "auto" }}
@@ -43,7 +55,7 @@ const Mission = ({ mission }: { mission: string }) => {
             </Grid>
             <Grid size={{ xs: 12 }}>
               <Stack className=" flex-wrap gap-[1em] py-[3em]" direction="row">
-                {objectives?.map((item: string, i: number) => (
+                {objectives?.map((item: any, i: number) => (
                   <Box
                     initial={{ x: { xs: -10 } }}
                     whileInView={{ x: 0 }}
@@ -51,9 +63,8 @@ const Mission = ({ mission }: { mission: string }) => {
                     viewport={{ once: true }}
                     component={motion.div}
                     key={i}
-                    className=" flex gap-[1em] rounded-[1em] px-[1em]"
+                    className=" flex gap-[1em] rounded-[1em] px-[1em] w-full sm:w-[32.3%]"
                     sx={{
-                      width: { xs: "100%", sm: "32.3%" },
                       flexShrink: 0,
                       bgcolor: "#65aec627",
                     }}

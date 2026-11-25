@@ -1,4 +1,4 @@
-import React from "react";
+;
 import { AdsCard, ISection, IText, ITextIcon } from "../../../iui/i-material";
 import { Box } from "@mui/material";
 import { useNavigate } from "react-router-dom";

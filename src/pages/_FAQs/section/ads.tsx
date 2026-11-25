@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { ISection, IText, ITextIcon } from "../../../iui/i-material";
 import { Box, Collapse } from "@mui/material";
 import { QuestionMark } from "@mui/icons-material";

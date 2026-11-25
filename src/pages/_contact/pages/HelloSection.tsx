@@ -1,5 +1,5 @@
-import React from "react";
-import { IBgImage, IForm, ISection, IText } from "../../../iui/i-material";
+;
+import { IBgImage, IText } from "../../../iui/i-material";
 import { Box } from "@mui/material";
 
 const HelloSection = () => {

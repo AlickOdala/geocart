@@ -1,4 +1,4 @@
-import React from "react";
+;
 import { IBgImage, IText, ITextIcon } from "../../../iui/i-material";
 import { Box } from "@mui/material";
 

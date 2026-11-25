@@ -1,4 +1,4 @@
-import React, { Suspense, useState } from "react";
+import { Suspense, useState } from "react";
 import { Grid, Toolbar } from "@mui/material";
 import { Outlet, useLoaderData } from "react-router-dom";
 import Navbar from "../common/Navbar";

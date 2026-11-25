@@ -1,4 +1,4 @@
-import React, { lazy } from "react";
+import { lazy } from "react";
 import { useOutletContext } from "react-router-dom";
 import {
   Call,
@@ -8,6 +8,8 @@ import {
   WhatsApp,
   YouTube,
 } from "@mui/icons-material";
+
+import type {FormImputProps} from "../../iui/i-material"
 
 const AdsSection = lazy(() => import("./pages/AdsSection"));
 const HeroSection = lazy(() => import("./pages/HelloSection"));
@@ -34,16 +36,18 @@ const Contact = ({ ads }: ContactProps) => {
     return icons;
   };
   
-  const cleanContact = contacts.map((contact)=>{
+
+
+  const cleanContact = contacts.map((contact : any)=>{
     const name = contact.name.toLowerCase()
     const icons = iconPack(4)
     const icon = icons.find(i => i.name.toLowerCase() == name)
-    return {...contact, icon:icon.icon}
+    return {...contact, icon:icon?.icon}
 
   })
 
 
-  const formInput = [
+  const formInput  = [
     {
       name: "name",
       placeholder: "Enter Your Full Name ",
@@ -86,7 +90,7 @@ const Contact = ({ ads }: ContactProps) => {
       xs: 12,
       sm: 12,
     },
-  ];
+  ] as FormImputProps;
 
   if (ads) return <AdsSection contacts={cleanContact}  />;
 

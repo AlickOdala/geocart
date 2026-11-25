@@ -1,4 +1,3 @@
-import React from "react";
 
 import { IconButton, Typography, Box } from "@mui/material";
 import type { IconButtonProps } from "@mui/material";
