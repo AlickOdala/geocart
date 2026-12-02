@@ -212,7 +212,7 @@ const SnapService = () => {
 
       {/* ---------- Dots (mobile only) ---------- */}
       <Box
-      className="dbg"
+        className=""
         sx={{
           display: { xs: "flex", md: "none" },
           justifyContent: "center",

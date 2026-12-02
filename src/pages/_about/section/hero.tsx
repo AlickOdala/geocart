@@ -13,7 +13,7 @@ interface AboutTypes {
 const Hero = ({ about }: AboutTypes) => {
   return (
     <IBgImage img="/pcmap.webp">
-      <Box className="dbg h-[92dvh] pt-[40%] sm:pt-[15%] flex flex-col gap-[3em] px-[1em]">
+      <Box className=" h-[92dvh] pt-[40%] sm:pt-[15%] flex flex-col gap-[3em] px-[1em]">
         <IText
           style="title"
           color="secondary.main"
