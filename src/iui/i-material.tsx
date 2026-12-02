@@ -17,9 +17,21 @@ import type {
   IconButtonProps,
   StackProps,
   BoxProps,
+  SxProps,
+  Theme,
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
+
 //UI Compost
+//===============================================================
+// Helpers
+//===============================================================
+
+// MUI does not allow `undefined` (or a nested array) inside an sx array,
+// so this safely spreads a user supplied sx into one.
+const mergeSx = (sx?: SxProps<Theme>): any[] =>
+  sx ? (Array.isArray(sx) ? sx : [sx]) : [];
+
 //===============================================================
 // Text | Icon
 //===============================================================
@@ -43,37 +55,37 @@ interface TextProps {
   smAlign?: Align;
   mdAlign?: Align;
   className?: string;
-  sx?: string;
+  sx?: SxProps<Theme>;
   caps?: boolean;
 }
 
-type IconProps = IconButtonProps & {
+type IconProps = Omit<IconButtonProps, "sx" | "color"> & {
   className?: string;
   children: React.ReactNode;
   bgcolor?: string;
   color?: string;
   disableStyle?: boolean;
-  sx?: string;
+  sx?: SxProps<Theme>;
 };
+
 interface CardProps {
   fcolor?: string;
   scolor?: string;
   width?: string;
   children: React.ReactElement;
   direction?: string;
-  sx?: string;
+  sx?: SxProps<Theme>;
   className?: string;
   background?: string;
 }
 
-type BtnProps = ButtonProps & {
+type BtnProps = Omit<ButtonProps, "sx"> & {
   children?: Elements;
   startIcon?: Elements;
   endIcon?: Elements;
   allcolor?: string;
   bgcolor?: string;
-
-  sx?: string;
+  sx?: SxProps<Theme>;
   className?: string;
 };
 
@@ -82,17 +94,19 @@ type TectIconProps = {
   textcolor?: string;
   bgcolor?: string;
   disableStyle?: boolean;
-  sx?: string;
+  sx?: SxProps<Theme>;
   fx?: number;
   className?: string;
-  textSx?: string;
-  onCLick?: () => void;
+  textSx?: SxProps<Theme>;
+  onClick?: () => void; // was "onCLick" (typo)
   bolder?: boolean;
 };
+
 interface ImageProps {
   src?: string;
   disableClick?: boolean;
 }
+
 //==============================================================
 const alignMap = {
   left: "text-left",
@@ -112,6 +126,7 @@ const mdAlignMap = {
   right: "md:text-right",
   justify: "md:text-justify",
 };
+
 //=================================================================================
 export const IText = ({
   children,
@@ -144,7 +159,7 @@ export const IText = ({
   return (
     <Box className=" py-2" {...props}>
       <Typography
-        className={`${alignClass} ${className} ${caps && "uppercase"}`}
+        className={`${alignClass} ${className} ${caps ? "uppercase" : ""}`}
         sx={[
           {
             fontSize: title
@@ -157,7 +172,7 @@ export const IText = ({
             fontWeight: bold ? "bold" : title ? "bold" : 400,
             color: color ? color : "text.primary",
           },
-          sx,
+          ...mergeSx(sx),
         ]}
       >
         {children}
@@ -173,13 +188,13 @@ export const IIcon = ({
   color,
   sx,
   disableStyle,
-  ...IconButtonProps
+  ...rest
 }: IconProps) => {
   return (
     <>
       <IconButton
-        {...IconButtonProps}
-        className={`border-sm ${className}`}
+        {...rest}
+        className={`border-sm ${className ?? ""}`}
         sx={[
           {
             borderRadius: "0.3em",
@@ -190,15 +205,17 @@ export const IIcon = ({
               elevation: 0,
             },
           },
-          sx,
-          !disableStyle && {
-            bgcolor: bgcolor || "background.paper",
-            backdropFilter: "blur(5px)",
-            borderTop: "0.1px solid #5896c855",
-            boxShadow: 2,
-            height: "1.5em",
-            aspectRatio: 1 / 1,
-          },
+          ...mergeSx(sx),
+          !disableStyle
+            ? {
+                bgcolor: bgcolor || "background.paper",
+                backdropFilter: "blur(5px)",
+                borderTop: "0.1px solid #5896c855",
+                boxShadow: 2,
+                height: "1.5em",
+                aspectRatio: 1 / 1,
+              }
+            : false,
         ]}
       >
         {children}
@@ -220,8 +237,8 @@ export const IButton = ({
 }: BtnProps) => {
   return (
     <Box
-      onClick={onClick}
-      className={`flex px-2 ${className}`}
+      onClick={onClick as any}
+      className={`flex px-2 ${className ?? ""}`}
       sx={[
         {
           width: "fit-content",
@@ -229,7 +246,7 @@ export const IButton = ({
           boxShadow: 3,
           bgcolor: bgcolor || "#174374",
         },
-        sx,
+        ...mergeSx(sx),
       ]}
     >
       <Button
@@ -262,9 +279,11 @@ export const ITextIcon = ({
   sx,
   bolder,
   className,
+  onClick, // now actually passed to the button (it was ignored before)
 }: TectIconProps) => {
   return (
     <IconButton
+      onClick={onClick}
       sx={[
         {
           borderRadius: "2em",
@@ -283,27 +302,26 @@ export const ITextIcon = ({
             bgcolor: "#0680b048 !important",
           },
         },
-        sx,
-        disableStyle && {
-          py: 1,
-          px: 2,
-          borderColor: !bolder
-            ? "unset"
-            : textcolor == ""
-              ? "white"
-              : textcolor,
-          color: textcolor,
-          width: "fit-content",
-          border: bolder ? "solid" : "unset",
-          bgcolor: "transparent",
-        },
+        ...mergeSx(sx),
+        disableStyle
+          ? {
+              py: 1,
+              px: 2,
+              borderColor: !bolder ? "unset" : textcolor || "white",
+              color: textcolor,
+              width: "fit-content",
+              border: bolder ? "solid" : "unset",
+              bgcolor: "transparent",
+            }
+          : false,
       ]}
-      className={`w-full items-left  ${className}`}
+      className={`w-full items-left  ${className ?? ""}`}
     >
       {children}
     </IconButton>
   );
 };
+
 export const ICard = ({
   width,
   children,
@@ -314,7 +332,7 @@ export const ICard = ({
 }: CardProps) => {
   const BackgroundImage = {
     position: "relative",
-    islotation: "isolate",
+    isolation: "isolate", // was "islotation" (typo)
     zIndex: 1,
     "&::before": {
       content: "''",
@@ -322,17 +340,15 @@ export const ICard = ({
       position: "absolute",
       backgroundImage: `url(${background})`,
       zIndex: -1,
-
       backgroundPosition: "center",
-      objectFit: "cover",
       opacity: 0.3,
       filter: "blur(2px)",
     },
-  };
+  } satisfies SxProps<Theme>;
 
   return (
     <Box
-      className={`min-h-[10dvh] my-[1em] p-[1.5em]  sm:gap-[2em] relative box-border overflow-hidden ${className}`}
+      className={`min-h-[10dvh] my-[1em] p-[1.5em]  sm:gap-[2em] relative box-border overflow-hidden ${className ?? ""}`}
       sx={[
         {
           borderRadius: "2em",
@@ -341,8 +357,8 @@ export const ICard = ({
           boxShadow: 3,
           flexFlow: direction,
         },
-        sx,
-        background && BackgroundImage,
+        ...mergeSx(sx),
+        background ? BackgroundImage : false,
       ]}
     >
       {children}
@@ -351,18 +367,15 @@ export const ICard = ({
 };
 
 export const IImage = ({ src, disableClick }: ImageProps) => {
-  //const theme = useTheme();
-  //const isSm = useMediaQuery(theme.breakpoints.up("sm"), { noSsr: true });
-
   const [expanded, setExpanded] = useState(false);
 
   const interStyle = {
     position: "relative",
     width: "100%",
     aspectRatio:
-      expanded && !disableClick ? "auto" : disableClick ? 1 / 1 : 4 / 2.8,
+      expanded && !disableClick ? "auto" : disableClick ? 1 : 4 / 2.8,
     overflow: "hidden",
-    borderRadius: 12,
+    borderRadius: 2,
     cursor:
       expanded && !disableClick
         ? "zoom-out"
@@ -370,10 +383,8 @@ export const IImage = ({ src, disableClick }: ImageProps) => {
           ? "zoom-in"
           : "unset",
     background: "#2443503a",
-    objectPosition: disableClick && "top",
-  };
-
-  //const style = { interStyle };
+    objectPosition: disableClick ? "top" : "center",
+  } satisfies SxProps<Theme>;
 
   return (
     <Box
@@ -390,6 +401,7 @@ export const IImage = ({ src, disableClick }: ImageProps) => {
           scale: expanded && !disableClick ? 1 : disableClick ? 1 : 1.1,
           zIndex: expanded && !disableClick ? 10 : 1,
         }}
+        className="dbg"
         sx={[
           {
             position: expanded && !disableClick ? "relative" : "absolute",
@@ -418,7 +430,7 @@ export const IBgImage = ({
   width?: string;
   img?: string;
   children?: React.ReactNode;
-  sx?:{};
+  sx?: SxProps<Theme>;
 }) => {
   return (
     <Box
@@ -427,7 +439,7 @@ export const IBgImage = ({
         {
           position: "relative",
           isolation: "isolate",
-          zIdex: 1,
+          zIndex: 1, // was "zIdex" (typo)
           "&::before": {
             content: '""',
             position: "absolute",
@@ -457,13 +469,14 @@ export const IBgImage = ({
             },
           },
         },
-        sx,
+        ...mergeSx(sx),
       ]}
     >
       {children}
     </Box>
   );
 };
+
 //Layout COMPS
 // Section |
 //==============================================================================
@@ -474,7 +487,7 @@ interface SectionProps {
   disableStyle?: boolean;
   disableGitter?: boolean;
   className?: string;
-  sx?:{};
+  sx?: SxProps<Theme>;
   bgimage?: boolean;
   color?: string;
 }
@@ -482,6 +495,7 @@ interface SectionProps {
 interface ImageCardProp {
   children: React.ReactElement;
 }
+
 //==============================================================================
 
 export const ISection = ({
@@ -502,19 +516,18 @@ export const ISection = ({
       content: '""',
       position: "absolute",
       inset: 0,
-
       zIndex: -1,
       pointerEvents: "none",
     },
     pt: "3em",
     px: disableGitter ? 0 : "1em",
-  };
+  } satisfies SxProps<Theme>;
 
   const noStyle = {
     background: "unset",
     px: disableGitter ? "0" : "1em",
     pt: "2em",
-  };
+  } satisfies SxProps<Theme>;
 
   return (
     <motion.div
@@ -526,8 +539,8 @@ export const ISection = ({
     >
       <Box
         component={motion.div}
-        className={`mt-[2em] min-h-[20em] pb-[1.5em] relative context-border gap-[1.5em] sm:gap-[2em] flex overflow-hidden ${className}`}
-        sx={[defaulfStyle, disableStyle && noStyle, sx]}
+        className={`mt-[2em] min-h-[20em] pb-[1.5em] relative context-border gap-[1.5em] sm:gap-[2em] flex overflow-hidden ${className ?? ""}`}
+        sx={[defaulfStyle, disableStyle ? noStyle : false, ...mergeSx(sx)]}
       >
         {title && (
           <Box
@@ -573,34 +586,34 @@ export const IImageCard = ({ children }: ImageCardProp) => {
 
 //=============================================================================
 //FUNCTIONAL COMPS
-//=============================================================================type
+//=============================================================================
 
 type StyleType = "card" | "default";
 
 interface ProfileProps {
   iconStyle?: boolean;
   color?: string;
-  skills?: string;
+  skills?: { icon?: React.ReactNode }[]; // was string
   role?: string;
   name: string;
   img?: string;
   style?: StyleType;
-  setMember?: Dispatch<SetStateAction<string>>;
+  setMember?: (name: string) => void;
 }
 
-type ListProp = {
+export type ListProp = {
   name: string;
   icon: React.ReactElement;
   link: string;
 };
-type MenuProps = [BoxProps, StackProps] & {
-  list: ListProp;
+
+type MenuProps = StackProps & {
+  list: ListProp[]; // was a single ListProp
   f?: number;
   l?: number;
-  sx?:{};
   bold?: boolean;
   className?: string;
-  setClick?: Dispatch<SetStateAction<string>>;
+  setClick?: (name: string) => void;
 };
 
 //===========================================================================
@@ -616,6 +629,7 @@ export const IProfile = ({
   setMember,
 }: ProfileProps) => {
   const navigate = useNavigate();
+
   if (style == "card") {
     return (
       <ICard
@@ -643,8 +657,13 @@ export const IProfile = ({
               direction="row"
             >
               {skills &&
-                skills.map((item: any) => (
-                  <ITextIcon disableStyle={!iconStyle} color={color} fx={1.2}>
+                skills.map((item, i) => (
+                  <ITextIcon
+                    key={i}
+                    disableStyle={!iconStyle}
+                    textcolor={color}
+                    fx={1.2}
+                  >
                     {item?.icon}
                   </ITextIcon>
                 ))}
@@ -662,31 +681,6 @@ export const IProfile = ({
     );
   }
 
-  /**
-   *  <IText fx={1.5} fm={3.4} style="title" center>
-            {name}
-          </IText>
-
-          <IText center fx={1.3}>
-            {role}
-          </IText>
-          <Stack className="items-center  w-full rounded-[2em]" direction="row">
-            {skills &&
-              skills.map((item: any, i: number) => (
-                <ITextIcon disableStyle={!iconStyle} color={color} fx={1.2}>
-                  {item?.icon}
-                </ITextIcon>
-              ))}
-          </Stack>
-          
-
-          <ITextIcon
-            onClick={() => navigate(`/team/${name}`)}
-            sx={{ mt: "1em" }}
-          >
-            View Bio
-          </ITextIcon>
-   */
   return (
     <Box
       className=" gap-[1em] flex flow-col p-[1em] rounded-[2em]  my-[1em] "
@@ -697,7 +691,7 @@ export const IProfile = ({
           boxShadow: 3,
         },
       }}
-      onClick={() => setMember(name)}
+      onClick={() => setMember?.(name)}
     >
       <Box className=" w-[5em] h-[5em] sm:w-[8em] sm:h-[8em] aspect-[1/1] rounded-full relative overflow-hidden relative">
         <Box
@@ -737,7 +731,7 @@ export const IProfile = ({
 };
 
 export const IContactButton = ({
-  i,
+  i = 0,
   url,
   children,
 }: {
@@ -755,10 +749,7 @@ export const IContactButton = ({
       width: "100%",
       cursor: "pointer",
     },
-    icon: {
-      //transform: "scale(1.5)",
-    },
-  };
+  } satisfies Record<string, SxProps<Theme>>;
 
   return (
     <>
@@ -780,7 +771,7 @@ export const IContactButton = ({
           className="items-center justify-center"
           sx={variant.tile}
           href={url}
-          target="_none"
+          target="_blank" // was "_none", which does not open a new tab
           rel="noopener noreferrer"
         >
           {children}
@@ -790,45 +781,60 @@ export const IContactButton = ({
   );
 };
 
-export type formImputProps = {
+//=============================================================================
+// FORM
+//=============================================================================
+
+export type FormInputItem = {
   name?: string;
   placeholder?: string;
   type?: string;
-  required?: string;
+  required?: boolean; // was string
   rows?: number;
   multiline?: boolean;
   fieldText?: string;
   xs?: number;
   sm?: number;
 };
+
+// Both spellings are exported because your pages import "FormImputProps"
+// while the old file exported "formImputProps".
+export type FormImputProps = FormInputItem[];
+export type formImputProps = FormImputProps;
+
+type ToastType = "success" | "error" | "warning";
+
 export const IForm = ({
   formInput,
   message,
 }: {
-  formInput: formImputProps;
+  formInput: FormImputProps;
   message?: string;
 }) => {
   const [loading, setLoading] = useState(false);
-  const [toast, setToast] = useState({ open: false, type: "success", msg: "" });
+  const [toast, setToast] = useState<{
+    open: boolean;
+    type: ToastType;
+    msg: string;
+  }>({ open: false, type: "success", msg: "" });
 
+  // BUG FIX: this used to start a 10s timer on page load, so every visitor
+  // saw "Message time out" even without touching the form.
   useEffect(() => {
+    if (!loading) return;
     const timeOut = setTimeout(() => {
       setLoading(false);
-      setToast({
-        open: true,
-        type: "Time Out",
-        msg: "Message time out.",
-      });
+      setToast({ open: true, type: "warning", msg: "Message timed out." });
     }, 10000);
-
     return () => clearTimeout(timeOut);
   }, [loading]);
 
-  const hundleSubmit = async (e: any) => {
+  const hundleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
     setLoading(true);
 
-    const formMessage = new FormData(e.target);
+    const formMessage = new FormData(form);
 
     formMessage.append("access_key", "1f5246fd-9f87-4d50-b9d0-90b5fd62a501");
     formMessage.append(
@@ -840,37 +846,45 @@ export const IForm = ({
       `Web ${message ?? ""} request`.toUpperCase(),
     );
 
-    const res: Response = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      body: formMessage,
-    });
-
-    const result = await res();
-
-    if (result.success) {
-      setToast({
-        open: true,
-        type: "success",
-        msg: `Message sent We'll get back to you on your ${formMessage.get("phone")}`,
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formMessage,
       });
-      e.target.reset();
-    } else {
+
+      // BUG FIX: was `await res()`, but Response is not a function.
+      const result = await res.json();
+
+      if (result.success) {
+        setToast({
+          open: true,
+          type: "success",
+          msg: `Message sent. We'll get back to you on your ${formMessage.get("phone")}`,
+        });
+        form.reset();
+      } else {
+        setToast({
+          open: true,
+          type: "error",
+          msg: "Something went wrong, try making a call directly.",
+        });
+      }
+    } catch {
       setToast({
         open: true,
         type: "error",
-        msg: "Something went wrong, Try making call direct.",
+        msg: "Network error. Please try again.",
       });
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
-    console.log(formMessage);
   };
 
   return (
-    <Box component="form" onSubmit={(e) => hundleSubmit(e)} className="">
+    <Box component="form" onSubmit={hundleSubmit} className="">
       <input type="checkbox" name="botcheck" style={{ display: "none" }} />
       <Grid container spacing={2}>
-        {formInput.map((input: any) => {
+        {formInput.map((input, i) => {
           const {
             name,
             placeholder,
@@ -883,7 +897,7 @@ export const IForm = ({
             sm,
           } = input;
           return (
-            <Grid size={{ xs: xs, sm: sm }}>
+            <Grid key={name ?? i} size={{ xs: xs, sm: sm }}>
               <IText bold>{fieldText} :</IText>
               <TextField
                 name={name}
@@ -909,30 +923,27 @@ export const IForm = ({
         })}
       </Grid>
       <Box sx={{ py: 2 }}>
-        <IButton
-          type="submit"
-          sx={{}}
-          //bgcolor="primary.main"
-        >
-          {loading ? "sending..." : "Send Now"}
-        </IButton>
+        <IButton type="submit">{loading ? "sending..." : "Send Now"}</IButton>
       </Box>
       <Snackbar
         open={toast.open}
         autoHideDuration={4000}
         onClose={() => setToast({ ...toast, open: false })}
       >
-        <Alert>{toast.msg}</Alert>
+        <Alert severity={toast.type}>{toast.msg}</Alert>
       </Snackbar>
     </Box>
   );
 };
 
+//=============================================================================
+// MENU
+//=============================================================================
+
 export const IMenu = ({
   list,
   f = 0,
   l = 20,
-  sx,
   bold,
   className,
   setClick,
@@ -941,7 +952,7 @@ export const IMenu = ({
   const navigate = useNavigate();
 
   return (
-    <Stack spacing={1.2} className={` ${className}`} {...rootProps}>
+    <Stack spacing={1.2} className={` ${className ?? ""}`} {...rootProps}>
       {list.slice(f, l).map((item: ListProp, i: number) => (
         <motion.div
           key={i}
@@ -957,15 +968,14 @@ export const IMenu = ({
               if (item.link) {
                 navigate(item.link);
               }
-              setClick(item.name);
+              setClick?.(item.name);
             }}
             className="rounded-lg w-full"
           >
             <IconButton
-              classMame=""
               sx={{
                 justifyContent: "start !important",
-                fontWeight: bold && "bold",
+                fontWeight: bold ? "bold" : "normal",
                 borderRadius: "unset",
                 width: "100%",
               }}
@@ -982,25 +992,30 @@ export const IMenu = ({
     </Stack>
   );
 };
-type listProps = {
+
+//=============================================================================
+// ADS CARD
+//=============================================================================
+
+export type listProps = {
   label: string;
-  service: string;
+  service: string | string[];
   img: string;
-  icon: React.ReactNode;
+  icon?: React.ReactNode;
 };
 
 interface ItemsProps {
-  list: listProps;
+  list: listProps[]; // was a single object
   isTab?: boolean;
 }
 
 export const AdsCard = ({ list }: ItemsProps) => {
   return (
     <Grid container spacing={{ xs: "3em", sm: "3em" }}>
-      {list.map((item:any) => {
+      {list.map((item) => {
         const { label, service, img } = item;
         return (
-          <Grid size={12}>
+          <Grid key={label} size={12}>
             <Grid className="" size={12}>
               <Box className=" flex gap-[2em] px-[1em] sm:px-[6em] py-[1em]">
                 <IText style="title">{label}</IText>
@@ -1010,13 +1025,12 @@ export const AdsCard = ({ list }: ItemsProps) => {
               </Box>
             </Grid>
             <ICard
-            className="mt-[0]"
+              className="mt-[0]"
               sx={{
                 cursor: "pointer",
                 mx: { sm: "4em" },
-                //minHeight: { xs: "80dvh", md: "85dvh" },
                 display: "flex",
-                justifyContent: "space-arround",
+                justifyContent: "space-around", // was "space-arround"
               }}
             >
               <>
@@ -1029,10 +1043,10 @@ export const AdsCard = ({ list }: ItemsProps) => {
                     size={{ xs: 12, sm: 8 }}
                   >
                     <Box className="w-full">
-                      {typeof service == "object" ? (
-                        service.slice(0, 3).map((item: any) => (
-                          <IText center smAlign="left" fm={2} fx={1.2}>
-                            {item}{" "}
+                      {Array.isArray(service) ? (
+                        service.slice(0, 3).map((s, i) => (
+                          <IText key={i} center smAlign="left" fm={2} fx={1.2}>
+                            {s}{" "}
                           </IText>
                         ))
                       ) : (
@@ -1056,42 +1070,3 @@ export const AdsCard = ({ list }: ItemsProps) => {
     </Grid>
   );
 };
-/**
- *    <>
-                <Box>
-                  <ITextIcon
-                    sx={{
-                      borderRadius: "50px",
-                      height: "2em",
-                      //bgcolor: "#174374",
-                      fontSize:disableTyle ? "2.5em" : "1.5em"
-                    }}
-                    disableStyle = {disableTyle}
-                    bgcolor={[disableTyle && "transparent"]}
-                    color= {[disableTyle && "white"]}
-                    textSx={{ p: 0 }}
-                  >
-                    {label}
-                  </ITextIcon>
-                </Box>
-
-                <Box className="flex items-center justify-center">
-                  {item.icon ?? ""}
-                </Box>
-                <Box>
-                  {typeof service == "object" ? (
-                    service.slice(0, 2).map((item) => (
-                      <IText center fm={2}>
-                        {item}{" "}
-                      </IText>
-                    ))
-                  ) : (
-                    <IText center fm={2}>
-                      {service}
-                    </IText>
-                  )}
-                </Box>
-
-                <IImage src={img} />
-              </>
- */

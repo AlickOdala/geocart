@@ -1,6 +1,6 @@
 import { IText, ITextIcon, IBgImage } from "../../../iui/i-material";
 import { motion } from "framer-motion";
-import { useOutletContext } from "react-router-dom";
+import { useNavigate, useOutletContext } from "react-router-dom";
 import { Insights, Map, Public, School } from "@mui/icons-material";
 import { Box, Stack } from "@mui/material";
 
@@ -18,6 +18,7 @@ type DatasetType = datasetProps;
 const HelloPage = () => {
   const dataset: DatasetType = useOutletContext();
   const hello = dataset.welcome;
+  const navigate = useNavigate();
 
   const { heading, subhead } = hello;
   const fontSize = { fontSize: { xs: "2.5em", sm: "4em" } };
@@ -34,10 +35,12 @@ const HelloPage = () => {
 
   return (
     <IBgImage img="/pcmap.webp">
-      <Box className="dbg h-[92dvh] pt-[30%] sm:pt-[15%] flex flex-col gap-[3em] px-[1em]"
-      sx={{justifyContent:"space-between"}}>
+      <Box
+        className=" h-[92dvh] pt-[30%] sm:pt-[15%] flex flex-col gap-[3em] px-[1em]"
+        sx={{ justifyContent: "space-between" }}
+      >
         <Box
-          className="dbg h-[60%] flex flex-col grow"
+          className=" h-[60%] flex flex-col grow"
           sx={{ justifyContent: "space-around" }}
         >
           <Box className="bdg red flex flex-col gap-[3em] py-[1em]">
@@ -55,7 +58,6 @@ const HelloPage = () => {
               center
               fm={1.8}
               sx={{
-                backdropFilter: "opacity(1) blur(5px)",
                 width: { sm: "70%" },
               }}
             >
@@ -75,12 +77,17 @@ const HelloPage = () => {
               justifyContent: { xs: "center", sm: "left" },
             }}
           >
-            <ITextIcon disableStyle bolder textcolor="white">
+            <ITextIcon
+              disableStyle
+              bolder
+              textcolor="white"
+              onClick={() => navigate("/contact")}
+            >
               Get Started
             </ITextIcon>
           </Box>
         </Box>
-        <Box className="dbg">
+        <Box className="">
           <Stack
             component={motion.div}
             className=" h-[fit]  content-border flex "
