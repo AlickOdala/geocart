@@ -34,12 +34,13 @@ const HelloPage = () => {
 
   return (
     <IBgImage img="/pcmap.webp">
-      <Box className=" h-[92dvh] pt-[30%] sm:pt-[15%] flex flex-col gap-[3em] px-[1em]">
+      <Box className="dbg h-[92dvh] pt-[30%] sm:pt-[15%] flex flex-col gap-[3em] px-[1em]"
+      sx={{justifyContent:"space-between"}}>
         <Box
-          className=" h-[60%] flex flex-col"
+          className="dbg h-[60%] flex flex-col grow"
           sx={{ justifyContent: "space-around" }}
         >
-          <Box className="bdg flex flex-col gap-[2em]">
+          <Box className="bdg red flex flex-col gap-[3em] py-[1em]">
             <IText
               style="title"
               smAlign="left"
@@ -68,7 +69,7 @@ const HelloPage = () => {
             </IText>
           </Box>
           <Box
-            className=""
+            className="pt-[4em]"
             sx={{
               display: "flex",
               justifyContent: { xs: "center", sm: "left" },
@@ -79,7 +80,7 @@ const HelloPage = () => {
             </ITextIcon>
           </Box>
         </Box>
-        <Box className="">
+        <Box className="dbg">
           <Stack
             component={motion.div}
             className=" h-[fit]  content-border flex "
