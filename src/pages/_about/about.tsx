@@ -1,7 +1,6 @@
-import  { lazy } from "react";
+import { lazy } from "react";
 import { useOutletContext } from "react-router-dom";
 import {
-
   EmojiEvents,
   Insights,
   Map,
@@ -9,22 +8,22 @@ import {
   Science,
   Troubleshoot,
   VerifiedUser,
-
 } from "@mui/icons-material";
 import { ISection, IForm, IText } from "../../iui/i-material";
-import type {FormImputProps} from "../../iui/i-material"
+import type { FormImputProps } from "../../iui/i-material";
+
 interface AboutType {
-  ads?: any;
+  ads?: boolean;
 }
 
 const AdsSection = lazy(() => import("./section/ads"));
 const HeroSection = lazy(() => import("./section/hero"));
 const MissionSection = lazy(() => import("./section/mission"));
-const SnapService = lazy(()=>import("../_servuces/section/snapServices"))
-const PurposeSection =lazy(()=>import("../_whyUs/purposecomp"))
+const SnapService = lazy(() => import("../_servuces/section/snapServices"));
+const PurposeSection = lazy(() => import("../_whyUs/purposecomp"));
 
 const About = ({ ads }: AboutType) => {
-  const dataset = useOutletContext() as any;
+  const dataset = useOutletContext<any>();
   const page = dataset.pages;
   const about = page.about;
   const goal = page.goals;
@@ -43,18 +42,19 @@ const About = ({ ads }: AboutType) => {
     { label: objectives[3], icon: <Science sx={size} /> },
     { label: objectives[4], icon: <Troubleshoot sx={size} /> },
     { label: objectives[5], icon: <VerifiedUser sx={size} /> },
-    { label: objectives[5], icon: <EmojiEvents sx={size} /> },
+    // BUG FIX: this was objectives[5] again, so the last card repeated
+    // the previous text. If you only have 6 objectives, delete this line.
+    { label: objectives[6], icon: <EmojiEvents sx={size} /> },
   ];
 
-  const mission = {...goal, objectives:inGoal};
+  const mission = { ...goal, objectives: inGoal };
 
-  const formImput : FormImputProps = [
+  const formImput: FormImputProps = [
     {
       name: "name",
       placeholder: "Enter Your Full Name ",
       type: "text",
       required: true,
-      rows: 1,
       fieldText: "Enter Your Name",
       xs: 12,
       sm: 4,
@@ -64,7 +64,6 @@ const About = ({ ads }: AboutType) => {
       placeholder: "Enter Email e.g example@email.com",
       type: "email",
       required: true,
-      rows: 1,
       fieldText: "Enter Your Email",
       xs: 12,
       sm: 4,
@@ -72,9 +71,8 @@ const About = ({ ads }: AboutType) => {
     {
       name: "phone",
       placeholder: "Enter Active Phone Number ",
-      type: "phone",
+      type: "tel", // was "phone", which is not a valid input type
       required: true,
-      rows: 1,
       fieldText: "WhatsApp or Call Number",
       xs: 12,
       sm: 4,
@@ -90,7 +88,7 @@ const About = ({ ads }: AboutType) => {
       xs: 12,
       sm: 12,
     },
-  ]
+  ];
 
   if (ads) return <AdsSection />;
 
@@ -100,13 +98,18 @@ const About = ({ ads }: AboutType) => {
       <MissionSection mission={mission} />
       <SnapService />
       <ISection title="Our Purpose">
-        <PurposeSection/>
+        <PurposeSection />
       </ISection>
       <ISection title="Our Service">
         <IText style="title"> Lets Start Your Project Now!</IText>
-        <IForm formInput={formImput} />
+        {/* `service` is sent with the message, so the email subject
+            no longer says "null" */}
+        <IForm
+          formInput={formImput}
+          message="About"
+          hiddenFields={{ service: "About page inquiry" }}
+        />
       </ISection>
-      
     </>
   );
 };

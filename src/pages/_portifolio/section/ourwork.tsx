@@ -1,21 +1,13 @@
-;
 import {
   ICard,
-  IIcon,
   IImage,
   ISection,
   IText,
   ITextIcon,
   IBgImage,
 } from "../../../iui/i-material";
-import { Box, Grid, Stack } from "@mui/material";
-import { Map, Public, School } from "@mui/icons-material";
+import { Box, Grid } from "@mui/material";
 
-interface OurworkProps {
-  ads: boolean;
-}
-
-IText;
 const OurWork = () => {
   return (
     <ISection title="Our Work">
@@ -27,7 +19,7 @@ const OurWork = () => {
                 Explore Our Work
               </IText>
               <IText center smAlign="left">
-                Explore works that build professional portifolio.
+                Explore works that build a professional portfolio.
               </IText>
             </Box>
           </IBgImage>
@@ -39,19 +31,21 @@ const OurWork = () => {
             display: "flex",
             flexShrink: 0,
             overflowX: "auto",
-            scrollSnapType: "mandatory",
-            snapScrollBehaviour: "smooth",
+            scrollSnapType: "x mandatory", // was "mandatory", which is invalid CSS
+            scrollBehavior: "smooth", // was "snapScrollBehaviour" (not a real property)
             gap: 2,
           }}
         >
-          {[2, 2, 2].map((item) => (
+          {[0, 1, 2].map((n) => (
             <ICard
+              key={n}
               background="/sample/King1.webp"
               sx={{
                 minHeight: { xs: "70dvh", sm: "85vh" },
                 minWidth: { xs: "95%", sm: "80%" },
-                snapScrollAlign: "start",
-                snapScrollStop: "always",
+                // were "snapScrollAlign" and "snapScrollStop" (wrong names)
+                scrollSnapAlign: "start",
+                scrollSnapStop: "always",
               }}
             >
               <>
@@ -66,7 +60,7 @@ const OurWork = () => {
                   </Grid>
                   <Grid className="" size={{ xs: 12, sm: 5 }}>
                     <Box className=" red flex flex-col gap-[4em]">
-                      <IText bold>{"Descriptione"}</IText>
+                      <IText bold>Description</IText>
                       <ITextIcon disableStyle bolder textcolor="white">
                         View More
                       </ITextIcon>
@@ -76,10 +70,6 @@ const OurWork = () => {
               </>
             </ICard>
           ))}
-          <Box className="dbg">
-            <Box className="dbg">next</Box>
-            <Box className="dbg">prev</Box>
-          </Box>
         </Box>
         <ITextIcon bgcolor="secondary.main">Get Started</ITextIcon>
       </Box>
@@ -88,14 +78,3 @@ const OurWork = () => {
 };
 
 export default OurWork;
-
-/**
- *  
-              <Box className="">
-                <School />
-              </Box>
-
-              
-             
-              
- */

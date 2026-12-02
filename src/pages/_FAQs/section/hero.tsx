@@ -1,18 +1,24 @@
 import { useState } from "react";
-import { Box, Collapse, IconButton } from "@mui/material";
-import {
-  IBgImage,
-  IForm,
-  IImage,
-  IText,
-  ITextIcon,
-} from "../../../iui/i-material";
+import { Box, Collapse } from "@mui/material";
+import { IBgImage, IForm, IText } from "../../../iui/i-material";
+import type { FormImputProps } from "../../../iui/i-material";
 import { QuestionMark } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
+import type { FaqCategory } from "./ads";
 
-const Hero = ({ data }: { data: string }) => {
+type HeroData = {
+  title: string;
+  hero_banner: {
+    title: string;
+    sub_text: string;
+  };
+  call_to_action?: unknown; // not used on this page
+  accordion_sections: FaqCategory[];
+};
+
+const Hero = ({ data }: { data: HeroData }) => {
   const navigate = useNavigate();
-  const { title, hero_banner, call_to_action, accordion_sections } = data;
+  const { title, hero_banner, accordion_sections } = data;
 
   const links = [
     { label: "Support Center", link: "render/support" },
@@ -21,7 +27,7 @@ const Hero = ({ data }: { data: string }) => {
     { label: "Contact Us", link: "contact" },
   ];
 
-  const formQuestion = [
+  const formQuestion: FormImputProps = [
     {
       xs: 12,
       name: "question",
@@ -32,7 +38,6 @@ const Hero = ({ data }: { data: string }) => {
       multiline: true,
     },
   ];
-  console.log(data);
 
   return (
     <Box className="py-[2em] px-[1em]">
@@ -77,11 +82,12 @@ const Hero = ({ data }: { data: string }) => {
   );
 };
 
-const Questions = ({ list }: { list: string }) => {
-  const [expand, setExpand] = useState(null);
+const Questions = ({ list }: { list: FaqCategory[] }) => {
+  const [expand, setExpand] = useState<string | null>(null);
 
+  // Clicking the open category now closes it (before, it never could)
   const hundleExpand = (key: string) => {
-    setExpand(expand !== key ? key : expand);
+    setExpand(expand === key ? null : key);
   };
 
   return (
@@ -100,13 +106,15 @@ const Questions = ({ list }: { list: string }) => {
             <IText style="title">{item.category} </IText>
           </Box>
           <Box className="rounded-[2em]" sx={{ boxShadow: "0 5px #1212125c" }}>
-            <Collapse
-              in={expand === item.category && expand !== null}
-              timeout={800}
-            >
-              {item.questions.map((qs, i) => (
-                <Box key={qs} sx={{ cursor: "unset" }}>
-                  <Box className=" red px-[1.5em] sm:px-[4em] pb-[2em]" sx={{}}>
+            <Collapse in={expand === item.category} timeout={800}>
+              {item.questions.map((qs) => (
+                <Box
+                  key={qs.question} // was key={qs}, an object
+                  sx={{ cursor: "unset" }}
+                  // clicks on an answer should not close the category
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <Box className=" red px-[1.5em] sm:px-[4em] pb-[2em]">
                     <Box className=" flex">
                       <Box className="h-[2em] aspect-[1/1]  pt-2">
                         <QuestionMark />
@@ -127,4 +135,5 @@ const Questions = ({ list }: { list: string }) => {
     </Box>
   );
 };
+
 export default Hero;

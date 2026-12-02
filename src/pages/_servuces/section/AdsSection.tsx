@@ -1,21 +1,15 @@
-;
 import { AdsCard, ISection, IText, ITextIcon } from "../../../iui/i-material";
+import type { listProps } from "../../../iui/i-material";
 import { Box } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 
-type itemType = {
-  label: string;
-  service: string;
-  img: string;
-};
-
-type ListType = string[];
-
 interface AdsProps {
-  list: ListType;
+  list: listProps[]; // a list of services, shared with AdsCard
 }
 
-const AdsSection = ({ list }: itemType) => {
+// BUG FIX: props were typed as `itemType` (a single service), so `list`
+// did not exist on it. They now use AdsProps.
+const AdsSection = ({ list }: AdsProps) => {
   const navigate = useNavigate();
   const color = "text.primary";
 
@@ -27,11 +21,12 @@ const AdsSection = ({ list }: itemType) => {
             Explore Our Services
           </IText>
           <IText color={color} center smAlign="left">
-            Here are our services that helps in decision making and publication
-            leady.
+            Here are our services that help in decision making and publication
+            readiness.
           </IText>
         </Box>
-        <AdsCard list={list} disableTyle />
+        {/* `disableTyle` removed: AdsCard has no such prop */}
+        <AdsCard list={list} />
         <Box className="">
           <ITextIcon
             onClick={() => navigate("service")}
@@ -46,4 +41,3 @@ const AdsSection = ({ list }: itemType) => {
 };
 
 export default AdsSection;
-//

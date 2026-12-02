@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Box, Grid } from "@mui/material";
 import {
   IIcon,
@@ -32,6 +32,15 @@ interface BioProps {
 const BioSection = ({ members, memberIn, setMember }: BioProps) => {
   const [memberName, setMemberName] = useState(memberIn ?? "");
 
+  // Points at the top of the bio section so we can scroll back to it
+  const topRef = useRef<HTMLDivElement>(null);
+
+  // Switch to the clicked member, then scroll up to their bio
+  const handleSelectMember = (name: string) => {
+    setMemberName(name);
+    topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   // `find` returns undefined when nothing matches, so handle that case
   // instead of destructuring it (which would crash the page).
   const toView = members.find((member) => member?.name === memberName);
@@ -51,7 +60,11 @@ const BioSection = ({ members, memberIn, setMember }: BioProps) => {
 
   return (
     <>
-      <Box className="px-[1em] pb-[4em]" sx={{ minHeight: "92dvh" }}>
+      <Box
+        ref={topRef}
+        className="px-[1em] pb-[4em]"
+        sx={{ minHeight: "92dvh", scrollMarginTop: "1em" }}
+      >
         <Box className="pt-[1em] flex justify-right items-right">
           <IIcon
             onClick={() => setMember("")}
@@ -134,7 +147,7 @@ const BioSection = ({ members, memberIn, setMember }: BioProps) => {
                     img={member.img}
                     role={member.role}
                     name={member.name}
-                    setMember={setMemberName}
+                    setMember={handleSelectMember}
                   />
                 </Box>
               </Grid>

@@ -2,18 +2,21 @@ import { Box, Stack, Grid } from "@mui/material";
 import { ISection, IText } from "../../../iui/i-material";
 import { motion } from "framer-motion";
 
-interface missionProps {
-  ambition:string; objectives:string; overall_goal:string;
-}
-
+// One objective: an icon with a short label
 type itemTypes = {
   icon: React.ReactElement;
-  label:string
-}
-interface MissionType  {
-  mission:missionProps
+  label: string;
+};
+
+interface missionProps {
+  ambition: string;
+  objectives: itemTypes[]; // was string, but it is a list
+  overall_goal: string;
 }
 
+interface MissionType {
+  mission: missionProps;
+}
 
 const Mission = ({ mission }: MissionType) => {
   const { ambition, objectives, overall_goal } = mission;
@@ -55,9 +58,11 @@ const Mission = ({ mission }: MissionType) => {
             </Grid>
             <Grid size={{ xs: 12 }}>
               <Stack className=" flex-wrap gap-[1em] py-[3em]" direction="row">
-                {objectives?.map((item: any, i: number) => (
+                {objectives?.map((item, i) => (
                   <Box
-                    initial={{ x: { xs: -10 } }}
+                    // framer-motion takes plain numbers. `{ xs: -10 }` is
+                    // MUI syntax, which it does not understand.
+                    initial={{ x: -10 }}
                     whileInView={{ x: 0 }}
                     transition={{ delay: 0.3 * i, duration: 0.3 }}
                     viewport={{ once: true }}

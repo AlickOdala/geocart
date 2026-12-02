@@ -401,7 +401,6 @@ export const IImage = ({ src, disableClick }: ImageProps) => {
           scale: expanded && !disableClick ? 1 : disableClick ? 1 : 1.1,
           zIndex: expanded && !disableClick ? 10 : 1,
         }}
-        className="dbg"
         sx={[
           {
             position: expanded && !disableClick ? "relative" : "absolute",
@@ -670,7 +669,7 @@ export const IProfile = ({
             </Stack>
             <ITextIcon
               textcolor="primary.main"
-              onClick={() => navigate(`/team/${name}`)}
+              onClick={() => navigate(`/team/${encodeURIComponent(name)}`)}
               sx={{ mt: "1em" }}
             >
               View Bio
@@ -807,9 +806,12 @@ type ToastType = "success" | "error" | "warning";
 export const IForm = ({
   formInput,
   message,
+  hiddenFields,
 }: {
   formInput: FormImputProps;
   message?: string;
+  // Extra values sent with the form but not shown, e.g. { service: "Cartography" }
+  hiddenFields?: Record<string, string>;
 }) => {
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState<{
@@ -883,6 +885,9 @@ export const IForm = ({
   return (
     <Box component="form" onSubmit={hundleSubmit} className="">
       <input type="checkbox" name="botcheck" style={{ display: "none" }} />
+      {Object.entries(hiddenFields ?? {}).map(([key, value]) => (
+        <input key={key} type="hidden" name={key} value={value} readOnly />
+      ))}
       <Grid container spacing={2}>
         {formInput.map((input, i) => {
           const {

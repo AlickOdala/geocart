@@ -1,4 +1,3 @@
-;
 import {
   ICard,
   IProfile,
@@ -8,31 +7,24 @@ import {
 } from "../../../iui/i-material";
 import { Box, Grid } from "@mui/material";
 import { useNavigate } from "react-router-dom";
-
-type teamItem = {
-  name: string;
-  role: string;
-  skills: string;
-  education: string;
-  eperience: string;
-};
+import type { Member } from "./bio";
 
 interface AdsProps {
-  team: teamItem;
+  team: Member[]; // was a single teamItem, but it is a list
 }
 
 const AdsSection = ({ team }: AdsProps) => {
   const navigate = useNavigate();
 
   return (
-    <ISection title="Out Team">
+    <ISection title="Our Team">
       <Box className=" flex flex-col gap-[2em]">
-        <IText style="title">Meet Out Team</IText>
+        <IText style="title">Meet Our Team</IText>
         <Grid container className=" red" spacing={4}>
-          {team.map((member: teamItem) => {
+          {team.map((member) => {
             const { name, role, img } = member;
             return (
-              <Grid size={{ xs: 12, sm: 4 }} className="">
+              <Grid key={name} size={{ xs: 12, sm: 4 }} className="">
                 <IProfile style="card" name={name} role={role} img={img} />
               </Grid>
             );
