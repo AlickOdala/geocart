@@ -8,7 +8,7 @@ interface aboutEntires {
 }
 
 interface AboutTypes {
-  datset: aboutEntires;
+  dataset: aboutEntires;
 }
 
 const Hero = ({ dataset }: AboutTypes) => {
@@ -18,7 +18,7 @@ const Hero = ({ dataset }: AboutTypes) => {
 
   const detail = about.details;
   const goalDetails = goals.details;
-  const { desc, objects } = goalDetails;
+  const { desc } = goalDetails;
 
   console.log(desc);
 
