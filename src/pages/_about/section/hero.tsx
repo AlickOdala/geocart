@@ -5,6 +5,7 @@ interface aboutEntires {
   title: string;
   description: string;
   details: string;
+  pages: string;
 }
 
 interface AboutTypes {
