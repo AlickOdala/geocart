@@ -1,8 +1,8 @@
-import { IText, ITextIcon, IBgImage } from "../../../iui/i-material";
+import { IText, ITextIcon, IBgImage, ICard } from "../../../iui/i-material";
 import { motion } from "framer-motion";
 import { useNavigate, useOutletContext } from "react-router-dom";
 import { Insights, Map, Public, School } from "@mui/icons-material";
-import { Box, Stack } from "@mui/material";
+import { Box, Stack, Grid, Toolbar } from "@mui/material";
 
 type Welcome = {
   heading: string;
@@ -21,7 +21,8 @@ const HelloPage = () => {
   const navigate = useNavigate();
 
   const { heading, subhead } = hello;
-  const fontSize = { fontSize: { xs: "2.5em", sm: "4em" } };
+  const fontSize = { fontSize: { xs: "2em", sm: "4em" } };
+
 
   const CIA = [
     { label: "Reliable Spatial Insight", icon: <Insights sx={fontSize} /> },
@@ -34,89 +35,113 @@ const HelloPage = () => {
   ];
 
   return (
-    <IBgImage img="/pcmap.webp">
-      <Box
-        className=" h-[92dvh] pt-[30%] sm:pt-[15%] flex flex-col gap-[3em] px-[1em]"
-        sx={{ justifyContent: "space-between" }}
-      >
-        <Box
-          className=" h-[60%] flex flex-col grow"
-          sx={{ justifyContent: "space-around" }}
-        >
-          <Box className="bdg red flex flex-col gap-[3em] py-[1em]">
-            <IText
-              style="title"
-              smAlign="left"
-              center
-              fx={1.3}
-              color="primary.main"
+    <IBgImage img="/pcmap.webp" blur={0.5}>
+      <Box className=" red h-[100dvh] px-[1em]">
+        <Grid container className="" spacing={2}>
+          <Grid className="" size={{ xs: 12, sm: 8 }}>
+            <Box
+              className=" flex flex-col gap-[1em] pt-[5em]"
+              sx={{ minHeight: { xs: "60dvh" } }}
             >
-              {heading}
-            </IText>
-            <IText
-              smAlign="left"
-              center
-              fm={1.8}
+              <Box className="red mb-[2em]">
+                <IText style="title" fx={2}>
+                  Welcome!
+                </IText>
+                <IText style="caption" fx={1.5}>
+                  To GeoCart Spatial Solutions, Feel Free!.
+                </IText>
+              </Box>
+              <ICard
+                className=" flex flex-col gap-[2em]"
+                sx={{
+                  background: "transparent",
+                  border: "1px solid primary.main",
+                  height: "",
+                }}
+              >
+                <>
+                  <Box className=" red">
+                    <IText
+                      style="title"
+                      smAlign="left"
+                      center
+                      fx={1.3}
+                      color="primary.main"
+                    >
+                      {heading}
+                    </IText>
+                  </Box>
+                  <Box className=" red">
+                    <IText
+                      smAlign="left"
+                      center
+                      fm={1.8}
+                      sx={{
+                        width: { sm: "70%" },
+                      }}
+                    >
+                      <Box
+                        component="span"
+                        sx={{ color: "primary.light", fontWeight: "bold" }}
+                      >
+                        {dataset.site}
+                      </Box>
+                      {subhead}
+                    </IText>
+                  </Box>
+                  <ITextIcon
+                    disableStyle
+                    bolder
+                    textcolor="white"
+                    onClick={() => navigate("/contact")}
+                  >
+                    Get Started
+                  </ITextIcon>
+                </>
+              </ICard>
+            </Box>
+          </Grid>
+          <Grid className="" size={{ xs: 12, sm: 4 }}>
+            <Box
+              className=" red "
               sx={{
-                width: { sm: "70%" },
+                height: { xs: "20dvh" },
+                bottom: { sm: "6em" },
+                position: { sm: "absolute" },
               }}
             >
-              <Box
-                component="span"
-                sx={{ color: "primary.light", fontWeight: "bold" }}
+              <Grid
+                container
+                spacing={{ xs: 1, sm: 5 }}
+                sx={{ display: { sm: "" }, px: 2 }}
+                className=""
               >
-                {dataset.site}
-              </Box>
-              {subhead}
-            </IText>
-          </Box>
-          <Box
-            className="pt-[4em]"
-            sx={{
-              display: "flex",
-              justifyContent: { xs: "center", sm: "left" },
-            }}
-          >
-            <ITextIcon
-              disableStyle
-              bolder
-              textcolor="white"
-              onClick={() => navigate("/contact")}
-            >
-              Get Started
-            </ITextIcon>
-          </Box>
-        </Box>
-        <Box className="">
-          <Stack
-            component={motion.div}
-            className=" h-[fit]  content-border flex "
-            direction="row"
-            spacing={{ xs: 1, sm: 5 }}
-            sx={{}}
-          >
-            {CIA.map((item, i) => (
-              <Box
-                key={i}
-                component={motion.div}
-                className=" flex gap-[1em] items-center"
-                initial={{ x: "100%" }}
-                animate={{
-                  x: [0, "-100%"],
-                  transition: { repeat: Infinity, duration: 10 },
-                }}
-                sx={{ width: { xs: "300px", sm: "30%" }, flexShrink: 0 }}
-              >
-                <Box className=" h-[3em] sm:h-[4em] aspect-[1/1]">
-                  {item.icon}
-                </Box>
-                <Box>
-                  <IText>{item.label}</IText>
-                </Box>
-              </Box>
-            ))}
-          </Stack>
-        </Box>
+                {CIA.map((item, i) => (
+                  <Box
+                    component={Grid}
+                    size={6}
+                    key={i}
+                    // component={motion.div}
+                    className=" flex gap-[1em] items-center"
+                    initial={{ x: "100%" }}
+                    animate={{
+                      x: [0, "-100%"],
+                      transition: { repeat: Infinity, duration: 10 },
+                    }}
+                    //sx={{ width: { xs: "300px", sm: "30%" }, flexShrink: 0 }}
+                  >
+                    <Box className=" h-[3em] sm:h-[4em] aspect-[1/1]">
+                      {item.icon}
+                    </Box>
+                    <Box>
+                      <IText>{item.label}</IText>
+                    </Box>
+                  </Box>
+                ))}
+              </Grid>
+            </Box>
+          </Grid>
+        </Grid>
       </Box>
     </IBgImage>
   );

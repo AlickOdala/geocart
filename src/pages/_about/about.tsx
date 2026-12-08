@@ -28,6 +28,8 @@ const About = ({ ads }: AboutType) => {
   const about = page.about;
   const goal = page.goals;
 
+  console.log(dataset);
+
   const size = {
     fontSize: { xs: "3em", sm: "4em" },
     color: "#f5f5f57c",
@@ -94,24 +96,25 @@ const About = ({ ads }: AboutType) => {
 
   return (
     <>
-      <HeroSection about={about} />
-      <MissionSection mission={mission} />
+      <HeroSection dataset={dataset} />
+    </>
+  );
+};
+
+export default About;
+/**
+ * <MissionSection mission={mission} />
       <SnapService />
       <ISection title="Our Purpose">
         <PurposeSection />
       </ISection>
       <ISection title="Our Service">
         <IText style="title"> Lets Start Your Project Now!</IText>
-        {/* `service` is sent with the message, so the email subject
-            no longer says "null" */}
+
         <IForm
           formInput={formImput}
           message="About"
           hiddenFields={{ service: "About page inquiry" }}
         />
       </ISection>
-    </>
-  );
-};
-
-export default About;
+ */

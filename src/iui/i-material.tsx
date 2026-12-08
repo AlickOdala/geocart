@@ -77,6 +77,7 @@ interface CardProps {
   sx?: SxProps<Theme>;
   className?: string;
   background?: string;
+
 }
 
 type BtnProps = Omit<ButtonProps, "sx"> & {
@@ -163,10 +164,10 @@ export const IText = ({
         sx={[
           {
             fontSize: title
-              ? { xs: `${fx * 1.3}em`, md: `${fm || fx * 3}em` }
+              ? { xs: `${fx * 1.3}em`, md: `${fm || fx * 2}em` }
               : caption
                 ? { xs: `${fx * 0.7}em`, md: `${fm || fx * 0.9}em` }
-                : { xs: `${fx}em`, md: `${fm || fx * 1.5}em` },
+                : { xs: `${fx}em`, md: `${fm || fx * 1}em` },
             lineHeight: title ? 1.1 : 1.3,
             letterSpacing: title ? "-0.02em" : "0.01em",
             fontWeight: bold ? "bold" : title ? "bold" : 400,
@@ -329,6 +330,7 @@ export const ICard = ({
   sx,
   className,
   background,
+
 }: CardProps) => {
   const BackgroundImage = {
     position: "relative",
@@ -356,6 +358,7 @@ export const ICard = ({
           bgcolor: "#1743747c",
           boxShadow: 3,
           flexFlow: direction,
+
         },
         ...mergeSx(sx),
         background ? BackgroundImage : false,
@@ -424,12 +427,14 @@ export const IBgImage = ({
   img,
   children,
   sx,
+  blur = 1,
 }: {
   height?: string;
   width?: string;
   img?: string;
   children?: React.ReactNode;
   sx?: SxProps<Theme>;
+  blur: number;
 }) => {
   return (
     <Box
@@ -447,7 +452,7 @@ export const IBgImage = ({
             backgroundSize: "cover",
             backgroundRepeat: "no-repeat",
             opacity: 0.4,
-            filter: "blur(3px)",
+            filter: `blur(${blur}px)`,
 
             top: 0,
             right: 0,
