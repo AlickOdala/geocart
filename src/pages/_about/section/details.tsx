@@ -195,7 +195,7 @@ const Hero = ({ dataset, ref }: AboutProps) => {
               title={sections.about.title}
             >
               {about.details.map((text, i) => (
-                <IText key={i}  props={tight}>
+                <IText key={i} props={tight}>
                   {text}
                 </IText>
               ))}
@@ -260,9 +260,7 @@ const Goals = ({ goals, sections }: PagesData) => {
               <IText bold fx={1} props={tight}>
                 {o.point}
               </IText>
-              <IText props={tight}>
-                {o.desc}
-              </IText>
+              <IText props={tight}>{o.desc}</IText>
             </Box>
           </Box>
         ))}
