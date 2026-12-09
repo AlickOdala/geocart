@@ -1,16 +1,12 @@
 import { useEffect, type Dispatch, type SetStateAction } from "react";
 import {
   AppBar,
-  Box,
-  IconButton,
   Stack,
   Toolbar,
   Slide,
   useScrollTrigger,
   useTheme,
   useMediaQuery,
-  NoSsr,
-  Typography,
 } from "@mui/material";
 
 import {

@@ -35,7 +35,7 @@ const Geocart = ({ xs = 1, sm = 1.3, ...props }: textProps) => {
       onClick={() => navigate("/")}
       className="border-sm h-[1.6em] aspect-[1/1] text-lg"
     >
-      <Box className="h-[1.2em] aspect-[1/1] mr-[0.5em]" component="img" src={logo} />
+      <Box className="h-[32px] aspect-[1/1] mr-[0.5em]" component="img" src={logo} />
 
         <Typography sx={sx.geo}>Geo</Typography>
       <Typography sx={sx.cart}>Cart</Typography>

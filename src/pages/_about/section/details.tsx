@@ -101,6 +101,7 @@ const Hero = ({ dataset, ref }: AboutProps) => {
             sx={{ display: { xs: "none", sm: "block" } }}
           >
             <Box
+              className="h-full"
               component="nav"
               sx={{
                 position: "sticky",
