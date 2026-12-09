@@ -5,8 +5,75 @@
     "subhead": ", helps Researchers, NGOs and Organizations transform complex geospatial data into clear, publication-ready maps."
   },
   "pages": {
+    "sections": {
+      "about": {
+        "title": "About GeoCart Spatial Solutions",
+        "home": {
+          "title": "Who We Are",
+          "desc": "A Malawi-based geospatial analysis and cartography partner turning complex spatial data into decision-ready maps. Find out how we work.",
+          "cta": "About Us"
+        }
+      },
+      "goals": {
+        "title": "Our Goals",
+        "home": {
+          "title": "Where We Are Headed",
+          "desc": "We want high-quality geospatial analysis and mapping to be within reach of the people who need it. See the goals that guide our work.",
+          "cta": "See Our Goals"
+        }
+      },
+      "services": {
+        "title": "Our Services",
+        "home": {
+          "title": "What We Do",
+          "desc": "From geospatial analysis and cartography to GIS training and one-on-one coaching, see how we can support your work.",
+          "cta": "Explore Services"
+        }
+      },
+      "our_work": {
+        "title": "Our Work",
+        "intro": "A selection of projects we have delivered.",
+        "home": {
+          "title": "Projects We Have Delivered",
+          "desc": "Free GIS courses, one-on-one training and study area maps for researchers. Take a look at what we have done.",
+          "cta": "View Our Work"
+        }
+      },
+      "why_choose_us": {
+        "title": "Why Choose GeoCart Spatial Solutions",
+        "home": {
+          "title": "Why GeoCart",
+          "desc": "Publication-standard maps, research-informed expertise and skills that stay with you. Discover what sets us apart.",
+          "cta": "Why Choose Us"
+        }
+      },
+      "team": {
+        "title": "Our Team",
+        "intro": "GeoCart Spatial Solutions brings together training in geospatial analysis with real research and fieldwork experience. This means our maps and analysis are accurate and useful to the people who rely on them.",
+        "home": {
+          "title": "Meet the Team",
+          "desc": "Meet the analysts behind every map, and read their full biographies.",
+          "cta": "Meet Our Team"
+        }
+      },
+      "contact": {
+        "title": "Contact Us",
+        "home": {
+          "title": "Let's Talk",
+          "desc": "Have a project, a training need or a question? Send us a message or reach us directly.",
+          "cta": "Contact Us"
+        }
+      },
+      "faq": {
+        "title": "Frequently Asked Questions",
+        "home": {
+          "title": "Got Questions?",
+          "desc": "Quick answers about our services, training and support.",
+          "cta": "Read the FAQs"
+        }
+      }
+    },
     "about": {
-      "title": "About GeoCart Spatial Solutions",
       "description": "GeoCart Spatial Solutions is a geospatial analysis and cartography partner based in Malawi. We turn complex spatial data into clear, decision-ready maps that meet international publication standards.",
       "details": [
         "GeoCart Spatial Solutions is a geospatial analysis and cartography partner based in Malawi. We turn complex spatial data into clear, decision-ready maps that meet international publication standards.",
@@ -18,99 +85,115 @@
         "NGOs",
         "Gvt-linked programmes",
         "Private sector teams"
-      ],
-      "offerings": ["Geospatial analysis", "Map production", "GIS training"]
+      ]
     },
-    "goals": { 
-      "overall_goal": "make high-quality geospatial analysis and mapping accessible to support better reseach, planning, and decisions.",
-      "ambition": "become a leading geospatial data analysis firm in Malawi and globally.",
-      "objectives": "Deliver reliable spatial insight, Set a high standard in cartography, Build local GIS capacity, Support research and development, Promote data-driven decision-making, Grow as a trusted partner, Become a leading geospatial analysis firm",
-      "details": {
-        "desc": "Our overall goal is to make high-quality geospatial analysis and mapping accessible to the people who need it. We want spatial evidence to support better research, planning and decisions across Malawi and the wider region. Our long-term ambition is to become a leading geospatial data analysis firm, recognised for excellence in Malawi and around the world.",
-        "objects": [
+    "goals": {
+      "overall_goal": "Our overall goal is to make high-quality geospatial analysis and mapping accessible to the people who need it. We want spatial evidence to support better research, planning and decisions across Malawi and the wider region.",
+      "ambition": "Our long-term ambition is to become a leading geospatial data analysis firm, recognised for excellence in Malawi and around the world.",
+      "objectives": [
+        {
+          "point": "Deliver reliable spatial insight",
+          "desc": "Provide accurate, well-documented analysis that researchers, NGOs and organisations can trust and act on."
+        },
+        {
+          "point": "Set a high standard in cartography",
+          "desc": "Produce maps that are clear, professional and ready for international publication."
+        },
+        {
+          "point": "Build local GIS capacity",
+          "desc": "Train students, researchers and professionals so that more people can use geospatial tools confidently."
+        },
+        {
+          "point": "Support research and development",
+          "desc": "Strengthen technical reports, project proposals and scientific publications with sound spatial evidence."
+        },
+        {
+          "point": "Promote data-driven decision-making",
+          "desc": "Help organisations in sectors such as agriculture, aquaculture, environment and community development use spatial data in planning."
+        },
+        {
+          "point": "Grow as a trusted partner",
+          "desc": "Build long-term relationships with clients by delivering quality work, clear communication and practical support."
+        },
+        {
+          "point": "Become a leading geospatial analysis firm",
+          "desc": "Be recognised in Malawi and beyond as one of the best in our field, known for the quality, reliability and impact of our work."
+        }
+      ]
+    },
+    "services": [
+      {
+        "title": "Geospatial Analysis",
+        "img": "/sample/Malingunde.webp",
+        "desc": "We analyse spatial data to answer real questions and support evidence-based decisions. Our work includes:",
+        "points": [
           {
-            "point": "Deliver reliable spatial insight",
-            "desc": "Provide accurate, well-documented analysis that researchers, NGOs and organisations can trust and act on."
+            "point": "Spatial data processing and management",
+            "desc": "Cleaning, georeferencing, projecting and organising spatial datasets from different sources into consistent, analysis-ready geodatabases."
           },
           {
-            "point": "Set a high standard in cartography",
-            "desc": "Produce maps that are clear, professional and ready for international publication."
+            "point": "Field data integration",
+            "desc": "Designing digital surveys in ODK and KoboToolbox, then linking the collected data to GPS locations for mapping and analysis."
           },
           {
-            "point": "Build local GIS capacity: ",
-            "desc": "Train students, researchers and professionals so that more people can use geospatial tools confidently."
+            "point": "Spatial pattern and hotspot analysis",
+            "desc": "Identifying clusters, gradients and trends in the distribution of people, resources, incidents or activities."
           },
           {
-            "point": "Support research and development",
-            "desc": "Strengthen technical reports, project proposals and scientific publications with sound spatial evidence."
+            "point": "Site suitability and land-use analysis",
+            "desc": "Using multi-criteria analysis to identify the best locations for farms, ponds, facilities or interventions."
           },
           {
-            "point": "Promote data-driven decision-making",
-            "desc": "Help organisations in sectors such as agriculture, aquaculture, environment and community development use spatial data in planning."
+            "point": "Remote sensing and image analysis",
+            "desc": "Using satellite imagery to map land cover, water bodies and vegetation, and to track change over time."
           },
           {
-            "point": "Grow as a trusted partner",
-            "desc": "Build long-term relationships with clients by delivering quality work, clear communication and practical support."
+            "point": "Watershed and terrain analysis",
+            "desc": "Delineating catchments, analysing drainage and elevation, and assessing flood and hazard exposure."
           },
           {
-            "point": "Become a leading geospatial analysis firm",
-            "desc": "Be recognised in Malawi and beyond as one of the best in our field, known for the quality, reliability and impact of our work"
+            "point": "Proximity and accessibility analysis",
+            "desc": "Measuring distances, buffers and service coverage to show how communities relate to markets, water sources and infrastructure."
+          },
+          {
+            "point": "Spatial support for research",
+            "desc": "Preparing study area maps, sampling designs and spatial outputs for theses, journal articles and technical reports."
           }
         ]
+      },
+      {
+        "title": "Cartography",
+        "img": "/sample/Fikira Geo.png",
+        "desc": "We design clear, accurate and visually engaging maps for reports, publications, proposals and presentations. Each map follows sound cartographic principles and is formatted to the standard your audience expects.",
+        "points": []
+      },
+      {
+        "title": "GIS Training and Capacity Building",
+        "img": "",
+        "desc": "We deliver structured courses and workshops for organisations, institutions and groups. Training is practical and hands-on, and it is tailored to the participants' background and the tools they will use.",
+        "points": []
+      },
+      {
+        "title": "Individualised GIS Coaching",
+        "img": "",
+        "desc": "We offer one-on-one coaching shaped around your specific needs. It suits students, researchers and professionals who want focused support on a particular project or software.",
+        "points": []
       }
-    },
-    "services": {
-      "geospatial_analysis": [
-        {
-          "point": "Spatial data processing and management",
-          "desc": "Cleaning, georeferencing, projecting and organising spatial datasets from different sources into consistent, analysis-ready geodatabases."
-        },
-        {
-          "point": "Field data integration",
-          "desc": "Designing digital surveys in ODK and KoboToolbox, then linking the collected data to GPS locations for mapping and analysis."
-        },
-        {
-          "point": "Spatial pattern and hotspot analysis",
-          "desc": "Identifying clusters, gradients and trends in the distribution of people, resources, incidents or activities."
-        },
-        {
-          "point": "Site suitability and land-use analysis",
-          "desc": "Using multi-criteria analysis to identify the best locations for farms, ponds, facilities or interventions."
-        },
-        {
-          "point": "Remote sensing and image analysis",
-          "desc": "Using satellite imagery to map land cover, water bodies and vegetation, and to track change over time."
-        },
-        {
-          "point": "Watershed and terrain analysis",
-          "desc": "Delineating catchments, analysing drainage and elevation, and assessing flood and hazard exposure."
-        },
-        {
-          "point": "Proximity and accessibility analysis",
-          "desc": "Measuring distances, buffers and service coverage to show how communities relate to markets, water sources and infrastructure."
-        },
-        {
-          "point": "Spatial support for research",
-          "desc": "Preparing study area maps, sampling designs and spatial outputs for theses, journal articles and technical reports."
-        }
-      ],
-      "cartography": "We design clear, accurate and visually engaging maps for reports, publications, proposals and presentations. Each map follows sound cartographic principles and is formatted to the standard your audience expects.",
-      "gis_training": "We deliver structured courses and workshops for organisations, institutions and groups. Training is practical and hands-on, and it is tailored to the participants' background and the tools they will use.",
-      "individual_coaching": "We offer one-on-one coaching shaped around your specific needs. It suits students, researchers and professionals who want focused support on a particular project or software."
-    },
+    ],
     "our_work": [
       {
         "title": "Introduction to GIS and QGIS: Free Beginner's Course",
         "date": "September 2026",
-        "details": "In September 2026 we delivered a free five-day online course for beginners with no prior GIS experience. A total of 89 participants were trained in loading data, styling maps, basic spatial analysis and producing professional maps in QGIS. Twenty participants went on to earn certificates."
+        "time": "5 days ",
+        "desc": "In September 2026 we delivered a free five-day online course for beginners with no prior GIS experience. A total of 89 participants were trained in loading data, styling maps, basic spatial analysis and producing professional maps in QGIS. Twenty participants went on to earn certificates."
       },
       {
         "title": "Individualised Training: Applied Spatial Analysis for Nutrition and Food Security Research",
-        "details": "We designed and delivered a 24.5-hour one-on-one training programme for a client, built around her research needs. It moved from GIS and QGIS fundamentals to linking household survey data with spatial layers, proximity analysis, network analysis (shortest path, flow mapping and service areas), and mapping trade origin and destination data."
+        "desc": "We designed and delivered a 24.5-hour one-on-one training programme for a client, built around her research needs. It moved from GIS and QGIS fundamentals to linking household survey data with spatial layers, proximity analysis, network analysis (shortest path, flow mapping and service areas), and mapping trade origin and destination data."
       },
       {
         "title": "Study Area Maps for Researchers",
-        "details": "We have produced over 25 study area maps for researchers, for use in theses, articles and technical reports. Each map is designed to a clear, publication-ready standard."
+        "desc": "We have produced over 25 study area maps for researchers, for use in theses, articles and technical reports. Each map is designed to a clear, publication-ready standard."
       }
     ],
     "why_choose_us": [
@@ -123,7 +206,7 @@
         "desc": "Our team understands research from the inside. We have supported academic studies, field surveys and peer-reviewed work, so we know what reviewers, funders and decision-makers look for in spatial outputs."
       },
       {
-        "title": "About GeoCart Spatial Solutions",
+        "title": "Strong field-to-map workflow",
         "desc": "We handle the whole process, from designing digital data collection tools to cleaning, analysing and mapping the results. This reduces errors and keeps your data consistent from the field to the final map."
       },
       {
@@ -146,11 +229,13 @@
     "team": [
       {
         "name": "Gabriel Ngwira",
+        "img": "/team/gab.webp",
         "role": "Managing Director and Lead Geospatial Analyst",
         "skills": ["Geospatial analysis", "Cartography", "GIS training"],
-        "education": "B.Sc. in Aquaculture and Fisheries Science (LUANAR)",
-        "experience": "Produced 25+ study area maps, aquaculture site suitability analysis, multiple GIS trainings and consultancy assignments.",
-        "detail": [
+        "education": [
+          "B.Sc. in Aquaculture and Fisheries Science, Lilongwe University of Agriculture and Natural Resources (LUANAR)"
+        ],
+        "bio": [
           "Gabriel leads GeoCart Spatial Solutions. He oversees the company's geospatial analysis, cartography and training work, manages client relationships, and is responsible for the quality of every map, analysis and training programme we deliver.",
           "His core skills are geospatial analysis, cartography and GIS training. He has carried out multiple geospatial analyses, including an aquaculture site suitability analysis for his B.Sc. project. He has also produced over 25 study area maps for researchers and conducted multiple GIS trainings and consultancy assignments. He works with QGIS and ArcGIS Pro and holds several GIS certifications from reputable organisations, including RCMRD.",
           "This mix of skills suits both his role and the growth of GeoCart. Producing maps for researchers has shown him what publication-standard work requires. Delivering trainings has shown him how to explain technical methods clearly to people at different levels. Together, these strengths allow him to lead the company's technical work and guide its goal of becoming a leading geospatial analysis firm.",
@@ -159,17 +244,26 @@
       },
       {
         "name": "Samuel Lymon",
-        "role": "Operations and Marketing Coordinator, Geospatial Analyst",
+        "img": "/team/samu.webp",
+        "role": "Operations and Marketing Coordinator and Geospatial Analyst",
         "skills": [
           "Weighted overlay analysis",
           "Remote sensing",
           "Land use classification"
         ],
-        "education": "B.Sc. in Aquaculture and Fisheries Science (LUANAR)",
-        "experience": "Coordinates workflows and market outreach, applies QGIS for environmental mapping and climate-smart insights."
+        "education": [
+          "B.Sc. in Aquaculture and Fisheries Science, Lilongwe University of Agriculture and Natural Resources (LUANAR), Bunda Campus",
+          "Developing Aquaculture Co-Management Systems Certification, FAO eLearning Academy"
+        ],
+        "bio": [
+          "Samuel Lymon is the Operations and Marketing Coordinator, as well as a Geospatial Analyst at GeoCart Spatial Solutions. He is dedicated to driving sustainable strategic business growth through data-driven environmental technology.",
+          "In his role, Samuel coordinates core organizational workflows and market outreach while leveraging advanced tools like QGIS to solve complex spatial challenges. His technical expertise includes weighted overlay analysis, remote sensing, and land use classification, which he applies to map environmental data and optimize resource infrastructure. By combining strategic business management with precise spatial data analysis and field experience, Samuel ensures GeoCart Spatial Solutions delivers high-impact, climate-smart geographic insights for clients and communities alike.",
+          "Samuel Lymon holds a Bachelor of Science in Aquaculture and Fisheries Science from Lilongwe University of Agriculture and Natural Resources (LUANAR), Bunda Campus and Developing Aquaculture Co-Management Systems Certification from FAO eLearning Academy."
+        ]
       },
       {
         "name": "Tikondwere Chilinde",
+        "img": "/team/tiko.webp",
         "role": "Treasurer and Geospatial Analyst",
         "skills": [
           "GIS",
@@ -179,29 +273,26 @@
           "Cartography"
         ],
         "education": [
-          "B.Sc. in Natural Resources Management (Land and Water), LUANAR",
+          "B.Sc. in Natural Resources Management (Land and Water), Lilongwe University of Agriculture and Natural Resources (LUANAR)",
           "M.Sc. in Disaster Risk Management (ongoing), Malawi University of Science and Technology (MUST)"
         ],
-        "experience": "Applies GIS and cartographic techniques to environmental management, land and water resources, climate change adaptation, disaster risk reduction, and community development. Supports field data collection, spatial analysis, and research projects for evidence-based planning.",
-        "contribution": "As Treasurer, ensures financial stewardship and sustainability of GeoCart Spatial Solutions, supporting long-term strategic development.",
-        "interests": [
-          "GIS applications",
-          "Disaster risk reduction",
-          "Climate resilience",
-          "Environmental sustainability",
-          "Capacity building through research and training"
+        "bio": [
+          "Tikondwere applies GIS, remote sensing, spatial data analysis, GPS mapping, and cartographic techniques to transform complex datasets into meaningful insights and publication standard maps. His experience spans environmental management, land and water resources, climate change adaptation, disaster risk reduction, and community development. He has supported field data collection, spatial analysis, and research projects that inform evidence-based planning and sustainable resource management.",
+          "As Treasurer, he contributes to the financial stewardship and sustainability of the company, helping ensure that Geo-Cart Spatial Solutions continues to grow as a trusted and reliable geospatial partner. His understanding of both technical operations and organizational management supports the company's long-term strategic development.",
+          "These skills are important to the growth of Geo-Cart Spatial Solutions because they expand the company's capacity to serve clients working in natural resource management, environmental conservation, climate change, and disaster risk management. His expertise help diversify Geo-Cart's service portfolio, strengthen technical analysis, support high quality research outputs, and enhance our company's reputation as a provider of innovative, data-driven spatial solutions. By bridging geospatial technology with environmental and disaster risk expertise, he contributes to the company's vision of becoming a leading geospatial analysis firm in Malawi and beyond.",
+          "He holds a Bachelor of Science in Natural Resources Management (Land and Water) from the Lilongwe University of Agriculture and Natural Resources (LUANAR) and is currently pursuing a Master of Science in Disaster Risk Management at Malawi University of Science and Technology (MUST). His professional interests include GIS applications, disaster risk reduction, climate resilience, environmental sustainability, and capacity building through research and training."
         ]
       }
     ],
     "contacts": [
       {
         "name": "Email",
-        "link": "emailto :geocartspatialsolutions@gmail.com",
+        "link": "mailto:geocartspatialsolutions@gmail.com",
         "contact": "geocartspatialsolutions@gmail.com"
       },
       {
         "name": "WhatsApp",
-        "link": "https://wame/265991607629",
+        "link": "https://wa.me/265991607629",
         "contact": "+265 991 607 629"
       },
       {
@@ -264,7 +355,6 @@
         },
         {
           "category": "Account & Billing",
-
           "questions": [
             {
               "question": "How do I request an invoice?",

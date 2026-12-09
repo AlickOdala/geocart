@@ -11,15 +11,19 @@ import type { FormImputProps } from "../../../iui/i-material";
 import { Box, Grid } from "@mui/material";
 import { CheckCircle, Email, LocationOn, Phone } from "@mui/icons-material";
 import { motion } from "framer-motion";
+import { useParams } from "react-router-dom";
 
 export type ServiceItem = {
   label: string;
-  service: string | string[]; // one text or a list of texts
+  title: string | string[]; // one text or a list of texts
   img?: string;
+  points: string[];
+  desc: string;
 };
 
 interface ServiceProps {
-  list: ServiceItem[];
+  services: ServiceItem[];
+  ref?: any;
 }
 
 // TODO: replace these with your real contact details
@@ -78,9 +82,22 @@ const scrollToId = (id: string) =>
     block: "start",
   });
 
-const ServiceSection = ({ list }: ServiceProps) => {
+const ServiceSection = ({ services, ref }: ServiceProps) => {
+  const { itemName } = useParams();
+
   const formRef = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState("");
+  const paramRef = useParams<HTMLDivElement>(null);
+  //const { toView, setToView } = useState("");
+
+  const hundleParam = (name: string) => {
+    if (name == itemName) {
+      paramRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  };
 
   // "Request this service" -> remember the service, then jump to the form
   const requestService = (label: string) => {
@@ -89,156 +106,174 @@ const ServiceSection = ({ list }: ServiceProps) => {
   };
 
   return (
-    <ISection title="Services" disableGitter>
-      <>
-        {/* ---------- Intro + quick links ---------- */}
-        <Box className="px-[1em] flex flex-col gap-[1em]">
-          <IText style="title">Our Services</IText>
-          <IText>
-            Choose a service to see what we offer, or jump straight to a
-            request.
-          </IText>
-          <Box className="flex flex-wrap gap-[0.5em]">
-            {list.map((item, i) => (
-              <ITextIcon
-                key={item.label}
-                disableStyle
-                bolder
-                textcolor="primary.light"
-                onClick={() => scrollToId(`service-${i}`)}
-              >
-                {item.label}
-              </ITextIcon>
-            ))}
+    <Box ref={ref}>
+      <ISection title="Services" disableGitter>
+        <>
+          {/* ---------- Intro + quick links ---------- */}
+          <Box className="px-[1em] flex flex-col gap-[1em]">
+            <IText style="title">Our Services</IText>
+            <IText>
+              Choose a service to see what we offer, or jump straight to a
+              request.
+            </IText>
+            <Box className="flex flex-wrap gap-[0.5em]">
+              {services?.map((item, i) => (
+                <ITextIcon
+                  key={item.label}
+                  disableStyle
+                  bolder
+                  textcolor="primary.light"
+                  onClick={() => scrollToId(`${item.title}-${i}`)}
+                >
+                  {item.title}
+                </ITextIcon>
+              ))}
+            </Box>
           </Box>
-        </Box>
 
-        {/* ---------- One block per service ---------- */}
-        <Box>
-          {list.map((item, i) => {
-            const points = Array.isArray(item.service)
-              ? item.service.slice(0, 6)
-              : [item.service];
-            const flipped = i % 2 === 1;
+          {/* ---------- One block per service ---------- */}
+          <Box>
+            {services.map((item, i) => {
+              const { title, img, desc, points } = item;
 
-            return (
-              <Box
-                key={item.label}
-                id={`service-${i}`}
-                component={motion.div}
-                initial={{ y: 40, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                viewport={{ once: true, amount: 0.2 }}
-                className="px-[1em] py-[3em]"
-                sx={{
-                  borderBottom: "0.5px solid #00b7f942",
-                  scrollMarginTop: "1em",
-                }}
-              >
-                <Grid container spacing={{ xs: 3, md: 6 }} alignItems="center">
-                  <Grid
-                    size={{ xs: 12, md: 5 }}
-                    sx={{ order: { xs: 1, md: flipped ? 2 : 1 } }}
-                  >
-                    <IImage src={item.img} />
-                  </Grid>
+              const flipped = i % 2 === 1;
+              return (
+                <Box
+                  ref={paramRef}
+                  key={title}
+                  id={`${title}-${i}`}
+                  onChange={() => hundleParam(title)}
+                  component={motion.div}
+                  initial={{ y: 40, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  className="px-[1em] py-[3em]  "
+                  sx={{
+                    borderBottom: "0.5px solid #00b7f942",
+                    scrollMarginTop: "1em",
+                  }}
+                >
+                  <Grid container spacing={{ xs: 3, md: 6 }} className="">
+                    <Grid
+                      size={{ xs: 12, md: 5 }}
+                      sx={{ order: { xs: 1, md: flipped ? 2 : 1 } }}
+                    >
+                      <Box className="">
+                        <IText style="title" fx={1.5}>
+                          {title}
+                        </IText>
+                      </Box>
+                    </Grid>
+                    <Grid
+                      size={{ xs: 12, md: 5 }}
+                      sx={{ order: { xs: 1, md: flipped ? 2 : 1 } }}
+                    >
+                      <IImage src={img} />
+                    </Grid>
 
-                  <Grid
-                    size={{ xs: 12, md: 7 }}
-                    sx={{ order: { xs: 2, md: flipped ? 1 : 2 } }}
-                  >
-                    <IText style="title" color="primary.main">
-                      {String(i + 1).padStart(2, "0")} {item.label}
-                    </IText>
+                    <Grid
+                      size={{ xs: 12, md: 7 }}
+                      sx={{ order: { xs: 2, md: flipped ? 1 : 2 } }}
+                    >
+                      <IText style="title" color="primary.main">
+                        {String(i + 1).padStart(2, "0")} {desc}
+                      </IText>
 
-                    <Box className="flex flex-col gap-[0.2em] py-[0.5em]">
-                      {points.map((point, j) => (
-                        <Box key={j} className="flex gap-[0.8em] items-start">
+                      {points.map((p) => (
+                        <Box
+                          key={p.point}
+                          className="flex gap-[0.7em] items-start"
+                        >
                           <CheckCircle
                             color="primary"
                             fontSize="small"
-                            sx={{ mt: "0.6em", flexShrink: 0 }}
+                            sx={{ mt: "0.4em", flexShrink: 0 }}
                           />
-                          <IText fx={1}>{point}</IText>
+                          <Box>
+                            <IText bold fx={1}>
+                              {p.point}
+                            </IText>
+                            <IText fx={0.95}>{p.desc}</IText>
+                          </Box>
                         </Box>
                       ))}
-                    </Box>
 
-                    <Box className="pt-[1em]">
-                      <ITextIcon onClick={() => requestService(item.label)}>
-                        Request this service
-                      </ITextIcon>
-                    </Box>
+                      <Box className="pt-[1em]">
+                        <ITextIcon onClick={() => requestService(item.label)}>
+                          Request this service
+                        </ITextIcon>
+                      </Box>
+                    </Grid>
                   </Grid>
-                </Grid>
-              </Box>
-            );
-          })}
-        </Box>
-
-        {/* ---------- Form + contact details ---------- */}
-        <Box
-          ref={formRef}
-          className="px-[1em] pb-[2em]"
-          sx={{ scrollMarginTop: "1em" }}
-        >
-          <Box className="flex flex-col gap-[0.5em] pb-[1em]">
-            <IText style="title" center>
-              Lets Get Started
-            </IText>
-            <IText center>
-              {selected
-                ? `You are requesting: ${selected}`
-                : "Request our services today, we are here for you!"}
-            </IText>
+                </Box>
+              );
+            })}
           </Box>
 
-          <Grid container spacing={4}>
-            <Grid size={{ xs: 12, md: 7 }}>
-              <IForm
-                formInput={formInput}
-                message="Service"
-                hiddenFields={{ service: selected || "General inquiry" }}
-              />
-            </Grid>
+          {/* ---------- Form + contact details ---------- */}
+          <Box
+            ref={formRef}
+            className="px-[1em] pb-[2em]"
+            sx={{ scrollMarginTop: "1em" }}
+          >
+            <Box className="flex flex-col gap-[0.5em] pb-[1em]">
+              <IText style="title" center>
+                Lets Get Started
+              </IText>
+              <IText center>
+                {selected
+                  ? `You are requesting: ${selected}`
+                  : "Request our services today, we are here for you!"}
+              </IText>
+            </Box>
 
-            <Grid size={{ xs: 12, md: 5 }}>
-              <ICard sx={{ m: 0 }}>
-                <Box className="flex flex-col gap-[1.5em]">
-                  <IText style="title" fx={1}>
-                    Contact Us
-                  </IText>
-                  {contactInfo.map((c) => (
-                    <Box
-                      key={c.label}
-                      className="flex gap-[1em] items-center  "
-                      //sx={{ overflow: "hidden" }}
-                    >
-                      <Box sx={{ color: "primary.light", display: "flex" }}>
-                        {c.icon}
+            <Grid container spacing={4}>
+              <Grid size={{ xs: 12, md: 7 }}>
+                <IForm
+                  formInput={formInput}
+                  message="Service"
+                  hiddenFields={{ service: selected || "General inquiry" }}
+                />
+              </Grid>
+
+              <Grid size={{ xs: 12, md: 5 }}>
+                <ICard sx={{ m: 0 }}>
+                  <Box className="flex flex-col gap-[1.5em]">
+                    <IText style="title" fx={1}>
+                      Contact Us
+                    </IText>
+                    {contactInfo.map((c) => (
+                      <Box
+                        key={c.label}
+                        className="flex gap-[1em] items-center  "
+                        //sx={{ overflow: "hidden" }}
+                      >
+                        <Box sx={{ color: "primary.light", display: "flex" }}>
+                          {c.icon}
+                        </Box>
+                        <Box className="flex flex-col gap-[0.2em] ">
+                          <IText style="caption" sx={{ p: 0 }}>
+                            {c.label}
+                          </IText>
+                          <IText
+                            bold
+                            sx={{ p: 0 }}
+                            className="flex flex-wrap w-full"
+                            fx={0.7}
+                          >
+                            {c.value}
+                          </IText>
+                        </Box>
                       </Box>
-                      <Box className="flex flex-col gap-[0.2em] ">
-                        <IText style="caption" sx={{ p: 0 }}>
-                          {c.label}
-                        </IText>
-                        <IText
-                          bold
-                          sx={{ p: 0 }}
-                          className="flex flex-wrap w-full"
-                          fx={0.7}
-                        >
-                          {c.value}
-                        </IText>
-                      </Box>
-                    </Box>
-                  ))}
-                </Box>
-              </ICard>
+                    ))}
+                  </Box>
+                </ICard>
+              </Grid>
             </Grid>
-          </Grid>
-        </Box>
-      </>
-    </ISection>
+          </Box>
+        </>
+      </ISection>
+    </Box>
   );
 };
 

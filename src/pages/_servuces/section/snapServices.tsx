@@ -10,6 +10,14 @@ import {
 import { useNavigate, useOutletContext } from "react-router-dom";
 import { IText, ITextIcon } from "../../../iui/i-material";
 
+// A service as it appears in the JSON
+type ServiceData = {
+  title: string;
+  img?: string;
+  desc: string;
+  points: { point: string; desc: string }[];
+};
+
 type ListProp = {
   label: string;
   service: string | string[]; // one text or a list of texts
@@ -36,37 +44,24 @@ const SnapService = () => {
 
   const services = dataset?.pages?.services ?? [];
 
-  const list: ListProp[] = [
-    {
-      label: "Geospatial Analysis",
-      service: services[0],
-      img: "/sample/Malingunde.webp",
-      icon: <Insights sx={badgeIcon} />,
-    },
-    {
-      label: "Cartography",
-      service: services[1],
-      img: "/sample/Fikira Geo.png",
-      icon: <Map sx={badgeIcon} />,
-    },
-    {
-      label: "GIS Training",
-      service: services[2],
-      img: "",
-      icon: <School sx={badgeIcon} />,
-    },
+  const icons = [
+    <Insights sx={badgeIcon} />,
+    <Map sx={badgeIcon} />,
+    <School sx={badgeIcon} />,
   ];
+
+  // The first 3 services become cards. A service with points shows the point
+  // titles, and one without shows its description.
 
   // Keeps the dots in step with the card that is currently in view (mobile)
   const handleScroll = () => {
     const el = scrollRef.current;
     if (!el) return;
-    const cardWidth = el.scrollWidth / list.length;
-    setActive(Math.min(list.length - 1, Math.round(el.scrollLeft / cardWidth)));
+    const cardWidth = el.scrollWidth / services.length;
+    setActive(
+      Math.min(services.length - 1, Math.round(el.scrollLeft / cardWidth)),
+    );
   };
-
-  const openService = (label: string) =>
-    navigate({ pathname: "service", hash: `#${slugify(label)}` });
 
   return (
     <Box className="py-[2em]">
@@ -97,23 +92,23 @@ const SnapService = () => {
           "&::-webkit-scrollbar": { display: "none" },
         }}
       >
-        {list.map((item) => {
-          const { label, service, img, icon } = item;
-          const points = Array.isArray(service)
-            ? service.slice(0, 2)
-            : service
-              ? [service]
+        {services.map((item, j) => {
+          const { title, desc, img, icon } = item;
+          const points = Array.isArray(desc)
+            ? desc.slice(0, 2)
+            : desc
+              ? [desc]
               : [];
 
           return (
             <Box
-              key={label}
+              key={title}
               role="link"
               tabIndex={0}
-              onClick={() => openService(label)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") openService(label);
-              }}
+              //onClick={() => navigate(`service/${title}`)}
+              /* onKeyDown={(e) => {
+                if (e.key === "Enter") navigate(title);
+              }}*/
               sx={{
                 flexShrink: 0,
                 width: { xs: "85%", sm: "60%", md: "auto" },
@@ -134,7 +129,7 @@ const SnapService = () => {
                 <Box
                   component="img"
                   src={img || "/pcmap.webp"}
-                  alt={label}
+                  alt={title}
                   loading="lazy"
                   sx={{
                     width: "100%",
@@ -151,6 +146,7 @@ const SnapService = () => {
                       "linear-gradient(to top, #174374 0%, transparent 60%)",
                   }}
                 />
+
                 <Box
                   sx={{
                     position: "absolute",
@@ -167,7 +163,7 @@ const SnapService = () => {
                     boxShadow: 3,
                   }}
                 >
-                  {icon}
+                  {icons[j]}
                 </Box>
               </Box>
 
@@ -182,7 +178,7 @@ const SnapService = () => {
                 }}
               >
                 <IText style="title" fm={1.6}>
-                  {label}
+                  {title}
                 </IText>
 
                 <Box sx={{ flexGrow: 1 }}>
@@ -199,8 +195,12 @@ const SnapService = () => {
                 </Box>
 
                 <Box>
-                  <ITextIcon disableStyle textcolor="primary.light">
-                    Learn more&nbsp;
+                  <ITextIcon
+                    disableStyle
+                    textcolor="primary.light"
+                    onClick={() => navigate(`service/${title}`)}
+                  >
+                    Learn more
                     <ArrowForward fontSize="small" />
                   </ITextIcon>
                 </Box>
@@ -212,7 +212,6 @@ const SnapService = () => {
 
       {/* ---------- Dots (mobile only) ---------- */}
       <Box
-        className=""
         sx={{
           display: { xs: "flex", md: "none" },
           justifyContent: "center",
@@ -220,7 +219,7 @@ const SnapService = () => {
           pt: 1.5,
         }}
       >
-        {list.map((item, i) => (
+        {services.map((item, i) => (
           <Box
             key={item.label}
             sx={{
@@ -236,7 +235,7 @@ const SnapService = () => {
 
       {/* ---------- All services ---------- */}
       <Box className="flex justify-center pt-[1.5em]">
-        <ITextIcon onClick={() => navigate("service")}>
+        <ITextIcon onClick={() => navigate("desc")}>
           View all services
         </ITextIcon>
       </Box>

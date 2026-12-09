@@ -72,12 +72,11 @@ interface CardProps {
   fcolor?: string;
   scolor?: string;
   width?: string;
-  children: React.ReactElement;
+  children: React.ReactElement | React.ReactElement[];
   direction?: string;
   sx?: SxProps<Theme>;
   className?: string;
   background?: string;
-
 }
 
 type BtnProps = Omit<ButtonProps, "sx"> & {
@@ -330,7 +329,6 @@ export const ICard = ({
   sx,
   className,
   background,
-
 }: CardProps) => {
   const BackgroundImage = {
     position: "relative",
@@ -358,7 +356,6 @@ export const ICard = ({
           bgcolor: "#1743747c",
           boxShadow: 3,
           flexFlow: direction,
-
         },
         ...mergeSx(sx),
         background ? BackgroundImage : false,
@@ -421,21 +418,86 @@ export const IImage = ({ src, disableClick }: ImageProps) => {
   );
 };
 
+type Dir = "top" | "bottom" | "left" | "right";
+
+// One value, or a value per breakpoint: 0, "10%", { xs: 0, sm: "auto" }
+type Pos =
+  | string
+  | number
+  | {
+      xs?: string | number;
+      sm?: string | number;
+      md?: string | number;
+      lg?: string | number;
+    };
+
+type BgPos = string | { xs?: string; sm?: string; md?: string; lg?: string };
+
 export const IBgImage = ({
-  height = "60%",
-  width = "60%",
+  height = "60%", // height of the image on phones (xs)
+  width = "60%", // width of the image on sm and above
   img,
   children,
   sx,
-  blur = 1,
+  blur = 1, // was required in the type, so leaving it out was an error
+  opacity = 0.4,
+  // Where the image sits. Defaults are the old fixed values:
+  // top-right on sm and above, full width across the top on phones.
+  top = 0,
+  right = 0,
+  bottom = { xs: "auto", sm: "auto" },
+  left = { xs: 0, sm: "auto" },
+  bgPosition = { xs: "center top", sm: "left top" },
+  // Which side the image fades out towards. If you move the image to the
+  // left, set fadeSm="right" so the fade still points away from the edge.
+  fadeXs = "bottom",
+  fadeSm = "left",
+  // true = the image stays still while the page scrolls over it
+  parallax = false,
 }: {
   height?: string;
   width?: string;
   img?: string;
   children?: React.ReactNode;
   sx?: SxProps<Theme>;
-  blur: number;
+  blur?: number;
+  opacity?: number;
+  top?: Pos;
+  right?: Pos;
+  bottom?: Pos;
+  left?: Pos;
+  bgPosition?: BgPos;
+  fadeXs?: Dir;
+  fadeSm?: Dir;
+  parallax?: boolean;
 }) => {
+  const maskXs = `linear-gradient(to ${fadeXs}, transparent 0%, black 50%, black 0%, transparent 100%)`;
+  const maskSm = `linear-gradient(to ${fadeSm}, transparent 0%, black 20%, black 0%, transparent 100%)`;
+
+  const before: Record<string, any> = {
+    content: '""',
+    position: "absolute",
+    zIndex: -1,
+    backgroundImage: `url(${img || "/pcmap.webp"})`,
+    backgroundSize: "cover",
+    backgroundRepeat: "no-repeat",
+    // "fixed" pins the picture to the screen, so the page scrolls over it
+    backgroundAttachment: parallax ? "fixed" : "scroll",
+    opacity,
+    filter: `blur(${blur}px)`,
+
+    top,
+    right,
+    bottom,
+    left,
+    width: { xs: "100%", sm: width },
+    height: { xs: height, sm: "100%" },
+    backgroundPosition: bgPosition,
+
+    WebkitMaskImage: { xs: maskXs, sm: maskSm },
+    maskImage: { xs: maskXs, sm: maskSm },
+  };
+
   return (
     <Box
       className=""
@@ -443,35 +505,8 @@ export const IBgImage = ({
         {
           position: "relative",
           isolation: "isolate",
-          zIndex: 1, // was "zIdex" (typo)
-          "&::before": {
-            content: '""',
-            position: "absolute",
-            zIndex: -1,
-            backgroundImage: `url(${img || "/pcmap.webp"})`,
-            backgroundSize: "cover",
-            backgroundRepeat: "no-repeat",
-            opacity: 0.4,
-            filter: `blur(${blur}px)`,
-
-            top: 0,
-            right: 0,
-            width: { xs: "100%", sm: width },
-            height: { xs: height, sm: "100%" },
-            bottom: { xs: "auto", sm: "auto" },
-            left: { xs: 0, sm: "auto" },
-            backgroundPosition: { xs: "center top", sm: "left top" },
-
-            WebkitMaskImage: {
-              xs: "linear-gradient(to bottom, black 20%, transparent 95%)",
-              sm: "linear-gradient(to left, transparent 0%, black 0%, black 10%, transparent 50%)",
-            },
-
-            maskImage: {
-              xs: "linear-gradient(to bottom, transparent 0%, black 50%, black 0%, transparent 100%)",
-              sm: "linear-gradient(to left, transparent 0%, black 20%, black 0%, transparent 100%)",
-            },
-          },
+          zIndex: 1,
+          "&::before": before,
         },
         ...mergeSx(sx),
       ]}
@@ -494,6 +529,7 @@ interface SectionProps {
   sx?: SxProps<Theme>;
   bgimage?: boolean;
   color?: string;
+  ref?: any;
 }
 
 interface ImageCardProp {
@@ -510,6 +546,7 @@ export const ISection = ({
   className,
   sx,
   color = "#fbfafa85",
+  ref,
 }: SectionProps) => {
   const defaulfStyle = {
     borderRadius: "2em 2em 0 0",
@@ -534,7 +571,8 @@ export const ISection = ({
   } satisfies SxProps<Theme>;
 
   return (
-    <motion.div
+    <Box
+      component={motion.div}
       layout
       className="div"
       initial={{ y: 40, opacity: 0 }}
@@ -574,7 +612,85 @@ export const ISection = ({
           {children}
         </Box>
       </Box>
-    </motion.div>
+    </Box>
+  );
+};
+
+export const ISectionBlock = ({
+  id,
+  title,
+  intro,
+  children,
+  inSection,
+  height = "70dvh",
+}: {
+  id?: string;
+  title: string;
+  intro?: string;
+  children: React.ReactNode;
+  inSection: boolean;
+  height: string;
+}) => {
+  return (
+    <Box
+      component="section"
+      id={id}
+      sx={[
+        !inSection && {
+          scrollMarginTop: "1em",
+          width: "100%",
+          maxWidth: { sm: "210mm" }, // A4 width
+          borderRadius: "2em",
+          bgcolor: "#15273db0",
+          backdropFilter: "blur(6px)",
+          border: "1px solid #65b2f2e5",
+          px: { xs: "1.2em", sm: "2.5em" },
+          pt: { xs: "1.5em", sm: "2.5em" },
+          pb: 0,
+          height: height,
+          overflowY: "auto",
+          position: "relative",
+          display: "flex",
+          flexDirection: "column",
+        },
+        {
+          pt: "2em",
+        },
+      ]}
+    >
+      {/* Sticky Header so the section title stays visible while scrolling */}
+
+      <IText style="title" fx={1.5} color="primary.main">
+        {title}
+      </IText>
+
+      {/* Scrollable Content */}
+      <Box sx={{ flex: 1 }}>
+        {intro && <IText fx={0.95}>{intro}</IText>}
+        <Box className="flex flex-col gap-[0.6em]">{children}</Box>
+      </Box>
+
+      {/* Static Bottom Gradient Overlay pinned to bottom of the 50dvh card */}
+      <Box
+        aria-hidden="true"
+        sx={[
+          !inSection && {
+            position: "sticky",
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: "5em",
+            minHeight: "200px",
+            mt: "-2em",
+            mx: { xs: "-1.2em", sm: "-2.5em" },
+            zIndex: 2,
+            pointerEvents: "none",
+            background:
+              "linear-gradient(to top, #234060 10%, #234060b9 55%, transparent 100%)",
+          },
+        ]}
+      />
+    </Box>
   );
 };
 
@@ -1008,8 +1124,8 @@ export const IMenu = ({
 //=============================================================================
 
 export type listProps = {
-  label: string;
-  service: string | string[];
+  title: string;
+  desc: string | string[];
   img: string;
   icon?: React.ReactNode;
 };
@@ -1017,18 +1133,22 @@ export type listProps = {
 interface ItemsProps {
   list: listProps[]; // was a single object
   isTab?: boolean;
+  ref: string;
 }
 
-export const AdsCard = ({ list }: ItemsProps) => {
+export const AdsCard = ({ list, ref }: ItemsProps) => {
+  const navigate = useNavigate();
   return (
     <Grid container spacing={{ xs: "3em", sm: "3em" }}>
       {list.map((item) => {
-        const { label, service, img } = item;
+        const { title, desc, img } = item;
         return (
-          <Grid key={label} size={12}>
+          <Grid key={title} size={12}>
             <Grid className="" size={12}>
               <Box className=" flex gap-[2em] px-[1em] sm:px-[6em] py-[1em]">
-                <IText style="title">{label}</IText>
+                <IText style="title" fx={1.5}>
+                  {title}
+                </IText>
                 <Box className="flex items-center justify-center">
                   {item.icon ?? ""}
                 </Box>
@@ -1046,29 +1166,34 @@ export const AdsCard = ({ list }: ItemsProps) => {
               <>
                 <Grid container spacing={4}>
                   <Grid className="" size={{ xs: 12, sm: 4 }}>
-                    <IImage src={img} />
+                    <IImage src={img || ""} />
                   </Grid>
                   <Grid
                     className="flex items-center align-center"
                     size={{ xs: 12, sm: 8 }}
                   >
                     <Box className="w-full">
-                      {Array.isArray(service) ? (
-                        service.slice(0, 3).map((s, i) => (
+                      {Array.isArray(desc) ? (
+                        desc.slice(0, 3).map((s, i) => (
                           <IText key={i} center smAlign="left" fm={2} fx={1.2}>
                             {s}{" "}
                           </IText>
                         ))
                       ) : (
                         <IText center smAlign="left" fm={2} fx={1.2}>
-                          {service}
+                          {desc}
                         </IText>
                       )}
                     </Box>
                   </Grid>
                 </Grid>
                 <Box className="pt-[1em]">
-                  <ITextIcon bolder textcolor="white" disableStyle>
+                  <ITextIcon
+                    bolder
+                    textcolor="white"
+                    disableStyle
+                    onClick={() => navigate(`${ref}/${title}`)}
+                  >
                     Read More
                   </ITextIcon>
                 </Box>

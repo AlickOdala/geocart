@@ -17,7 +17,7 @@ const ErrorPage = () => {
   if (isRouteErrorResponse(error)) {
     if (error.status === 404) {
       title = "404-Page not found!";
-      message = "The RedApple page does not found.";
+      message = "The page does not found.";
     } else {
       title = `Error  ${error.status}`;
       message = error.statusText;
@@ -51,7 +51,7 @@ const ErrorPage = () => {
               <IText style="title" align="center" smAlign="left" color="white">
                 {title}
               </IText>
-              <ICard className="min:h-[50vh]"  direction="column">
+              <ICard className="min:h-[50vh]" direction="column">
                 <>
                   <IText color="#dfb21ff7" center smAlign="left" bold>
                     {message}

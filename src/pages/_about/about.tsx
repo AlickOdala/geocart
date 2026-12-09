@@ -1,14 +1,5 @@
-import { lazy } from "react";
+import { lazy, useRef } from "react";
 import { useOutletContext } from "react-router-dom";
-import {
-  EmojiEvents,
-  Insights,
-  Map,
-  School,
-  Science,
-  Troubleshoot,
-  VerifiedUser,
-} from "@mui/icons-material";
 import { ISection, IForm, IText } from "../../iui/i-material";
 import type { FormImputProps } from "../../iui/i-material";
 
@@ -18,38 +9,19 @@ interface AboutType {
 
 const AdsSection = lazy(() => import("./section/ads"));
 const HeroSection = lazy(() => import("./section/hero"));
-const MissionSection = lazy(() => import("./section/mission"));
-const SnapService = lazy(() => import("../_servuces/section/snapServices"));
-const PurposeSection = lazy(() => import("../_whyUs/purposecomp"));
+// The Hero file is now the whole About page: the A4-style page with the left
+// navigation. It covers About, Goals, Services, Our Work and Why Choose Us.
+const DetailsSection = lazy(() => import("./section/details"));
+const missionSection = lazy(() => import("./section/mission"));
+const ServiceSection = lazy(() => import("../_servuces/section/snapServices"));
+
 
 const About = ({ ads }: AboutType) => {
   const dataset = useOutletContext<any>();
-  const page = dataset.pages;
-  const about = page.about;
-  const goal = page.goals;
-
-  console.log(dataset);
-
-  const size = {
-    fontSize: { xs: "3em", sm: "4em" },
-    color: "#f5f5f57c",
-  };
-
-  const objectives = goal.objectives;
-
-  const inGoal = [
-    { label: objectives[0], icon: <Insights sx={size} /> },
-    { label: objectives[1], icon: <Map sx={size} /> },
-    { label: objectives[2], icon: <School sx={size} /> },
-    { label: objectives[3], icon: <Science sx={size} /> },
-    { label: objectives[4], icon: <Troubleshoot sx={size} /> },
-    { label: objectives[5], icon: <VerifiedUser sx={size} /> },
-    // BUG FIX: this was objectives[5] again, so the last card repeated
-    // the previous text. If you only have 6 objectives, delete this line.
-    { label: objectives[6], icon: <EmojiEvents sx={size} /> },
-  ];
-
-  const mission = { ...goal, objectives: inGoal };
+  const viewRef = useRef<HTMLDivElement>(null);
+  const contactTitle = dataset?.pages?.sections?.contact?.title ?? "Contact Us";
+  const pages = dataset.pages;
+  const home = pages.sections.about;
 
   const formImput: FormImputProps = [
     {
@@ -73,7 +45,7 @@ const About = ({ ads }: AboutType) => {
     {
       name: "phone",
       placeholder: "Enter Active Phone Number ",
-      type: "tel", // was "phone", which is not a valid input type
+      type: "tel",
       required: true,
       fieldText: "WhatsApp or Call Number",
       xs: 12,
@@ -92,29 +64,30 @@ const About = ({ ads }: AboutType) => {
     },
   ];
 
+  const hundleView = () => {
+    viewRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
   if (ads) return <AdsSection />;
 
   return (
     <>
-      <HeroSection dataset={dataset} />
-    </>
-  );
-};
-
-export default About;
-/**
- * <MissionSection mission={mission} />
-      <SnapService />
-      <ISection title="Our Purpose">
-        <PurposeSection />
-      </ISection>
-      <ISection title="Our Service">
+      <HeroSection setView={hundleView} data={home} />
+      <DetailsSection ref={viewRef} dataset={dataset} />
+      <ServiceSection />
+      <ISection title={contactTitle}>
         <IText style="title"> Lets Start Your Project Now!</IText>
-
         <IForm
           formInput={formImput}
           message="About"
           hiddenFields={{ service: "About page inquiry" }}
         />
       </ISection>
- */
+    </>
+  );
+};
+
+export default About;

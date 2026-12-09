@@ -16,11 +16,12 @@ const Layout = () => {
       <HelloPage />
       <AboutPage ads />
       <ServicesPage ads />
-      <ContactPage ads />
       <OurworkPage ads />
-      <PurposePage ads />
+     {/* <ContactPage ads />
+      
+    <PurposePage ads />
       <TeamPage ads />
-      <FAQPage ads />
+      <FAQPage ads />*/}
     </Box>
   );
 };

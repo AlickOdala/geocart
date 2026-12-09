@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import {
   ICard,
   IImage,
@@ -7,74 +8,73 @@ import {
   IBgImage,
 } from "../../../iui/i-material";
 import { Box, Grid } from "@mui/material";
+import { DateRange } from "@mui/icons-material";
 
-const OurWork = () => {
+const OurWork = ({ data }: { data: Record<string, any> }) => {
+  const home = data.sections.our_work.home;
+  const ourWork = data.our_work;
+  const navigate = useNavigate();
+
+  const { cta, desc, title } = home;
+
+  console.log("work", ourWork);
+
   return (
     <ISection title="Our Work">
-      <Box className="flex flex-col gap-[2em]">
-        <ICard className="h-[40dvh]">
-          <IBgImage sx={{ height: "100%", display: "flex" }}>
-            <Box sx={{ margin: "auto", width: "100%" }}>
-              <IText style="title" center smAlign="left">
-                Explore Our Work
-              </IText>
-              <IText center smAlign="left">
-                Explore works that build a professional portfolio.
+      <Box className=" flex flex-col gap-[2em]">
+        <IText style="title" center smAlign="left">
+          {title}
+        </IText>
+        <IText center smAlign="left">
+          {desc}
+        </IText>
+      </Box>
+      <Box className="">
+        {ourWork.slice(0, 1).map((c) => (
+          <ICard sx={{ bgcolor: "transparent" }} className="gap-[2em] flex">
+            <IText fx={1.5} style="title">
+              {c.title}
+            </IText>
+            <Box className="flex gap-[1em] items-center" sx={{}}>
+              <DateRange sx={{ color: "primary.main" }} />
+              <IText color="primary.main">
+                {c.date} | {c.time}
               </IText>
             </Box>
-          </IBgImage>
-        </ICard>
+            <Grid className="" container spacing={2}>
+              <Grid size={{ xs: 12, sm: 6 }}>
+                <Box component={"img"} src={c.img || "/oxamap.webp"} />
+              </Grid>
+              <Grid size={{ xs: 12, sm: 6 }}>
+                <IText center>{c.desc}</IText>
+              </Grid>
+            </Grid>
 
-        <Box
-          className=""
-          sx={{
-            display: "flex",
-            flexShrink: 0,
-            overflowX: "auto",
-            scrollSnapType: "x mandatory", // was "mandatory", which is invalid CSS
-            scrollBehavior: "smooth", // was "snapScrollBehaviour" (not a real property)
-            gap: 2,
-          }}
+            <Box className="">
+              <ITextIcon
+                textcolor="primary.main"
+                disableStyle
+                bolder
+                onClick={() => navigate("eclasses/")}
+              >
+                Learn More
+              </ITextIcon>
+            </Box>
+          </ICard>
+        ))}
+      </Box>
+
+      <Box className="flex justify-center py-[1em]">
+        <ITextIcon
+          onClick={() => navigate("portifolio")}
+          sx={{ borderRadius: "50px" }}
         >
-          {[0, 1, 2].map((n) => (
-            <ICard
-              key={n}
-              background="/sample/King1.webp"
-              sx={{
-                minHeight: { xs: "70dvh", sm: "85vh" },
-                minWidth: { xs: "95%", sm: "80%" },
-                // were "snapScrollAlign" and "snapScrollStop" (wrong names)
-                scrollSnapAlign: "start",
-                scrollSnapStop: "always",
-              }}
-            >
-              <>
-                <Grid container spacing={2}>
-                  <Grid className="" size={12}>
-                    <IText style="title" center>
-                      Free Beginner's GIS Course
-                    </IText>
-                  </Grid>
-                  <Grid className="" size={{ xs: 12, sm: 7 }}>
-                    <IImage src="/sample/King1.webp" />
-                  </Grid>
-                  <Grid className="" size={{ xs: 12, sm: 5 }}>
-                    <Box className=" red flex flex-col gap-[4em]">
-                      <IText bold>Description</IText>
-                      <ITextIcon disableStyle bolder textcolor="white">
-                        View More
-                      </ITextIcon>
-                    </Box>
-                  </Grid>
-                </Grid>
-              </>
-            </ICard>
-          ))}
-        </Box>
-        <ITextIcon bgcolor="secondary.main">Get Started</ITextIcon>
+          {cta}
+        </ITextIcon>
       </Box>
     </ISection>
   );
 };
 
 export default OurWork;
+//
