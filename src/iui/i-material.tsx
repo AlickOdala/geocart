@@ -21,8 +21,11 @@ import type {
   Theme,
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
+import { ArrowForward } from "@mui/icons-material";
 
 //UI Compost
+
+const tight = { className: "py-[0.15em]" };
 //===============================================================
 // Helpers
 //===============================================================
@@ -764,12 +767,12 @@ export const IProfile = ({
       >
         <Box className="flex flex-col gap-[1em]">
           <Box className="">
-            <IText fx={1.5} fm={3} style="title" center>
+            <IText fx={1.5} fm={3} style="title" color="primary.main">
               {name}
             </IText>
           </Box>
           <Box className="">
-            <IImage src={img} />
+            <IImage src={img} disableClick/>
           </Box>
           <Box className="">
             <IText center fx={1.3}>
@@ -792,21 +795,24 @@ export const IProfile = ({
                 ))}
             </Stack>
             <ITextIcon
+            disableStyle
+            
               textcolor="primary.main"
               onClick={() => navigate(`/team/${encodeURIComponent(name)}`)}
               sx={{ mt: "1em" }}
             >
               View Bio
+              <ArrowForward/>
             </ITextIcon>
           </Box>
         </Box>
       </ICard>
     );
   }
-
+ 
   return (
     <Box
-      className=" gap-[1em] flex flow-col p-[1em] rounded-[2em]  my-[1em] "
+      className=" p-1 flex rounded-md"
       sx={{
         bgcolor: "#336e8b44",
         cursor: "pointer",
@@ -816,43 +822,38 @@ export const IProfile = ({
       }}
       onClick={() => setMember?.(name)}
     >
-      <Box className=" w-[5em] h-[5em] sm:w-[8em] sm:h-[8em] aspect-[1/1] rounded-full relative overflow-hidden relative">
-        <Box
-          className=" scale-110 object-cover object-[50%, 50%] absolute"
-          component={"img"}
-          src={img ?? ""}
-          sx={{
-            width: "100%",
-            height: "100%",
-          }}
-        />
-      </Box>
-      <Stack className="relative grow  h-[6em] sm:h-auto w-[65%]">
-        <Box className="  items-center flex">
-          <IText
-            style="title"
-            color="primary.main"
-            sx={{ p: 0 }}
-            className="w-fit "
-          >
-            {name ?? ""}
-          </IText>
-        </Box>
-        <Box className="px-2">
-          <IText
-            fx={1.2}
-            style="caption"
-            sx={{ p: 0 }}
-            className="w-fit italic line-clamp-2"
-          >
-            {role ?? ""}
-          </IText>
-        </Box>
+      <Box
+        className=" red rounded-full"
+        component={"img"}
+        src={img ?? ""}
+        sx={{
+          width: "3em",
+          height: "3em",
+        }}
+      />
+      <Stack className=" pl-1">
+        <IText
+          bold
+          color="primary.main"
+          sx={{ p: 0 }}
+          className="w-fit "
+          fx={01}
+          props={{ p: "0.12em" }}
+          props={tight}
+        >
+          {name ?? ""}
+        </IText>
+        <IText bold sx={{ p: 0 }} className="w-fit " fx={0.5} props={tight}>
+          {role ?? ""}
+        </IText>
       </Stack>
     </Box>
   );
 };
-
+/**
+ *
+ *
+ */
 export const IContactButton = ({
   i = 0,
   url,
@@ -1026,7 +1027,7 @@ export const IForm = ({
             sm,
           } = input;
           return (
-            <Grid key={name ?? i} size={{ xs: xs, sm: sm }} >
+            <Grid key={name ?? i} size={{ xs: xs, sm: sm }}>
               <IText bold>{fieldText} :</IText>
               <TextField
                 name={name}

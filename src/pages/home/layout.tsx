@@ -6,7 +6,7 @@ const AboutPage = lazy(() => import("../_about/about"));
 const ServicesPage = lazy(() => import("../_servuces/layout"));
 const ContactPage = lazy(() => import("../_contact/Contact"));
 const OurworkPage = lazy(() => import("../_portifolio/portifolio"));
-const PurposePage = lazy(() => import("../_whyUs/whyus"));
+//const PurposePage = lazy(() => import("../_whyUs/whyus"));
 const TeamPage = lazy(() => import("../_team/team"));
 const FAQPage = lazy(() => import("../_FAQs/faqs"));
 
@@ -17,11 +17,9 @@ const Layout = () => {
       <AboutPage ads />
       <ServicesPage ads />
       <OurworkPage ads />
-     <ContactPage ads />
-      
-   {/* <PurposePage ads />
+      <ContactPage ads />
       <TeamPage ads />
-      <FAQPage ads />*/}
+      <FAQPage ads />
     </Box>
   );
 };

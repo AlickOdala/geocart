@@ -21,6 +21,8 @@ const Team = ({ ads }: TeamProps) => {
   // useParams returns an object, not a string. Read the `id` param directly.
   const { id } = useParams<{ id: string }>();
   const dataset = useOutletContext<any>();
+  const pages = dataset.pages
+  const section = pages.sections.team
   const [member, setMember] = useState("");
 
   const team: Member[] = dataset?.pages?.team ?? [];
@@ -35,7 +37,7 @@ const Team = ({ ads }: TeamProps) => {
     return { ...m, img: memberImage?.img }; // `?.` because it may not be found
   });
 
-  if (ads) return <AdsSection team={cleaned} />;
+  if (ads) return <AdsSection team={cleaned} dataset={section} />;
 
   if (member && cleaned.length > 0) {
     return (

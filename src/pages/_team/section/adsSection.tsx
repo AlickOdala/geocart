@@ -11,15 +11,25 @@ import type { Member } from "./bio";
 
 interface AdsProps {
   team: Member[]; // was a single teamItem, but it is a list
+  dataset: Record<string, any>;
 }
 
-const AdsSection = ({ team }: AdsProps) => {
+const AdsSection = ({ team, dataset }: AdsProps) => {
   const navigate = useNavigate();
+  const { title, desc, cta } = dataset.home;
 
   return (
     <ISection title="Our Team">
       <Box className=" flex flex-col gap-[2em]">
-        <IText style="title">Meet Our Team</IText>
+        <Box className=" flex flex-col gap-[2em]">
+          <IText style="title" center smAlign="left">
+            {title}
+          </IText>
+          <IText center smAlign="left">
+            {desc}
+          </IText>
+        </Box>
+
         <Grid container className=" red" spacing={4}>
           {team.map((member) => {
             const { name, role, img } = member;

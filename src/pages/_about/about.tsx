@@ -148,7 +148,7 @@ const About = ({ ads }: AboutType) => {
     });
   };
 
-  if (ads) return <AdsSection />;
+  if (ads) return <AdsSection section={sections.about} />;
 
   const otherPages = [
     { meta: sections.team, path: TEAM_PATH, label: "Our Team" },

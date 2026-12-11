@@ -3,7 +3,8 @@ import { IText, ICard, ISection, IButton } from "../../../iui/i-material";
 import { Insights, Map, School, LibraryBooks } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 
-const Ads = () => {
+const Ads = ({ section }: { section: string }) => {
+  const { title, desc } = section.home;
   const navigate = useNavigate();
   const iconSize = {
     fontSize: { xs: "2em", sm: "10em" },
@@ -29,19 +30,20 @@ const Ads = () => {
     <ISection
       title={"About Us"}
       sx={{
-        background: "linear-gradient(to bottom, #c2cfdf57, transparent)",
+        background: "linear-gradient(to bottom, #1c4658d9, transparent)",
       }}
       color={color}
     >
       <>
         <Box className=" flex flex-col gap-[1em]">
-          <IText style="title" center color={color}>
-            Explore More about GeoCart Spatial Solutions.
-          </IText>
-          <IText color={color} center>
-            Trusted by Researchers, NGOs, Government-linked programme ans
-            Private sectors teams.
-          </IText>
+          <Box className=" flex flex-col gap-[2em]">
+            <IText style="title" center smAlign="left">
+              {title}
+            </IText>
+            <IText center smAlign="left">
+              {desc}
+            </IText>
+          </Box>
           <Grid
             container
             className=" h-auto p-[0.5em]"

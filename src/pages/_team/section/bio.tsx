@@ -6,6 +6,8 @@ import {
   IProfile,
   ISection,
   IText,
+  ICard,
+  ITextIcon,
 } from "../../../iui/i-material";
 import { Close } from "@mui/icons-material";
 import { motion } from "framer-motion";
@@ -29,15 +31,17 @@ interface BioProps {
   setMember: (name: string) => void;
 }
 
+const tight = { className: "py-[0.15em]" };
 const BioSection = ({ members, memberIn, setMember }: BioProps) => {
   const [memberName, setMemberName] = useState(memberIn ?? "");
-
+  const [expand, setExpand] = useState(false);
   // Points at the top of the bio section so we can scroll back to it
   const topRef = useRef<HTMLDivElement>(null);
 
   // Switch to the clicked member, then scroll up to their bio
   const handleSelectMember = (name: string) => {
     setMemberName(name);
+    setExpand(!expand);
     topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
@@ -47,6 +51,7 @@ const BioSection = ({ members, memberIn, setMember }: BioProps) => {
 
   const name = toView?.name;
   const img = toView?.img;
+  const bio = toView?.bio;
 
   // Fields shown in the bio list (everything except name and img)
   const details = toView
@@ -57,38 +62,179 @@ const BioSection = ({ members, memberIn, setMember }: BioProps) => {
     : [];
 
   const otherMembers = members.filter((member) => member.name !== memberName);
-
+  console.log("bio", bio);
   return (
-    <Box
-      spacing={2}
-      component={Grid}
-      container
-      className="dbg h-screen red pt-[1em] p-4"
-    >
-      <Grid
-        className="dbg"
-        size={{ sm: 3 }}
-        sx={{ display: { xs: "none", sm: "block" } }}
+    <Box className=" " sx={{ minHeight: "100dvh" }}>
+      <Box className="pt-[1em] px-[1em] flex justify-right items-right ">
+        <IIcon
+          onClick={() => setMember("")}
+          className="w-fit flex offset-right"
+        >
+          <Close />
+        </IIcon>
+      </Box>
+      <Box
+        spacing={2}
+        component={Grid}
+        container
+        className="  pt-[1em] p-4"
+        direction={{ xs: "column-reverse", sm: "row" }}
       >
-        <Box className="dbg red h-[85dvh]"></Box>
-      </Grid>
-      <Grid className="dbg" size={{ xs: 12, sm: 9 }} spacing={1}>
-        <Box className="dbg red ">
-          <Box component={Grid} container className="dbg" spacing={2}>
-            <Box
-              component={Grid}
-              className="dbg"
-              size={{ xs: 12, sm: 4 }}
-            ></Box>
-            <Box
-              component={Grid}
-              className="dbg"
-              size={{ xs: 12, sm: 8 }}
-            ></Box>
+        <Grid className="" size={{ sm: 3 }}>
+          <Box
+            className="  sm:h-[85dvh] px-[1em] pt-[2em]"
+            sx={{
+              position: "sticky",
+              top: "1em", // make this your navbar height if you have a fixed header
+              borderRadius: "1em",
+              p: "1.2em",
+              //bgcolor: "#1743747c",
+              backdropFilter: "blur(6px)",
+              boxShadow: 3,
+              border: "0.1px solid",
+              color: "rgb(73, 156, 201)",
+            }}
+          >
+            <IText bold fx={1.5} color="text.secondary">
+              {" "}
+              View More Members
+            </IText>
+            <IText style="caption" fx={0.9} className="pt-[2em]">
+              Click the Card to view
+            </IText>
+            <Grid container className="" spacing={4}>
+              {otherMembers.map((member) => (
+                <Grid key={member.name} className="" size={{ xs: 12 }}>
+                  <IProfile
+                    img={member.img}
+                    role={member.role}
+                    name={member.name}
+                    setMember={handleSelectMember}
+                  />
+                </Grid>
+              ))}
+            </Grid>
           </Box>
-          <Box className="dbg"></Box>
+        </Grid>
+        <Box
+          component={Grid}
+          className=" sm:h-[95dvh]"
+          size={{ xs: 12, sm: 9 }}
+          spacing={1}
+          ref={topRef}
+        >
+          <Box
+            sx={{
+              height: { xs: "auto", sm: "90dvh" },
+              overflow: { xs: "auto", sm: "hidden" },
+              overflowY: { xs: "none", sm: "auto" },
+              block: "start",
+              pt: { xs: 0, sm: 1 },
+            }}
+          >
+            <ICard sx={{ bgcolor: "#3b444b2e" }}>
+              <IText style="title" fx={1.5} color="primary.main">
+                {name}
+              </IText>
+              <Box component={Grid} container className="" spacing={2}>
+                <Box component={Grid} className="" size={{ xs: 12, sm: 5 }}>
+                  <Box
+                    component={"img"}
+                    className="rounded-[1em]"
+                    src={img}
+                    height={"100%"}
+                  />
+                </Box>
+                <Box component={Grid} className="" size={{ xs: 12, sm: 7 }}>
+                  <IText
+                    style="caption"
+                    fx={1.2}
+                    color="primary.main"
+                    sx={{ display: { xs: "block", sm: "none" } }}
+                  >
+                    Quick View {name}
+                  </IText>
+                  <Box
+                    className=" w-full px-[1em]"
+                    onClick={() => setExpand(!expand)}
+                    sx={{
+                      position: "absolute",
+                      bottom: 0,
+                      zIndex: 1,
+                      bgcolor: "primary.main",
+                      color: "background.default",
+                      borderRadius: "0 0 1em 1em",
+                      cursor: "pointer",
+                    }}
+                  >
+                    <IText style="caption" fx={0.9} color="background.default">
+                      Expand
+                    </IText>
+                  </Box>
+                  <Box
+                    className="  red gap-[1em]"
+                    component={Grid}
+                    container
+                    sx={{
+                      height: !expand && "40dvh",
+                      overflow: !expand && "hidden",
+                      pb: "2em",
+                      transition: "ease-out",
+                    }}
+                  >
+                    {details.slice(0, -1).map(([key, value]) => (
+                      <Grid size={{ xs: 23, sm: 8 }} key={key} className="">
+                        <Box
+                          className="rounded-full px-4"
+                          sx={{ bgcolor: "#9595951e" }}
+                        >
+                          <IText style="caption" bold caps color="primary,main">
+                            {key}
+                          </IText>
+                        </Box>
+
+                        <Box component="ul" className=" ">
+                          {Array.isArray(value) ? (
+                            value.map((val, i) => (
+                              <IText
+                                sx={{ padding: 0, height: "0", pl: 2 }}
+                                fx={0.8}
+                                props={tight}
+                              >
+                                {val}
+                              </IText>
+                            ))
+                          ) : (
+                            <IText
+                              sx={{ padding: 0, height: "0", pl: 2 }}
+                              props={tight}
+                              fx={0.8}
+                            >
+                              {value}
+                            </IText>
+                          )}
+                        </Box>
+                      </Grid>
+                    ))}
+                  </Box>
+                </Box>
+              </Box>
+            </ICard>
+            <ICard sx={{ bgcolor: "#3b444b2e" }}>
+              <IText style="caption" fx={1.2} color="primary.main">
+                Details About {name}
+              </IText>
+              <Box className=" flex flex-col gap-[2em]">
+                {bio.map((c) => (
+                  <IText center smAlign="left">
+                    {c}
+                  </IText>
+                ))}
+              </Box>
+            </ICard>
+          </Box>
         </Box>
-      </Grid>
+      </Box>
     </Box>
   );
 };
@@ -96,18 +242,11 @@ const BioSection = ({ members, memberIn, setMember }: BioProps) => {
 export default BioSection;
 /**
  *  <Box
-        ref={topRef} 
-        className="px-[1em] pb-[4em] dbg"
+        
+        className="px-[1em] pb-[4em] "
         sx={{ minHeight: "92dvh", scrollMarginTop: "1em" }}
       >
-        <Box className="pt-[1em] flex justify-right items-right">
-          <IIcon
-            onClick={() => setMember("")}
-            className="w-fit flex offset-right"
-          >
-            <Close />
-          </IIcon>
-        </Box>
+       
 
         <Box component={motion.div} className="pt-[2em]" layout>
           <IText sx={{ height: "2em" }} style="title">
@@ -147,7 +286,7 @@ export default BioSection;
                         </Box>
                       </Grid>
                       <Grid size={12}>
-                        <Box component="ul" className=" red">
+                        <Box component="ul" className=" ">
                           {Array.isArray(value) ? (
                             value.map((val, i) => (
                               <Box key={i} className=" pl-4" component="li">
@@ -171,23 +310,6 @@ export default BioSection;
       </Box>
 
       <ISection title="More Members">
-        <Box className="  flex flex-col gap-[1em]">
-          <IText style="title"> View More Members</IText>
-          <IText>Click the Card to view</IText>
-          <Grid container className="" spacing={4}>
-            {otherMembers.map((member) => (
-              <Grid key={member.name} className="" size={{ xs: 12 }}>
-                <Box className=" sm:w-[40%]">
-                  <IProfile
-                    img={member.img}
-                    role={member.role}
-                    name={member.name}
-                    setMember={handleSelectMember}
-                  />
-                </Box>
-              </Grid>
-            ))}
-          </Grid>
-        </Box>
+      
       </ISection>
  */
