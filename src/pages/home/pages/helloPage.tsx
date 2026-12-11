@@ -23,7 +23,6 @@ const HelloPage = () => {
   const { heading, subhead } = hello;
   const fontSize = { fontSize: { xs: "2em", sm: "4em" } };
 
-
   const CIA = [
     { label: "Reliable Spatial Insight", icon: <Insights sx={fontSize} /> },
     { label: "Publication Standard Maps", icon: <Map sx={fontSize} /> },
@@ -43,7 +42,7 @@ const HelloPage = () => {
               className=" flex flex-col gap-[1em] pt-[5em]"
               sx={{ minHeight: { xs: "60dvh" } }}
             >
-              <Box className="red mb-[2em]">
+              <Box className="red mb-[2em] ">
                 <IText style="title" fx={2}>
                   Welcome!
                 </IText>
@@ -58,6 +57,7 @@ const HelloPage = () => {
                   border: "1px solid primary.main",
                   height: "",
                 }}
+                
               >
                 <>
                   <Box className=" red">

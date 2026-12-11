@@ -1,13 +1,15 @@
-;
 import {
   IContactButton,
   IForm,
   ISection,
   IText,
   IBgImage,
+  ITextIcon,
+  AdsCard,
 } from "../../../iui/i-material";
 import { Box } from "@mui/material";
-import type {FormImputProps} from "../../../iui/i-material"
+import type { FormImputProps } from "../../../iui/i-material";
+import { useNavigate } from "react-router-dom";
 
 type contactsTypes = {
   name: string;
@@ -16,65 +18,75 @@ type contactsTypes = {
 };
 
 interface AdsProps {
-  contacts: contactsTypes;
+  dateset: Record<contactsTypes>;
+  handleContact: Record<string, any>;
 }
+//==============================================================================
+const formInput: FormImputProps = [
+  {
+    name: "name",
+    placeholder: "Enter Your Full Name ",
+    type: "text",
+    required: true,
+    rows: 1,
+    fieldText: "Enter Your Name",
+    xs: 12,
+    sm: 7,
+  },
+  {
+    name: "email",
+    placeholder: "Enter Email e.g example@email.com",
+    type: "email",
+    required: true,
+    rows: 1,
+    fieldText: "Enter Your Email",
+    xs: 12,
+    sm: 7,
+  },
+  {
+    name: "phone",
+    placeholder: "Enter Active Phone Number ",
+    type: "phone",
+    required: true,
+    rows: 1,
+    fieldText: "WhatsApp or Call Number",
+    xs: 12,
+    sm: 7,
+  },
+  {
+    name: "message",
+    placeholder: "Leave Message",
+    type: "text",
+    required: false,
+    rows: 4,
+    fieldText: "Send Your Message",
+    multiline: true,
+    xs: 12,
+    sm: 7,
+  },
+];
 
-const AdsSection = ({ contacts }: AdsProps) => {
-  const formInput: FormImputProps = [
-    {
-      name: "name",
-      placeholder: "Enter Your Full Name ",
-      type: "text",
-      required: true,
-      rows: 1,
-      fieldText: "Enter Your Name",
-      xs: 12,
-      sm: 7,
-    },
-    {
-      name: "email",
-      placeholder: "Enter Email e.g example@email.com",
-      type: "email",
-      required: true,
-      rows: 1,
-      fieldText: "Enter Your Email",
-      xs: 12,
-      sm: 7,
-    },
-    {
-      name: "phone",
-      placeholder: "Enter Active Phone Number ",
-      type: "phone",
-      required: true,
-      rows: 1,
-      fieldText: "WhatsApp or Call Number",
-      xs: 12,
-      sm: 7,
-    },
-    {
-      name: "message",
-      placeholder: "Leave Message",
-      type: "text",
-      required: false,
-      rows: 4,
-      fieldText: "Send Your Message",
-      multiline: true,
-      xs: 12,
-      sm: 7,
-    },
-  ];
+//==============================================================================
+
+const AdsSection = ({ dateset, handleContact }: AdsProps) => {
+  const pages = dateset.pages;
+  const sections = pages.sections.contact.home;
+  const navigate = useNavigate();
+
+  const { title, desc, cta } = sections;
+
+  console.log("contact", handleContact);
 
   return (
     <ISection title="Our Contacts" disableGitter>
-      <IBgImage>
+      <IBgImage parallax blur={2} opacity={0.5} height="100%">
         <Box className="flex flex-col gap-[3em] px-[1em] pt-[1px]">
-          <Box className="sm:px-[5em]">
-            <IText style="title" center smAlign="left" color="primary.light">
-              Get In Touch, & Contact Us to Day.
+          <Box className=" flex flex-col gap-[2em]">
+            <IText style="title" center smAlign="left">
+              {title}
             </IText>
-            <IText center smAlign="left" fm={2}>
-              Contact Our team Today, get support and request Geospatial
-              asistant.
+            <IText center smAlign="left">
+              {desc}
             </IText>
           </Box>
 
@@ -86,7 +98,7 @@ const AdsSection = ({ contacts }: AdsProps) => {
                 You Can Contact Us Direct
               </IText>
               <Box className="items-center flex">
-                {contacts.map((item: any, i: number) => {
+                {handleContact.map((item: any, i: number) => {
                   const { icon, link, name } = item;
                   return (
                     <IContactButton i={i} url={link}>

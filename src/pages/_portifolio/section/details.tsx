@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Box, Grid } from "@mui/material";
-import { ArrowForward, CheckCircle } from "@mui/icons-material";
+import { ArrowForward, CheckCircle, Notifications } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import {
   IBgImage,
@@ -8,6 +8,7 @@ import {
   ITextIcon,
   ISectionBlock,
   ISection,
+  ICard,
 } from "../../../iui/i-material";
 
 // TODO: change these two to match your routes
@@ -25,16 +26,19 @@ type SectionMeta = {
 
 type PagesData = {
   sections: Record<string, SectionMeta>;
-  about: { details: string[]; audience?: string[] };
-  goals: { overall_goal: string; ambition: string; objectives: Point[] };
-  services: { title: string; desc: string; points: Point[] }[];
-  our_work: { title: string; date?: string; details: string }[];
-  why_choose_us: { title: string; desc: string }[];
+  our_work: {
+    title: string;
+    date?: string;
+    details?: string;
+    img?: string;
+    desc?: string;
+  }[];
 };
 
 interface AboutProps {
   dataset: { pages: PagesData };
   ref?: any;
+  toView: string;
 }
 
 // ---------- the left navigation ----------
@@ -56,288 +60,109 @@ const tight = { className: "py-[0.2em]" };
 
 // ---------- one section of the page: title + information ----------
 
-const Hero = ({ dataset, ref }: AboutProps) => {
+const Hero = ({ dataset, ref, toView }: AboutProps) => {
   const navigate = useNavigate();
-  const [active, setActive] = useState(NAV[0].id);
+  const workRef = useRef<HTMLDivElement>(null);
+  const { sections, our_work } = dataset;
 
-  const { sections, our_work } = dataset.pages;
-
-  // Highlight the nav item of the section that is currently on screen
-  useEffect(() => {
-    const els = NAV.map((n) => document.getElementById(n.id)).filter(
-      (el): el is HTMLElement => el !== null,
-    );
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id);
-        });
-      },
-      { rootMargin: "-20% 0px -70% 0px" },
-    );
-    els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
-  // Team and FAQs are separate pages, so they are links, not sections
-  const otherPages = [
-    { meta: sections.team, path: TEAM_PATH, label: "Our Team" },
-    { meta: sections.faq, path: FAQ_PATH, label: "FAQs" },
-  ];
+  const handleRef = (nameId: string) => {
+    if (nameId == toView) {
+      workRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  };
 
   return (
     <Box ref={ref}>
-      <IBgImage
-        img="/pcmap.webp"
-        blur={2}
-        opacity={0.35}
-        
-        sx={{ py: "2em", px: { xs: "0.8em", sm: "1.5em" } }}
-      >
-        <Grid container spacing={{ xs: 2, sm: 3 }}>
-          {/* ============ LEFT: navigation (sm and above only) ============ */}
-          <Grid
-            size={{ xs: 12, sm: 4, md: 3 }}
-            sx={{ display: { xs: "none", sm: "block" } }}
-          >
-            <Box
-              component="nav"
-              sx={{
-                position: "sticky",
-                top: "1em", // make this your navbar height if you have a fixed header
-                borderRadius: "2em",
-                p: "1.2em",
-                bgcolor: "#1743747c",
-                backdropFilter: "blur(6px)",
-                boxShadow: 3,
-              }}
-            >
-              <IText style="caption" fx={1.2} color="text.secondary" caps>
-                On this page
-              </IText>
-
-              {NAV.map((item) => {
-                const isActive = active === item.id;
-                return (
-                  <Box
-                    key={item.id}
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => scrollToId(item.id)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") scrollToId(item.id);
-                    }}
-                    sx={{
-                      cursor: "pointer",
-                      px: "0.8em",
-                      borderRadius: "0.8em",
-                      borderLeft: "3px solid",
-                      borderColor: isActive ? "primary.main" : "transparent",
-                      bgcolor: isActive ? "#65aec627" : "transparent",
-                      transition: "all 0.2s ease",
-                      "&:hover": { bgcolor: "#65aec61a" },
-                    }}
-                  >
-                    <IText
-                      fx={0.95}
-                      bold={isActive}
-                      color={isActive ? "primary.main" : "text.primary"}
-                      props={tight}
-                    >
-                      {item.label}
-                    </IText>
-                  </Box>
-                );
-              })}
-
+      <ISection>
+        <Box className="">
+          <IText style="title" fx={1.5}>
+            {sections.our_work.title}s
+          </IText>
+          <IText>{sections.our_work.intro}</IText>
+        </Box>
+        <Box className=" m-[auto] " sx={{ width: { xs: "auto", sm: "80%" } }}>
+          <Box className=" flex flex-col gap-[2em]">
+            {our_work.map((w) => (
               <Box
-                sx={{
-                  borderTop: "1px solid #5896c855",
-                  mt: "1em",
-                  pt: "0.5em",
-                }}
+                component={ICard}
+                key={w.title}
+                className=" flex flex-col pb-[0.6em] "
+                sx={{ bgcolor: "transparent" }}
               >
-                <IText style="caption" fx={1.2} color="text.secondary" caps>
-                  More about us
-                </IText>
-                {otherPages.map((p) => (
-                  <Box
-                    key={p.path}
-                    role="link"
-                    tabIndex={0}
-                    onClick={() => navigate(p.path)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") navigate(p.path);
-                    }}
-                    className="flex items-center justify-between"
-                    sx={{
-                      cursor: "pointer",
-                      px: "0.8em",
-                      borderRadius: "0.8em",
-                      "&:hover": { bgcolor: "#65aec61a" },
-                    }}
+                <Box ref={workRef} onChange={() => handleRef(w.title)}>
+                  <IText
+                    bold
+                    fx={1.5}
+                    fm={2.5}
+                    props={tight}
+                    center
+                    smAlign="left"
+                    color="primary.main"
                   >
-                    <IText fx={0.95} color="secondary.main" props={tight}>
-                      {p.label}
-                    </IText>
-                    <ArrowForward fontSize="small" color="secondary" />
-                  </Box>
-                ))}
-              </Box>
-            </Box>
-          </Grid>
-
-          {/* ============ RIGHT: the A4-style page ============ */}
-  
-            <Grid size={{ xs: 12, sm: 8, md: 9 }} className="">
-              {our_work.map((w) => (
-                <Box key={w.title} className="flex flex-col pb-[0.6em]">
-                  <IText bold fx={1.05} color="secondary.main" props={tight}>
                     {w.title}
                   </IText>
-                  {w.date && (
-                    <IText fx={0.85} color="text.secondary" props={tight}>
-                      {w.date}
-                    </IText>
-                  )}
-                  <IText fx={1} props={tight}>
-                    {w.details}
-                  </IText>
                 </Box>
-              ))}
-            </Grid>
-        </Grid>
-      </IBgImage>
+
+                {w.date && (
+                  <IText fx={0.85} color="text.secondary" props={tight}>
+                    {w.date}
+                  </IText>
+                )}
+                <Grid className="" container spacing={2}>
+                  {w.img && (
+                    <>
+                      <Grid size={{ xs: 12, sm: 4 }}>
+                        <Box component={"img"} src={w.img} />
+                      </Grid>
+                      <Grid size={{ xs: 12, sm: 6 }}>
+                        <IText center smAlign="left">
+                          {w.desc}
+                        </IText>
+                      </Grid>
+                    </>
+                  )}
+                  {!w.img && (
+                    <Grid size={{ xs: 12 }}>
+                      <IText center smAlign="left">
+                        {w.desc}
+                      </IText>
+                    </Grid>
+                  )}
+                </Grid>
+              </Box>
+            ))}
+          </Box>
+
+          <ICard background="manmap.webp">
+            <Box className="">
+              <IText style="title" fx={1.5}>
+                {"Online Lessions"}
+              </IText>
+            </Box>
+            <IText>Feel Free To Join Our Online classes!</IText>
+            <ITextIcon disableStyle textcolor="primary.main" bolder>
+              <Notifications color="primary" />
+              Not Yet Available!
+            </ITextIcon>
+          </ICard>
+
+          <Box className=" py-[3em]">
+            <ITextIcon
+              disableStyle
+              textcolor="primary.main"
+              bolder
+              onClick={() => navigate("/contact")}
+            >
+              Contact Us
+            </ITextIcon>
+          </Box>
+        </Box>
+      </ISection>
     </Box>
   );
 };
 
 export default Hero;
-/**
- *  <SectionBlock id="about" title={sections.about.title}>
-              {about.details.map((text, i) => (
-                <IText key={i} fx={1} props={tight}>
-                  {text}
-                </IText>
-              ))}
-              {about.audience && (
-                <Box className="flex flex-wrap gap-[0.5em] pt-[0.5em]">
-                  {about.audience.map((a) => (
-                    <Box
-                      key={a}
-                      sx={{
-                        border: "1px solid #5896c8",
-                        borderRadius: "2em",
-                        px: "0.9em",
-                        py: "0.1em",
-                        fontSize: "0.9em",
-                      }}
-                    >
-                      {a}
-                    </Box>
-                  ))}
-                </Box>
-              )}
-            </SectionBlock>
- */
-/**
- *  {/* ----- Goals ----- 
-           
-
-            {/* ----- Services ----- 
-            <SectionBlock id="services" title={sections.services.title}>
-              {services.map((s) => (
-                <Box key={s.title} className="flex flex-col pb-[0.8em]">
-                  <IText bold fx={1.1} color="secondary.main" props={tight}>
-                    {s.title}
-                  </IText>
-                  <IText fx={1} props={tight}>
-                    {s.desc}
-                  </IText>
-                  {s.points.map((p) => (
-                    <Box key={p.point} className="flex gap-[0.7em] items-start">
-                      <CheckCircle
-                        color="primary"
-                        fontSize="small"
-                        sx={{ mt: "0.4em", flexShrink: 0 }}
-                      />
-                      <Box>
-                        <IText bold fx={1} props={tight}>
-                          {p.point}
-                        </IText>
-                        <IText fx={0.95} props={tight}>
-                          {p.desc}
-                        </IText>
-                      </Box>
-                    </Box>
-                  ))}
-                </Box>
-              ))}
-            </SectionBlock>
-
-          
-
-            {/* ----- Why choose us ----- 
-            <SectionBlock
-              id="why-choose-us"
-              title={sections.why_choose_us.title}
-            >
-              {why_choose_us.map((w) => (
-                <Box key={w.title} className="flex flex-col pb-[0.4em]">
-                  <IText bold fx={1.05} color="secondary.main" props={tight}>
-                    {w.title}
-                  </IText>
-                  <IText fx={1} props={tight}>
-                    {w.desc}
-                  </IText>
-                </Box>
-              ))}
-            </SectionBlock>
-
-            {/* ----- Team and FAQs: separate pages, so just links ----- 
-            <Box
-              sx={{
-                borderTop: "1px solid #5896c855",
-                pt: "1.5em",
-                pb: "1.5em",
-              }}
-            >
-              <Grid container spacing={2}>
-                {otherPages.map((p) => (
-                  <Grid key={p.path} size={{ xs: 12, sm: 6 }}>
-                    <Box
-                      sx={{
-                        height: "100%",
-                        borderRadius: "1.5em",
-                        p: "1.2em",
-                        bgcolor: "#65aec627",
-                        display: "flex",
-                        flexDirection: "column",
-                        justifyContent: "space-between",
-                      }}
-                    >
-                      <Box>
-                        <IText bold fx={1.1} props={tight}>
-                          {p.meta.home?.title ?? p.label}
-                        </IText>
-                        <IText fx={0.95} props={tight}>
-                          {p.meta.home?.desc}
-                        </IText>
-                      </Box>
-                      <Box sx={{ pt: "0.8em" }}>
-                        <ITextIcon
-                          disableStyle
-                          bolder
-                          textcolor="primary.light"
-                          onClick={() => navigate(p.path)}
-                        >
-                          {p.meta.home?.cta ?? p.label}&nbsp;
-                          <ArrowForward fontSize="small" />
-                        </ITextIcon>
-                      </Box>
-                    </Box>
-                  </Grid>
-                ))}
-              </Grid>
-            </Box>
- */

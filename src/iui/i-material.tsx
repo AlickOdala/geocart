@@ -77,6 +77,7 @@ interface CardProps {
   sx?: SxProps<Theme>;
   className?: string;
   background?: string;
+  disableGitter?: boolean;
 }
 
 type BtnProps = Omit<ButtonProps, "sx"> & {
@@ -329,6 +330,7 @@ export const ICard = ({
   sx,
   className,
   background,
+  disableGitter,
 }: CardProps) => {
   const BackgroundImage = {
     position: "relative",
@@ -342,13 +344,13 @@ export const ICard = ({
       zIndex: -1,
       backgroundPosition: "center",
       opacity: 0.3,
-      filter: "blur(2px)",
+      filter: "blur(1px)",
     },
   } satisfies SxProps<Theme>;
 
   return (
     <Box
-      className={`min-h-[10dvh] my-[1em] p-[1.5em]  sm:gap-[2em] relative box-border overflow-hidden ${className ?? ""}`}
+      className={`min-h-[10dvh] my-[1em] sm:gap-[2em] relative box-border overflow-hidden ${className ?? ""}`}
       sx={[
         {
           borderRadius: "2em",
@@ -356,6 +358,7 @@ export const ICard = ({
           bgcolor: "#1743747c",
           boxShadow: 3,
           flexFlow: direction,
+          padding: disableGitter || "1em",
         },
         ...mergeSx(sx),
         background ? BackgroundImage : false,
@@ -627,9 +630,9 @@ export const ISectionBlock = ({
   id?: string;
   title: string;
   intro?: string;
-  children: React.ReactNode;
-  inSection: boolean;
-  height: string;
+  children: React.ReactNode | React.ReactNode[];
+  inSection?: boolean;
+  height?: BgPos;
 }) => {
   return (
     <Box
@@ -641,7 +644,7 @@ export const ISectionBlock = ({
           width: "100%",
           maxWidth: { sm: "210mm" }, // A4 width
           borderRadius: "2em",
-          bgcolor: "#15273db0",
+          bgcolor: "#15273d4d",
           backdropFilter: "blur(6px)",
           border: "1px solid #65b2f2e5",
           px: { xs: "1.2em", sm: "2.5em" },
@@ -686,7 +689,7 @@ export const ISectionBlock = ({
             zIndex: 2,
             pointerEvents: "none",
             background:
-              "linear-gradient(to top, #234060 10%, #234060b9 55%, transparent 100%)",
+              "linear-gradient(to top, #1b3651 10%, #234060b9 55%, transparent 100%)",
           },
         ]}
       />
@@ -1023,7 +1026,7 @@ export const IForm = ({
             sm,
           } = input;
           return (
-            <Grid key={name ?? i} size={{ xs: xs, sm: sm }}>
+            <Grid key={name ?? i} size={{ xs: xs, sm: sm }} >
               <IText bold>{fieldText} :</IText>
               <TextField
                 name={name}

@@ -39,7 +39,7 @@ const HeroSection = ({
                 style="title"
                 smAlign="left"
                 fx={1.3}
-                color="secondary.main"
+                color="secondary.main" 
               >
                 {title}
               </IText>

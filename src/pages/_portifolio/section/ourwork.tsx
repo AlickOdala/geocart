@@ -1,12 +1,5 @@
-import { useNavigate } from "react-router-dom";
-import {
-  ICard,
-  IImage,
-  ISection,
-  IText,
-  ITextIcon,
-  IBgImage,
-} from "../../../iui/i-material";
+import { useNavigate, useParams } from "react-router-dom";
+import { ICard, ISection, IText, ITextIcon } from "../../../iui/i-material";
 import { Box, Grid } from "@mui/material";
 import { DateRange } from "@mui/icons-material";
 
@@ -15,9 +8,10 @@ const OurWork = ({ data }: { data: Record<string, any> }) => {
   const ourWork = data.our_work;
   const navigate = useNavigate();
 
+
   const { cta, desc, title } = home;
 
-  console.log("work", ourWork);
+
 
   return (
     <ISection title="Our Work">

@@ -36,7 +36,7 @@ const slugify = (text: string) =>
 
 const badgeIcon = { fontSize: "1.6em" };
 
-const SnapService = () => {
+const SnapService = ({ id }: { id: string }) => {
   const dataset = useOutletContext<any>();
   const navigate = useNavigate();
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -64,7 +64,7 @@ const SnapService = () => {
   };
 
   return (
-    <Box className="py-[2em]">
+    <Box className="py-[2em]" id={id}>
       {/* ---------- Heading ---------- */}
       <Box className="flex flex-col gap-[1em] px-[1em] pb-[1.5em]">
         <IText style="title" center>
@@ -109,9 +109,11 @@ const SnapService = () => {
               /* onKeyDown={(e) => {
                 if (e.key === "Enter") navigate(title);
               }}*/
+              className=" "
               sx={{
                 flexShrink: 0,
                 width: { xs: "85%", sm: "60%", md: "auto" },
+                height: { xs: "55dvh", sm: "70dvh" },
                 scrollSnapAlign: "start",
                 borderRadius: "2em",
                 overflow: "hidden",
@@ -169,6 +171,7 @@ const SnapService = () => {
 
               {/* Text */}
               <Box
+                className=""
                 sx={{
                   p: "1.2em",
                   display: "flex",
@@ -189,7 +192,7 @@ const SnapService = () => {
                         fontSize="small"
                         sx={{ mt: "0.55em", flexShrink: 0 }}
                       />
-                      <IText fx={1}>{point}</IText>
+                      <IText fx={1}>{point.slice(0, 85)}...</IText>
                     </Box>
                   ))}
                 </Box>
@@ -198,7 +201,7 @@ const SnapService = () => {
                   <ITextIcon
                     disableStyle
                     textcolor="primary.light"
-                    onClick={() => navigate(`service/${title}`)}
+                    onClick={() => navigate(`/service/${title}`)}
                   >
                     Learn more
                     <ArrowForward fontSize="small" />
@@ -235,7 +238,7 @@ const SnapService = () => {
 
       {/* ---------- All services ---------- */}
       <Box className="flex justify-center pt-[1.5em]">
-        <ITextIcon onClick={() => navigate("desc")}>
+        <ITextIcon onClick={() => navigate("/service")}>
           View all services
         </ITextIcon>
       </Box>

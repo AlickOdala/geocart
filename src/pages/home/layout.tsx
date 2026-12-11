@@ -17,9 +17,9 @@ const Layout = () => {
       <AboutPage ads />
       <ServicesPage ads />
       <OurworkPage ads />
-     {/* <ContactPage ads />
+     <ContactPage ads />
       
-    <PurposePage ads />
+   {/* <PurposePage ads />
       <TeamPage ads />
       <FAQPage ads />*/}
     </Box>

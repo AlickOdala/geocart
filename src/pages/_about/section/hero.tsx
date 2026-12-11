@@ -29,12 +29,12 @@ const Hero = ({
             className=" red w-full min:h-[40dvh]"
             sx={{ position: "absolute", bottom: "5%" }}
           >
-            <Box className=" py-[1em]">
+            <Box className="sm:w-[65%] py-[1em]">
               <IText style="title" smAlign="left" fx={1.3} color="text.primary">
                 {"GeoCart Spatial Solutions Services. Explore and Feel Free!"}
               </IText>
             </Box>
-            <Box className=" gap-[1em] flex " component={ICard}>
+            <Box className="sm:w-[65%] gap-[1em] flex " component={ICard}>
               <IText
                 style="title"
                 smAlign="left"

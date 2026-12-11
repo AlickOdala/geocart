@@ -1,4 +1,4 @@
-import { lazy } from "react";
+import React, { lazy } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import ErrorPage from "./pages/errorPage";
 import appdata from "./_data/GeoCartData.json";
@@ -34,6 +34,7 @@ export const views = createBrowserRouter([
       { path: "/team", element: <TeamPage /> },
       { path: "/team/:id", element: <TeamPage /> },
       { path: "render/:id", element: <RenderPage /> },
+      { path: "about/render/:id", element: <RenderPage /> },
     ],
   },
 ]);
