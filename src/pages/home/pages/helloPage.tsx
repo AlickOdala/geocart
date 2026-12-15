@@ -34,114 +34,82 @@ const HelloPage = () => {
   ];
 
   return (
-    <IBgImage img="/pcmap.webp" blur={0.5}>
-      <Box className=" red h-[100dvh] px-[1em]">
-        <Grid container className="" spacing={2}>
-          <Grid className="" size={{ xs: 12, sm: 8 }}>
-            <Box
-              className=" flex flex-col gap-[1em] pt-[5em]"
-              sx={{ minHeight: { xs: "60dvh" } }}
-            >
-              <Box className="red mb-[2em] ">
-                <IText style="title" fx={2}>
-                  Welcome!
-                </IText>
-                <IText style="caption" fx={1.5}>
-                  To GeoCart Spatial Solutions, Feel Free!.
-                </IText>
-              </Box>
-              <ICard
-                className=" flex flex-col gap-[2em]"
-                sx={{
-                  background: "transparent",
-                  border: "1px solid primary.main",
-                  height: "",
-                }}
-                
-              >
-                <>
-                  <Box className=" red">
-                    <IText
-                      style="title"
-                      smAlign="left"
-                      center
-                      fx={1.3}
-                      color="primary.main"
-                    >
-                      {heading}
-                    </IText>
-                  </Box>
-                  <Box className=" red">
-                    <IText
-                      smAlign="left"
-                      center
-                      fm={1.8}
-                      sx={{
-                        width: { sm: "70%" },
-                      }}
-                    >
-                      <Box
-                        component="span"
-                        sx={{ color: "primary.light", fontWeight: "bold" }}
-                      >
-                        {dataset.site}
-                      </Box>
-                      {subhead}
-                    </IText>
-                  </Box>
-                  <ITextIcon
-                    disableStyle
-                    bolder
-                    textcolor="white"
-                    onClick={() => navigate("/contact")}
-                  >
-                    Get Started
-                  </ITextIcon>
-                </>
-              </ICard>
+    <IBgImage img="/pcmap.webp" blur={0.5} sx={{ pb: { sm: "2em" } }}>
+      <Box className=" red" sx={{ height: "92dvh" }}>
+        <Box
+          component={Grid}
+          container
+          className=" px-4"
+          spacing={2}
+          sx={{ position: "absolute", bottom: { xs: "10%", sm: "2em" } }}
+        >
+          <Box
+            component={Grid}
+            size={{ xs: 12, sm: 8 }}
+            className=""
+            sx={{ minHeight: { xs: "60dvh" } }}
+          >
+            <Box className="red">
+              <IText style="title" fx={1.5}>
+                Welcome!
+              </IText>
+              <IText style="caption" fx={1.5}>
+                To GeoCart Spatial Solutions, Feel Free!.
+              </IText>
             </Box>
-          </Grid>
-          <Grid className="" size={{ xs: 12, sm: 4 }}>
-            <Box
-              className=" red "
+            <ICard
+              className="gap-[1em] flex flex-col "
               sx={{
-                height: { xs: "20dvh" },
-                bottom: { sm: "6em" },
-                position: { sm: "absolute" },
+                background: "transparent",
+                border: "1px solid primary.main",
               }}
             >
-              <Grid
-                container
-                spacing={{ xs: 1, sm: 5 }}
-                sx={{ display: { sm: "" }, px: 2 }}
-                className=""
-              >
-                {CIA.map((item, i) => (
+              <Box className=" red">
+                <IText style="title" smAlign="left" center color="primary.main">
+                  {heading}
+                </IText>
+              </Box>
+              <Box className=" red">
+                <IText
+                  smAlign="left"
+                  center
+                  sx={{
+                    width: { sm: "70%" },
+                  }}
+                >
                   <Box
-                    component={Grid}
-                    size={6}
-                    key={i}
-                    // component={motion.div}
-                    className=" flex gap-[1em] items-center"
-                    initial={{ x: "100%" }}
-                    animate={{
-                      x: [0, "-100%"],
-                      transition: { repeat: Infinity, duration: 10 },
-                    }}
-                    //sx={{ width: { xs: "300px", sm: "30%" }, flexShrink: 0 }}
+                    component="span"
+                    sx={{ color: "primary.light", fontWeight: "bold" }}
                   >
-                    <Box className=" h-[3em] sm:h-[4em] aspect-[1/1]">
-                      {item.icon}
-                    </Box>
-                    <Box>
-                      <IText>{item.label}</IText>
-                    </Box>
+                    {dataset.site}
                   </Box>
-                ))}
-              </Grid>
+                  {subhead}
+                </IText>
+              </Box>
+              <ITextIcon
+                disableStyle
+                bolder
+                textcolor="white"
+                onClick={() => navigate("/contact")}
+              >
+                Get Started
+              </ITextIcon>
+            </ICard>
+          </Box>
+
+          <Grid className="" size={{ xs: 12, sm: 4 }}>
+            <Box
+              className=" flex justify-between w-full "
+              sx={{ position: { sm: "absolute" }, bottom: { sm: "10%" } }}
+            >
+              {CIA.map((item, i) => (
+                <Box className=" h-[3em] sm:h-[4em] aspect-[1/1] sm:hidden">
+                  {item.icon}
+                </Box>
+              ))}
             </Box>
           </Grid>
-        </Grid>
+        </Box>
       </Box>
     </IBgImage>
   );

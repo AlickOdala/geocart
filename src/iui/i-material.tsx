@@ -167,7 +167,7 @@ export const IText = ({
         sx={[
           {
             fontSize: title
-              ? { xs: `${fx * 1.3}em`, md: `${fm || fx * 2}em` }
+              ? { xs: `${fx * 1.3}em`, md: `${fm || fx * 1.5}em` }
               : caption
                 ? { xs: `${fx * 0.7}em`, md: `${fm || fx * 0.9}em` }
                 : { xs: `${fx}em`, md: `${fm || fx * 1}em` },
@@ -567,7 +567,7 @@ export const ISection = ({
       pointerEvents: "none",
     },
     pt: "3em",
-    px: disableGitter ? 0 : "1em",
+    px:  {xs:"1em", sm:"6em"},
   } satisfies SxProps<Theme>;
 
   const noStyle = {

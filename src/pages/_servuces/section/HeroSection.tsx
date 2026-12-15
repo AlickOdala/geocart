@@ -30,11 +30,11 @@ const HeroSection = ({
             sx={{ position: "absolute", bottom: "5%" }}
           >
             <Box className=" py-[1em]">
-              <IText style="title" smAlign="left" fx={1.3} color="text.primary">
+              <IText style="title" smAlign="left" fx={1.3} color="text.primary" className="sm:w-[70%]">
                 {"GeoCart Spatial Solutions Services. Explore and Feel Free!"}
               </IText>
             </Box>
-            <Box className=" gap-[1em] flex " component={ICard}>
+            <Box className=" gap-[1em] flex sm:w-[60%] " component={ICard}>
               <IText
                 style="title"
                 smAlign="left"
@@ -43,7 +43,7 @@ const HeroSection = ({
               >
                 {title}
               </IText>
-              <IText sx={{ width: { sm: "60%" } }} smAlign="left" bold fx={1.2}>
+              <IText sx={{}} smAlign="left" bold fx={1.2}>
                 {desc}
               </IText>
               <Box className="">
@@ -65,11 +65,3 @@ const HeroSection = ({
 };
 
 export default HeroSection;
-/**
- *  <Box className="  flex flex-col gap-[2em]">
-          
-         
-        </Box>
-
-        
- */

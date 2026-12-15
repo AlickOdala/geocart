@@ -90,13 +90,13 @@ const ServiceSection = ({ services, ref }: ServiceProps) => {
   const paramRef = useParams<HTMLDivElement>(null);
   //const { toView, setToView } = useState("");
 
-  const hundleParam = (name: string) => {
-    if (name == itemName) {
-      paramRef.current?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }
+  const hundleParam = () => {
+    //if (name == itemName) {
+
+    paramRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
   };
 
   // "Request this service" -> remember the service, then jump to the form
@@ -110,6 +110,7 @@ const ServiceSection = ({ services, ref }: ServiceProps) => {
       <ISection title="Services" disableGitter>
         <>
           {/* ---------- Intro + quick links ---------- */}
+
           <Box className="px-[1em] flex flex-col gap-[1em]">
             <IText style="title">Our Services</IText>
             <IText>
@@ -153,32 +154,43 @@ const ServiceSection = ({ services, ref }: ServiceProps) => {
                     scrollMarginTop: "1em",
                   }}
                 >
-                  <Grid container spacing={{ xs: 3, md: 6 }} className="">
-                    <Grid
-                      size={{ xs: 12, md: 5 }}
-                      sx={{ order: { xs: 1, md: flipped ? 2 : 1 } }}
+                  <Box
+                    component={Grid}
+                    container
+                    spacing={{ xs: 3, md: 2 }}
+                    className=""
+                  >
+                    <Box
+                      component={Grid}
+                      className=""
+                      size={{ xs: 12, sm: 12 }}
                     >
-                      <Box className="">
-                        <IText style="title" fx={1.5}>
-                          {title}
-                        </IText>
-                      </Box>
-                    </Grid>
-                    <Grid
-                      size={{ xs: 12, md: 5 }}
-                      sx={{ order: { xs: 1, md: flipped ? 2 : 1 } }}
-                    >
-                      <IImage src={img} />
-                    </Grid>
-
-                    <Grid
-                      size={{ xs: 12, md: 7 }}
-                      sx={{ order: { xs: 2, md: flipped ? 1 : 2 } }}
-                    >
-                      <IText style="title" color="primary.main">
-                        {String(i + 1).padStart(2, "0")} {desc}
+                      {" "}
+                      <IText style="title" fm={2} color="primary.main">
+                        {String(i + 1).padStart(2, "0")} {title}
                       </IText>
-
+                    </Box>{" "}
+                    <Box
+                      component={Grid}
+                      className=""
+                      size={{ xs: 12, sm: 4 }}
+                      //sx={{ order: { xs: 1, md: flipped ? 1 : 2 } }}
+                    >
+                      <IImage src={img} disableClick />
+                    </Box>
+                    <Box
+                      component={Grid}
+                      className=" flex items-center"
+                      size={{ xs: 12, sm: 8 }}
+                      //sx={{ order: { xs: 1, md: flipped ? 1 : 2 } }}
+                    >
+                      <IText style="title">{desc}</IText>
+                    </Box>
+                    <Box
+                      component={Grid}
+                      className=""
+                      size={{ xs: 12, sm: 12 }}
+                    >
                       {points.map((p) => (
                         <Box
                           key={p.point}
@@ -197,14 +209,13 @@ const ServiceSection = ({ services, ref }: ServiceProps) => {
                           </Box>
                         </Box>
                       ))}
-
                       <Box className="pt-[1em]">
                         <ITextIcon onClick={() => requestService(item.label)}>
                           Request this service
                         </ITextIcon>
                       </Box>
-                    </Grid>
-                  </Grid>
+                    </Box>
+                  </Box>
                 </Box>
               );
             })}

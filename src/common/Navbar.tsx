@@ -20,7 +20,7 @@ import {
   LinkedIn,
 } from "@mui/icons-material";
 import { useMatch, useNavigate } from "react-router-dom";
-import { IIcon } from "../iui/i-material";
+import { IIcon, IText } from "../iui/i-material";
 import Geocart from "./geocart";
 
 const HideOnScroll = ({ children }: { children: React.ReactElement }) => {
@@ -117,7 +117,7 @@ const Navbar = ({
                     onClick={icon.link}
                     sx={{ color: "text.primary", fontWeight: "bold" }}
                   >
-                    {icon.label}
+                    <IText fm={0.7}>{icon.label}</IText>
                   </IIcon>
                 );
               })}

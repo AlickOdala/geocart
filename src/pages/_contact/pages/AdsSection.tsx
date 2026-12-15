@@ -31,7 +31,7 @@ const formInput: FormImputProps = [
     rows: 1,
     fieldText: "Enter Your Name",
     xs: 12,
-    sm: 7,
+    sm: 5,
   },
   {
     name: "email",
@@ -41,7 +41,7 @@ const formInput: FormImputProps = [
     rows: 1,
     fieldText: "Enter Your Email",
     xs: 12,
-    sm: 7,
+    sm: 5,
   },
   {
     name: "phone",
@@ -51,18 +51,18 @@ const formInput: FormImputProps = [
     rows: 1,
     fieldText: "WhatsApp or Call Number",
     xs: 12,
-    sm: 7,
+    sm: 10,
   },
   {
     name: "message",
     placeholder: "Leave Message",
     type: "text",
     required: false,
-    rows: 4,
+    rows: 6,
     fieldText: "Send Your Message",
     multiline: true,
     xs: 12,
-    sm: 7,
+    sm: 10,
   },
 ];
 

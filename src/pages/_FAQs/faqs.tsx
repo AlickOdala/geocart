@@ -10,7 +10,7 @@ const Faqs = ({ ads }: { ads?: boolean }) => {
 
   const { accordion_sections } = faq;
 
-  if (ads) return <AdsSection list={accordion_sections} />;
+  if (ads) return <AdsSection dataset={faq} />;
 
   return <HeroSection data ={faq}/>;
 };
