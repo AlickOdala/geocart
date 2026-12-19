@@ -10,6 +10,11 @@ import {
   Stack,
   TextField,
   Typography,
+  ImageList,
+  Pagination,
+  ImageListItem,
+  useMediaQuery,
+  useTheme,
 } from "@mui/material";
 import { motion } from "framer-motion";
 import Lightbox from "yet-another-react-lightbox";
@@ -614,12 +619,12 @@ export const ISection = ({
       pointerEvents: "none",
     },
     pt: "3em",
-    px: { xs: "1em", sm: "6em" },
+    px: { xs: "1em", sm: disableGitter ? "1em" :"6em" },
   } satisfies SxProps<Theme>;
 
   const noStyle = {
     background: "unset",
-    px: disableGitter ? "0" : "1em",
+    px: disableGitter ? 0 : "1em",
     pt: "2em",
   } satisfies SxProps<Theme>;
 
@@ -1146,12 +1151,12 @@ export const IMenu = ({
             <IconButton
               sx={{
                 justifyContent: "start !important",
-                fontWeight: bold ? "bold" : "normal",
+                //fontWeight: bold ? "bold" : "normal",
                 borderRadius: "unset",
                 width: "100%",
               }}
             >
-              <IText bold className="p-[0] gap-[1em] flex items-center">
+              <IText bold className="p-[0] gap-[1em] flex items-center" fx={0.8}>
                 <>
                   {item.icon} {item.name}
                 </>
@@ -1252,5 +1257,90 @@ export const AdsCard = ({ list, basePath = "/service" }: ItemsProps) => {
         );
       })}
     </Grid>
+  );
+};
+
+export const IGalleryViewer = ({ srcset }: Record<string, unknown>) => {
+  const theme: Theme = useTheme();
+  const xs = useMediaQuery(theme.breakpoints.only("xs"), { noSsr: true });
+  const sm = useMediaQuery(theme.breakpoints.only("sm"), { noSsr: true });
+  const isMd = useMediaQuery(theme.breakpoints.up("md"), { noSsr: true });
+  const [image, setImage] = useState(srcset);
+  const cols = xs ? 2 : sm ? 3 : 4;
+  const [page, setPage] = useState(1);
+  const perPage = 10;
+
+  //useEffect(() => {
+  // if (image && image.length <= 0) {
+  //    const initialLoad = RandomPick(srcset, 10);
+  //    setImage(initialLoad);
+  // }
+  //}, [image]);
+
+  useEffect(() => {
+    const start = (page - 1) * perPage;
+    const paginatedImage = srcset.slice(start, start + perPage);
+    setImage(paginatedImage);
+  }, [page]);
+
+  return (
+    <Box className="" sx={{ pb: 4 }}>
+      <ImageList
+        variant={isMd ? "standard" : "masonry"}
+        gap={10}
+        cols={xs ? 1 : sm ? 3 : isMd && 4}
+        //rowHeight={isMd ? 300 : undefined}
+        sx={{
+          height: "auto !important",
+          gap: "2em",
+          py: "2em",
+          width: "100%",
+          columnGap: "1em",
+          rowGap: "1em",
+        }}
+      >
+        {image.map((c, i) => {
+          const photo = Object.values(c).includes("webp");
+          const check = Object.values(c).filter((ext) => ext.includes("webp"));
+
+          return (
+            <ImageListItem
+              sx={{
+                width: "100%",
+                borderRadius: "1em",
+                overflow: "hidden",
+                marginBottom: "1em !important",
+                position: "relative",
+              }}
+            >
+              <IImage
+                src={c.src}
+                i={i}
+                position={"absolute"}
+                srcset={srcset}
+                disableClick
+              />
+              {c.service && (
+                <IText fx={0.8} color="primary.main" props={tight}>
+                  {c.service}
+                </IText>
+              )}
+              {c.desc! && (
+                <IText fx={0.8} color="text.secondary" props={tight}>
+                  {c.desc}
+                </IText>
+              )}
+            </ImageListItem>
+          );
+        })}
+      </ImageList>
+      <Box className="">
+        <Pagination
+          count={Math.ceil(srcset.length / perPage)}
+          page={page}
+          onChange={(e, val) => setPage(val)}
+        />
+      </Box>
+    </Box>
   );
 };

@@ -4,6 +4,7 @@ import { Notifications } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import {
   ICard,
+  IGalleryViewer,
   IImage,
   ISection,
   IText,
@@ -94,11 +95,6 @@ const Details = ({ dataset, toView }: DetailsProps) => {
                       {w.date}
                     </IText>
                   )}
-
-                  <IText center smAlign="left">
-                    {w.desc}
-                  </IText>
-
                   {w.img.length > 0 && (
                     <Grid container spacing={2} sx={{ pt: "0.5em" }}>
                       {w.img.map((m, i) => (
@@ -113,6 +109,9 @@ const Details = ({ dataset, toView }: DetailsProps) => {
                       ))}
                     </Grid>
                   )}
+                  <IText center smAlign="left">
+                    {w.desc}
+                  </IText>
                 </Box>
               </ICard>
             );
@@ -124,32 +123,7 @@ const Details = ({ dataset, toView }: DetailsProps) => {
           <IText style="title" fx={1.5}>
             Gallery
           </IText>
-          <Grid container spacing={2}>
-            {images.map((m, i) => (
-              <Grid key={m.id} size={{ xs: 6, sm: 4, md: 3 }}>
-                <IImage
-                  src={m.src}
-                  srcset={allSlides}
-                  i={i}
-                  ratio={1}
-                  alt={m.title}
-                />
-                <IText fx={0.85} props={tight}>
-                  {m.title}
-                </IText>
-                {m.service && (
-                  <IText fx={0.8} color="primary.main" props={tight}>
-                    {m.service}
-                  </IText>
-                )}
-                {m.desc && (
-                  <IText fx={0.8} color="text.secondary" props={tight}>
-                    {m.desc}
-                  </IText>
-                )}
-              </Grid>
-            ))}
-          </Grid>
+          <IGalleryViewer srcset={images} />
         </Box>
 
         {/* ---------- Online lessons ---------- */}

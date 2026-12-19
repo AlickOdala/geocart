@@ -68,14 +68,14 @@ const Slidebar = ({
           spacing={4}
         >
           <Box
-            className=""
+            className="dbg"
             sx={{
               display: "flex",
               justifyContent: "right",
               position: "sticky",
             }}
           >
-            <Box className=" relative flex w-fit">
+            <Box className="dbg relative flex w-fit">
               <IIcon className="  w-fit">
                 <Close />
               </IIcon>
@@ -83,14 +83,14 @@ const Slidebar = ({
           </Box>
           <Box>
             <Box
-              className="  m-auto rounded-[2em] py-[4em] px-[2em] items-center flex"
+              className="auto rounded-[2em] py-[2em] px-[2em] items-center flex"
               sx={{ width: { xs: "90%" }, border: "2px solid #2090c48e" }}
             >
               <IMenu list={top} sx={{ width: "100%" }} className="w-full" />
             </Box>
           </Box>
 
-          <ISection>
+          <ISection disableGitter sx={{padding:0}}>
             <>
               <ICard>
                 <>

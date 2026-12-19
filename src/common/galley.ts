@@ -1,5 +1,24 @@
 import data from "../_data/GeoCartData.json";
 
+//==========================================================================
+// Importing Iamages
+
+import adoption from "../assets/sample/Adoption.png";
+import drMphande from "../assets/sample/Dr Mphande.webp";
+import fikiraGeo from "../assets/sample/Fikira Geo.webp";
+import kelz from "../assets/sample/KELZ.webp";
+import khexy from "../assets/sample/Khexy.webp";
+import king from "../assets/sample/King1.webp";
+import malingunde from "../assets/sample/Malingunde.webp";
+import merningsFinal from "../assets/sample/Mernings_final.webp";
+import nkhomaTopography from "../assets/sample/Nkhoma_Topography.webp";
+import shaloBundaFarm from "../assets/sample/ShaloBundaFarm.webp";
+import manmap from "../assets/manmap.webp";
+import pcmap from "../assets/pcmap.webp";
+
+
+//==========================================================================
+
 export type GalleryImage = {
   id: string;
   title: string;
@@ -8,104 +27,93 @@ export type GalleryImage = {
   service: string;
 };
 
-const imageFiles = import.meta.glob("../assets/**/*.webp", {
-  eager: true,
-  query: "?url",
-  import: "default",
-}) as Record<string, string>;
+import gabriel from "../assets/team/gab.webp";
+import samuel from "../assets/team/samu.webp";
+import tikondwere from "../assets/team/tiko.webp";
 
-const imageEntries = Object.entries(imageFiles);
+const sampleGallery: GalleryImage[] = [
+  { id: "adoption", title: "Adoption", src: adoption, desc: "", service: "" },
+  { id: "dr-mphande", title: "Dr Mphande", src: drMphande, desc: "", service: "" },
+  { id: "fikira-geo", title: "Fikira Geo", src: fikiraGeo, desc: "", service: "" },
+  { id: "kelz", title: "KELZ", src: kelz, desc: "", service: "" },
+  { id: "khexy", title: "Khexy", src: khexy, desc: "", service: "" },
+  { id: "king", title: "King1", src: king, desc: "", service: "" },
+  { id: "malingunde", title: "Malingunde", src: malingunde, desc: "", service: "" },
+  { id: "mernings-final", title: "Mernings Final", src: merningsFinal, desc: "", service: "" },
+  { id: "nkhoma-topography", title: "Nkhoma Topography", src: nkhomaTopography, desc: "", service: "" },
+  { id: "shalo-bunda-farm", title: "Shalo Bunda Farm", src: shaloBundaFarm, desc: "", service: "" },
+];
 
-export const gallery: GalleryImage[] = imageEntries.map(([, src]) => ({
-  id: src,
-  title:
-    src
-      .split("/")
-      .pop()
-      ?.replace(/\.webp$/i, "") ?? "",
-  src,
-  desc: "",
-  service: "",
-}));
+export const gallery = sampleGallery;
 
-const sampleEntries = imageEntries.filter(([path]) =>
-  path.includes("/sample/"),
-);
-
-const sampleImage = (
-  filename: string,
-  service: string,
-  desc: string,
-): GalleryImage => {
-  const entry = sampleEntries.find(([path]) =>
-    path.toLowerCase().endsWith(`/sample/${filename.toLowerCase()}`),
-  );
-  if (!entry) {
-    throw new Error(`Missing sample image "${filename}" in src/assets/sample`);
-  }
-
-  return {
-    id: filename,
-    title: filename.replace(/\.webp$/i, ""),
-    src: entry[1],
-    desc,
-    service,
-  };
-};
-
-const teamImageFiles: Record<string, string> = {
-  "Gabriel Ngwira": "gab.webp",
-  "Samuel Lymon": "samu.webp",
-  "Tikondwere Chilinde": "tiko.webp",
-};
-
-const teamImage = (name: string): string => {
-  const filename = teamImageFiles[name];
-  const entry = filename
-    ? imageEntries.find(([path]) =>
-        path.toLowerCase().endsWith(`/team/${filename.toLowerCase()}`),
-      )
-    : undefined;
-  if (!entry) {
-    throw new Error(`Missing team image "${filename}" for ${name}`);
-  }
-  return entry[1];
-};
-
-export const imageUrl = (filename: string): string => {
-  const entry = imageEntries.find(([path]) =>
-    path.toLowerCase().endsWith(`/${filename.toLowerCase()}`),
-  );
-  if (!entry) {
-    throw new Error(`Missing image "${filename}" in src/assets`);
-  }
-  return entry[1];
+export const siteImages = {
+  adoption,
+  drMphande,
+  fikiraGeo,
+  kelz,
+  khexy,
+  king,
+  malingunde,
+  merningsFinal,
+  nkhomaTopography,
+  shaloBundaFarm,
+  manmap,
+  pcmap,
+  gabriel,
+  samuel,
+  tikondwere,
 };
 
 export const galleryData = {
   ...data,
   pages: {
     ...data.pages,
-    services: data.pages.services.map((service) => {
-      const img = service.img.map((image) =>
-        sampleImage(image.url, image.service, image.desc),
-      );
+    services: data.pages.services.map((service, index) => {
+      const serviceImages = {
+        "Geospatial Analysis": [malingunde, nkhomaTopography, shaloBundaFarm],
+        Cartography: [fikiraGeo, kelz, khexy],
+        "GIS Training and Capacity Building": [king],
+        "Individualised GIS Coaching": [adoption],
+      } as Record<string, string[]>;
+      const img = (serviceImages[service.title] ?? []).map((src, imageIndex) => ({
+        id: `${service.title}-${imageIndex}`,
+        title: service.title,
+        src,
+        desc: "",
+        service: service.title,
+      }));
+
       return {
         ...service,
         img,
-        cover: img[0]?.src ?? "",
+        cover: img[0]?.src ?? siteImages.pcmap,
       };
     }),
-    our_work: data.pages.our_work.map((work) => ({
-      ...work,
-      img: work.img.map((image) =>
-        sampleImage(image.url, image.service, image.desc),
-      ),
-    })),
-    team: data.pages.team.map((member) => ({
-      ...member,
-      img: teamImage(member.name),
-    })),
+
+    our_work: data.pages.our_work.map((work, index) => {
+      const projectImages = [
+        [king],
+        [],
+        [drMphande, merningsFinal, adoption],
+      ];
+      const img = (projectImages[index] ?? []).map((src, imageIndex) => ({
+        id: `${work.title}-${imageIndex}`,
+        title: work.title,
+        src,
+        desc: "",
+        service: "",
+      }));
+
+      return { ...work, img };
+    }),
+    team: data.pages.team.map((member) => {
+      const teamImages: Record<string, string> = {
+        "Gabriel Ngwira": gabriel,
+        "Samuel Lymon": samuel,
+        "Tikondwere Chilinde": tikondwere,
+      };
+      return { ...member, img: teamImages[member.name] };
+    }),
   },
 };
 

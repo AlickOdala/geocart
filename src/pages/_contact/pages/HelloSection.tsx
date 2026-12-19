@@ -1,5 +1,6 @@
 import { IBgImage, ICard, IText, ITextIcon } from "../../../iui/i-material";
 import { Box, Grid } from "@mui/material";
+import bgIamge from "../../../assets/manmap.webp";
 
 const HelloSection = ({
   data,
@@ -13,13 +14,7 @@ const HelloSection = ({
   const { title, desc, cta } = home;
 
   return (
-    <IBgImage
-      img="/manmap.webp"
-      opacity={1}
-      height="80%"
-      bottom="10%"
-      top="auto"
-    >
+    <IBgImage img={bgIamge} opacity={1} height="80%" bottom="10%" top="auto">
       <Box
         component={Grid}
         container
@@ -33,7 +28,7 @@ const HelloSection = ({
         <Grid className="" size={{ xs: 12 }}>
           <Box
             className=" red w-full min:h-[40dvh] "
-            sx={{ position: "absolute", bottom: {xs:"20%",sm:"0"} }}
+            sx={{ position: "absolute", bottom: { xs: "20%", sm: "0" } }}
           >
             <Box className=" py-[1em] sm:w-[60%]">
               <IText style="title" smAlign="left" fx={1.3} color="text.primary">
