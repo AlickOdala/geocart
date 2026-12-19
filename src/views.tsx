@@ -1,8 +1,7 @@
-import { lazy } from "react";
+import React, { lazy } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import ErrorPage from "./pages/errorPage";
-// One output: the JSON data with the images added (see gallery.ts)
-import appdata from "./common/galley";
+import { galleryData } from "./common/galley";
 
 const MainLayout = lazy(() => import("./layout/Layout"));
 const HomePage = lazy(() => import("./pages/home/Home"));
@@ -18,9 +17,10 @@ export const views = createBrowserRouter([
     path: "/",
     element: <MainLayout />,
     errorElement: <ErrorPage />,
-    loader: async () => appdata,
+    loader: () => galleryData,
     children: [
       { index: true, element: <HomePage /> },
+      { path: "/about", element: <AboutPage /> },
       { path: "/about", element: <AboutPage /> },
       { path: "/service", element: <ServicePage /> },
       { path: "/service/:id", element: <ServicePage /> },
