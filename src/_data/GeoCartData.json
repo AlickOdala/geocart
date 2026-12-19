@@ -124,6 +124,7 @@
     "services": [
       {
         "title": "Geospatial Analysis",
+        "img": "/sample/Malingunde.webp",
         "desc": "We analyse spatial data to answer real questions and support evidence-based decisions. Our work includes:",
         "points": [
           {
@@ -162,16 +163,19 @@
       },
       {
         "title": "Cartography",
+        "img": "/sample/Fikira Geo.png",
         "desc": "We design clear, accurate and visually engaging maps for reports, publications, proposals and presentations. Each map follows sound cartographic principles and is formatted to the standard your audience expects.",
         "points": []
       },
       {
         "title": "GIS Training and Capacity Building",
+        "img": "",
         "desc": "We deliver structured courses and workshops for organisations, institutions and groups. Training is practical and hands-on, and it is tailored to the participants' background and the tools they will use.",
         "points": []
       },
       {
         "title": "Individualised GIS Coaching",
+        "img": "",
         "desc": "We offer one-on-one coaching shaped around your specific needs. It suits students, researchers and professionals who want focused support on a particular project or software.",
         "points": []
       }
