@@ -124,7 +124,23 @@
     "services": [
       {
         "title": "Geospatial Analysis",
-        "img": "/sample/Malingunde.webp",
+        "img": [
+          {
+            "url": "Malingunde.webp",
+            "service": "",
+            "desc": ""
+          },
+          {
+            "url": "Nkhoma_Topography.webp",
+            "service": "",
+            "desc": ""
+          },
+          {
+            "url": "ShaloBundaFarm.webp",
+            "service": "",
+            "desc": ""
+          }
+        ],
         "desc": "We analyse spatial data to answer real questions and support evidence-based decisions. Our work includes:",
         "points": [
           {
@@ -163,19 +179,41 @@
       },
       {
         "title": "Cartography",
-        "img": "/sample/Fikira Geo.png",
+        "img": [
+          {
+            "url": "Fikira Geo.webp",
+            "service": "",
+            "desc": ""
+          },
+          {
+            "url": "KELZ.webp",
+            "service": "",
+            "desc": ""
+          },
+          {
+            "url": "Khexy.webp",
+            "service": "",
+            "desc": ""
+          }
+        ],
         "desc": "We design clear, accurate and visually engaging maps for reports, publications, proposals and presentations. Each map follows sound cartographic principles and is formatted to the standard your audience expects.",
         "points": []
       },
       {
         "title": "GIS Training and Capacity Building",
-        "img": "",
+        "img": [
+          {
+            "url": "King1.webp",
+            "service": "",
+            "desc": ""
+          }
+        ],
         "desc": "We deliver structured courses and workshops for organisations, institutions and groups. Training is practical and hands-on, and it is tailored to the participants' background and the tools they will use.",
         "points": []
       },
       {
         "title": "Individualised GIS Coaching",
-        "img": "",
+        "img": [],
         "desc": "We offer one-on-one coaching shaped around your specific needs. It suits students, researchers and professionals who want focused support on a particular project or software.",
         "points": []
       }
@@ -184,17 +222,40 @@
       {
         "title": "Introduction to GIS and QGIS: Free Beginner's Course",
         "date": "September 2026",
-        "time": "5 days ",
-        "img":"/oxamap.webp",
-        "desc": "In September 2026 we delivered a free five-day online course for beginners with no prior GIS experience. A total of 89 participants were trained in loading data, styling maps, basic spatial analysis and producing professional maps in QGIS. Twenty participants went on to earn certificates."
+        "details": "In September 2026 we delivered a free five-day online course for beginners with no prior GIS experience. A total of 89 participants were trained in loading data, styling maps, basic spatial analysis and producing professional maps in QGIS. Twenty participants went on to earn certificates.",
+        "img": [
+          {
+            "url": "King1.webp",
+            "service": "",
+            "desc": ""
+          }
+        ]
       },
       {
         "title": "Individualised Training: Applied Spatial Analysis for Nutrition and Food Security Research",
-        "desc": "We designed and delivered a 24.5-hour one-on-one training programme for a client, built around her research needs. It moved from GIS and QGIS fundamentals to linking household survey data with spatial layers, proximity analysis, network analysis (shortest path, flow mapping and service areas), and mapping trade origin and destination data."
+        "details": "We designed and delivered a 24.5-hour one-on-one training programme for a client, built around her research needs. It moved from GIS and QGIS fundamentals to linking household survey data with spatial layers, proximity analysis, network analysis (shortest path, flow mapping and service areas), and mapping trade origin and destination data.",
+        "img": []
       },
       {
         "title": "Study Area Maps for Researchers",
-        "desc": "We have produced over 25 study area maps for researchers, for use in theses, articles and technical reports. Each map is designed to a clear, publication-ready standard."
+        "details": "We have produced over 25 study area maps for researchers, for use in theses, articles and technical reports. Each map is designed to a clear, publication-ready standard.",
+        "img": [
+          {
+            "url": "Dr Mphande.webp",
+            "service": "",
+            "desc": ""
+          },
+          {
+            "url": "Memings_final.webp",
+            "service": "",
+            "desc": ""
+          },
+          {
+            "url": "Adoption.webp",
+            "service": "",
+            "desc": ""
+          }
+        ]
       }
     ],
     "why_choose_us": [
