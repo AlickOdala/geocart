@@ -8,14 +8,14 @@ import Loading from "../loading";
 
 const Layout = () => {
   const [slide, setSlide] = useState(false);
-  const data = useLoaderData() as any;
+  const data = useLoaderData();
 
   const v = {
     xs: 12,
   };
   const { xs } = v;
   return (
-    <Suspense fallback={<Loading />}>
+    <Suspense fallback={<Loading message="Loading page content" />}>
       <Grid
         className="h-screen overflow-y-auto overflow-x-hidden relative box-border"
         container
