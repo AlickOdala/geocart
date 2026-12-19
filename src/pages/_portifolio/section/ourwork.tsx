@@ -8,20 +8,22 @@ import {
 } from "../../../iui/i-material";
 import { Box, Grid } from "@mui/material";
 import { DateRange } from "@mui/icons-material";
-import { imageUrl } from "../../../common/galley";
-import type { AppData } from "../../../common/galley";
 
 // `data` is `pages` from the portfolio layout
-const OurWork = ({ data }: { data: AppData["pages"] }) => {
+const OurWork = ({ data }: { data: Record<string, any> }) => {
   const navigate = useNavigate();
 
   // our_work is now one stand-alone section:
   // { title, intro, home, projects, images }
-  const { title: sectionTitle, home, projects } = data.our_work;
-  const { cta, desc, title } = home;
+  const { our_work, sections } = data;
 
+  //const { cta, title, desc } = sections;
+
+  console.log("sections", our_work);
+
+  return null
   return (
-    <ISection title={sectionTitle}>
+    <ISection title={"Our Work"}>
       <Box className=" flex flex-col gap-[2em]">
         <IText style="title" center smAlign="left">
           {title}
@@ -33,7 +35,7 @@ const OurWork = ({ data }: { data: AppData["pages"] }) => {
 
       <Box className="">
         {/* FIX: the projects are in `projects` now, not in `our_work` itself */}
-        {projects.slice(0, 1).map((c) => (
+        {our_work.slice(0, 1).map((c) => (
           <ICard
             key={c.id}
             sx={{ bgcolor: "transparent" }}
@@ -56,7 +58,7 @@ const OurWork = ({ data }: { data: AppData["pages"] }) => {
                 {/* FIX: `img` is a list now. `cover` is the first picture, and
                     the lightbox can move through all of them */}
                 <IImage
-                  src={c.cover || imageUrl("oxamap.webp")}
+                  src={c.cover}
                   srcset={c.img.map((m) => ({ src: m.src }))}
                   alt={c.title}
                 />

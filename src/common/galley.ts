@@ -105,5 +105,5 @@ if (import.meta.env.DEV) {
   });
 }
 
-console.log("loader date", galleryData)
+console.log("loader date", galleryData);
 export const lazyImg = { loading: "lazy", decoding: "async" } as const;

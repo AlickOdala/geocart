@@ -1,6 +1,5 @@
 import { lazy, useRef } from "react";
 import { useOutletContext, useParams } from "react-router-dom";
-import type { AppData } from "../../gallery";
 
 const AdsPage = lazy(() => import("./section/ourwork"));
 const HeroSectin = lazy(() => import("./section/hero"));
@@ -11,10 +10,10 @@ interface PortifolioProps {
 }
 
 const Portifolio = ({ ads }: PortifolioProps) => {
-  const dataset = useOutletContext<AppData>();
+  const dataset = useOutletContext<any>();
   const pages = dataset.pages;
 
-  // FIX: useRef needs a starting value (null)
+
   const viewRef = useRef<HTMLDivElement>(null);
 
   // FIX: useParams() returns an object. The id from /portifolio/:id is
