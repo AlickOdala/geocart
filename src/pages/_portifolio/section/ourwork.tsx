@@ -1,3 +1,5 @@
+import { DateRange } from "@mui/icons-material";
+import { Box, Grid } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import {
   ICard,
@@ -6,89 +8,100 @@ import {
   IText,
   ITextIcon,
 } from "../../../iui/i-material";
-import { Box, Grid } from "@mui/material";
-import { DateRange } from "@mui/icons-material";
 
-// `data` is `pages` from the portfolio layout
-const OurWork = ({ data }: { data: Record<string, any> }) => {
+interface WorkImage {
+  src: string;
+}
+
+interface WorkProject {
+  title: string;
+  date?: string;
+  details: string;
+  img: WorkImage[];
+}
+
+interface OurWorkData {
+  our_work: WorkProject[];
+  sections: {
+    our_work: {
+      title: string;
+      home: {
+        title: string;
+        desc: string;
+        cta: string;
+      };
+    };
+  };
+}
+
+const OurWork = ({ data }: { data: OurWorkData }) => {
   const navigate = useNavigate();
+  const { our_work: projects, sections } = data;
+  const section = sections.our_work;
+  const project = projects[0];
 
-  // our_work is now one stand-alone section:
-  // { title, intro, home, projects, images }
-  const { our_work, sections } = data;
-
-  //const { cta, title, desc } = sections;
-
-  console.log("sections", our_work);
-
-  return null
   return (
-    <ISection title={"Our Work"}>
-      <Box className=" flex flex-col gap-[2em]">
+    <ISection title={section.title}>
+      <Box className="flex flex-col gap-[2em]">
         <IText style="title" center smAlign="left">
-          {title}
+          {section.home.title}
         </IText>
         <IText center smAlign="left">
-          {desc}
+          {section.home.desc}
         </IText>
       </Box>
 
-      <Box className="">
-        {/* FIX: the projects are in `projects` now, not in `our_work` itself */}
-        {our_work.slice(0, 1).map((c) => (
-          <ICard
-            key={c.id}
-            sx={{ bgcolor: "transparent" }}
-            className="gap-[2em] flex"
-          >
-            <IText fx={1.5} style="title">
-              {c.title}
-            </IText>
+      {project && (
+        <ICard
+          key={project.title}
+          sx={{ bgcolor: "transparent" }}
+          className="flex flex-col gap-[2em]"
+        >
+          <IText fx={1.5} style="title">
+            {project.title}
+          </IText>
 
-            {/* FIX: only the first project has a date, and `time` does not exist */}
-            {c.date && (
-              <Box className="flex gap-[1em] items-center">
-                <DateRange sx={{ color: "primary.main" }} />
-                <IText color="primary.main">{c.date}</IText>
-              </Box>
-            )}
+          {project.date && (
+            <Box className="flex items-center gap-[1em]">
+              <DateRange sx={{ color: "primary.main" }} />
+              <IText color="primary.main">{project.date}</IText>
+            </Box>
+          )}
 
-            <Grid className="" container spacing={2}>
+          <Grid container spacing={2}>
+            {project.img.length > 0 && (
               <Grid size={{ xs: 12, sm: 6 }}>
-                {/* FIX: `img` is a list now. `cover` is the first picture, and
-                    the lightbox can move through all of them */}
                 <IImage
-                  src={c.cover}
-                  srcset={c.img.map((m) => ({ src: m.src }))}
-                  alt={c.title}
+                  src={project.img[0].src}
+                  srcset={project.img.map(({ src }) => ({ src }))}
+                  alt={project.title}
                 />
               </Grid>
-              <Grid size={{ xs: 12, sm: 6 }}>
-                <IText center>{c.desc}</IText>
-              </Grid>
+            )}
+            <Grid size={{ xs: 12, sm: project.img.length > 0 ? 6 : 12 }}>
+              <IText center>{project.details}</IText>
             </Grid>
+          </Grid>
 
-            <Box className="">
-              <ITextIcon
-                textcolor="primary.main"
-                disableStyle
-                bolder
-                // FIX: was "eclasses/", which is not a route
-                onClick={() => navigate(`/portifolio/${c.id}`)}
-              >
-                Learn More
-              </ITextIcon>
-            </Box>
-          </ICard>
-        ))}
-      </Box>
+          <Box>
+            <ITextIcon
+              textcolor="primary.main"
+              disableStyle
+              bolder
+              onClick={() => navigate("/portifolio")}
+            >
+              Learn More
+            </ITextIcon>
+          </Box>
+        </ICard>
+      )}
 
       <Box className="flex justify-center py-[1em]">
         <ITextIcon
           onClick={() => navigate("/portifolio")}
           sx={{ borderRadius: "50px" }}
         >
-          {cta}
+          {section.home.cta}
         </ITextIcon>
       </Box>
     </ISection>
