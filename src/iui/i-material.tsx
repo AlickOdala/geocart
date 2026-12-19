@@ -1,4 +1,4 @@
-import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
+import { useEffect, useState } from "react";
 import {
   Alert,
   Box,
@@ -6,12 +6,15 @@ import {
   Grid,
   IconButton,
   Snackbar,
+  Skeleton,
   Stack,
   TextField,
   Typography,
 } from "@mui/material";
 import { motion } from "framer-motion";
-import Image from "mui-image";
+import Lightbox from "yet-another-react-lightbox";
+import Zoom from "yet-another-react-lightbox/plugins/zoom";
+import "yet-another-react-lightbox/styles.css";
 import type {
   ButtonProps,
   IconButtonProps,
@@ -25,8 +28,7 @@ import { ArrowForward } from "@mui/icons-material";
 
 //UI Compost
 
-const tight = { className: "py-[0.15em]" };
-//===============================================================
+const tight = { className: "py-[0.15em]" }; //===============================================================
 // Helpers
 //===============================================================
 
@@ -108,7 +110,17 @@ type TectIconProps = {
 
 interface ImageProps {
   src?: string;
+  // No lightbox. The picture is a square, cropped from the top (for avatars)
   disableClick?: boolean;
+  // All the pictures of a gallery, so the lightbox can move between them
+  srcset?: { src: string }[];
+  // Position of this picture inside `srcset` (the lightbox opens on it)
+  i?: number;
+  // CSS object-position, e.g. "top" or "50% 20%"
+  position?: string;
+  // Shape of the picture before it is opened (width / height)
+  ratio?: number;
+  alt?: string;
 }
 
 //==============================================================
@@ -361,7 +373,7 @@ export const ICard = ({
           bgcolor: "#1743747c",
           boxShadow: 3,
           flexFlow: direction,
-          padding: disableGitter || "1em",
+          padding: disableGitter ? 0 : "1em",
         },
         ...mergeSx(sx),
         background ? BackgroundImage : false,
@@ -372,55 +384,92 @@ export const ICard = ({
   );
 };
 
-export const IImage = ({ src, disableClick }: ImageProps) => {
-  const [expanded, setExpanded] = useState(false);
+export const IImage = ({
+  src,
+  disableClick,
+  srcset,
+  i = 0,
+  position,
+  ratio = 4 / 2.8,
+  alt = "",
+}: ImageProps) => {
+  const [loaded, setLoaded] = useState(false); // false = show the skeleton
+  const [index, setIndex] = useState(-1); // -1 = lightbox closed
 
-  const interStyle = {
-    position: "relative",
-    width: "100%",
-    aspectRatio:
-      expanded && !disableClick ? "auto" : disableClick ? 1 : 4 / 2.8,
-    overflow: "hidden",
-    borderRadius: 2,
-    cursor:
-      expanded && !disableClick
-        ? "zoom-out"
-        : !disableClick
-          ? "zoom-in"
-          : "unset",
-    background: "#2443503a",
-    objectPosition: disableClick ? "top" : "center",
-  } satisfies SxProps<Theme>;
+  const picture = src || "/pcmap.webp";
+
+  // With a `srcset` the lightbox can swipe through all of them.
+  // Without one it shows just this picture.
+  const slides = srcset?.length
+    ? srcset.map((img) => ({ src: img.src }))
+    : [{ src: picture }];
+  const startAt = srcset?.length ? i : 0;
 
   return (
-    <Box
-      component={motion.div}
-      layout
-      onClick={() => setExpanded(!expanded && !disableClick)}
-      sx={interStyle}
-      transition={{ duration: 0.4, ease: "easeInOut" }}
-    >
+    <>
       <Box
-        component={motion.div}
-        layout
-        animate={{
-          scale: expanded && !disableClick ? 1 : disableClick ? 1 : 1.1,
-          zIndex: expanded && !disableClick ? 10 : 1,
+        onClick={() => {
+          if (!disableClick) setIndex(startAt);
         }}
-        sx={[
-          {
-            position: expanded && !disableClick ? "relative" : "absolute",
+        sx={{
+          position: "relative",
+          width: "100%",
+          aspectRatio: disableClick ? 1 : ratio,
+          overflow: "hidden",
+          boxSizing: "border-box",
+          borderRadius: 2,
+          background: "#2443503a",
+          cursor: disableClick ? "unset" : "zoom-in",
+        }}
+      >
+        {!loaded && (
+          <Skeleton
+            variant="rectangular"
+            width="100%"
+            height="100%"
+            sx={{ position: "absolute", inset: 0 }}
+          />
+        )}
+        <Box
+          component="img"
+          src={picture}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          // a picture that was cached may already be loaded
+          ref={(el: HTMLImageElement | null) => {
+            if (el?.complete && !loaded) setLoaded(true);
+          }}
+          onLoad={() => setLoaded(true)}
+          onError={() => setLoaded(true)} // do not show the skeleton forever
+          sx={{
+            position: "absolute",
             inset: 0,
             width: "100%",
-            height: expanded && !disableClick ? "auto" : "100%",
-            objectFit: expanded && !disableClick ? "contain" : "cover",
-            display: "block",
-          },
-        ]}
-      >
-        <Image src={src || "./pcmap.webp"} width="100%" />
+            height: "100%",
+            objectFit: "cover",
+            objectPosition: position ?? (disableClick ? "top" : "center"),
+            opacity: loaded ? 1 : 0,
+            transition: "opacity 0.3s",
+          }}
+        />
       </Box>
-    </Box>
+
+      {/* Outside the clickable Box on purpose. A lightbox is shown in a portal,
+          and clicks inside it would otherwise reach the Box and reopen it. */}
+      {!disableClick && (
+        <Lightbox
+          open={index >= 0}
+          index={index}
+          close={() => setIndex(-1)}
+          slides={slides}
+          plugins={[Zoom]}
+          carousel={{ finite: slides.length <= 1 }}
+          controller={{ closeOnBackdropClick: true }}
+          zoom={{ maxZoomPixelRatio: 3 }}
+        />
+      )}
+    </>
   );
 };
 
@@ -535,7 +584,6 @@ interface SectionProps {
   sx?: SxProps<Theme>;
   bgimage?: boolean;
   color?: string;
-  ref?: any;
 }
 
 interface ImageCardProp {
@@ -552,7 +600,6 @@ export const ISection = ({
   className,
   sx,
   color = "#fbfafa85",
-  ref,
 }: SectionProps) => {
   const defaulfStyle = {
     borderRadius: "2em 2em 0 0",
@@ -567,7 +614,7 @@ export const ISection = ({
       pointerEvents: "none",
     },
     pt: "3em",
-    px:  {xs:"1em", sm:"6em"},
+    px: { xs: "1em", sm: "6em" },
   } satisfies SxProps<Theme>;
 
   const noStyle = {
@@ -664,8 +711,6 @@ export const ISectionBlock = ({
         },
       ]}
     >
-      {/* Sticky Header so the section title stays visible while scrolling */}
-
       <IText style="title" fx={1.5} color="primary.main">
         {title}
       </IText>
@@ -676,7 +721,7 @@ export const ISectionBlock = ({
         <Box className="flex flex-col gap-[0.6em]">{children}</Box>
       </Box>
 
-      {/* Static Bottom Gradient Overlay pinned to bottom of the 50dvh card */}
+      {/* Static Bottom Gradient Overlay pinned to bottom of the card */}
       <Box
         aria-hidden="true"
         sx={[
@@ -772,7 +817,7 @@ export const IProfile = ({
             </IText>
           </Box>
           <Box className="">
-            <IImage src={img} disableClick/>
+            <IImage src={img} disableClick />
           </Box>
           <Box className="">
             <IText center fx={1.3}>
@@ -795,21 +840,20 @@ export const IProfile = ({
                 ))}
             </Stack>
             <ITextIcon
-            disableStyle
-            
+              disableStyle
               textcolor="primary.main"
               onClick={() => navigate(`/team/${encodeURIComponent(name)}`)}
               sx={{ mt: "1em" }}
             >
               View Bio
-              <ArrowForward/>
+              <ArrowForward />
             </ITextIcon>
           </Box>
         </Box>
       </ICard>
     );
   }
- 
+
   return (
     <Box
       className=" p-1 flex rounded-md"
@@ -832,13 +876,13 @@ export const IProfile = ({
         }}
       />
       <Stack className=" pl-1">
+        {/* FIX: `props` was written twice and `fx={01}` is not valid code */}
         <IText
           bold
           color="primary.main"
           sx={{ p: 0 }}
           className="w-fit "
-          fx={01}
-          props={{ p: "0.12em" }}
+          fx={1}
           props={tight}
         >
           {name ?? ""}
@@ -850,10 +894,7 @@ export const IProfile = ({
     </Box>
   );
 };
-/**
- *
- *
- */
+
 export const IContactButton = ({
   i = 0,
   url,
@@ -1137,10 +1178,12 @@ export type listProps = {
 interface ItemsProps {
   list: listProps[]; // was a single object
   isTab?: boolean;
-  ref: string;
+  // `ref` is a reserved name in React, so it is now `basePath`.
+  // "Read More" opens `${basePath}/${title}`
+  basePath?: string;
 }
 
-export const AdsCard = ({ list, ref }: ItemsProps) => {
+export const AdsCard = ({ list, basePath = "/service" }: ItemsProps) => {
   const navigate = useNavigate();
   return (
     <Grid container spacing={{ xs: "3em", sm: "3em" }}>
@@ -1196,7 +1239,9 @@ export const AdsCard = ({ list, ref }: ItemsProps) => {
                     bolder
                     textcolor="white"
                     disableStyle
-                    onClick={() => navigate(`${ref}/${title}`)}
+                    onClick={() =>
+                      navigate(`${basePath}/${encodeURIComponent(title)}`)
+                    }
                   >
                     Read More
                   </ITextIcon>

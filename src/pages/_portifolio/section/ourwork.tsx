@@ -1,20 +1,27 @@
-import { useNavigate, useParams } from "react-router-dom";
-import { ICard, ISection, IText, ITextIcon } from "../../../iui/i-material";
+import { useNavigate } from "react-router-dom";
+import {
+  ICard,
+  IImage,
+  ISection,
+  IText,
+  ITextIcon,
+} from "../../../iui/i-material";
 import { Box, Grid } from "@mui/material";
 import { DateRange } from "@mui/icons-material";
+import { imageUrl } from "../../../common/galley";
+import type { AppData } from "../../../common/galley";
 
-const OurWork = ({ data }: { data: Record<string, any> }) => {
-  const home = data.sections.our_work.home;
-  const ourWork = data.our_work;
+// `data` is `pages` from the portfolio layout
+const OurWork = ({ data }: { data: AppData["pages"] }) => {
   const navigate = useNavigate();
 
-
+  // our_work is now one stand-alone section:
+  // { title, intro, home, projects, images }
+  const { title: sectionTitle, home, projects } = data.our_work;
   const { cta, desc, title } = home;
 
-
-
   return (
-    <ISection title="Our Work">
+    <ISection title={sectionTitle}>
       <Box className=" flex flex-col gap-[2em]">
         <IText style="title" center smAlign="left">
           {title}
@@ -23,21 +30,36 @@ const OurWork = ({ data }: { data: Record<string, any> }) => {
           {desc}
         </IText>
       </Box>
+
       <Box className="">
-        {ourWork.slice(0, 1).map((c) => (
-          <ICard sx={{ bgcolor: "transparent" }} className="gap-[2em] flex">
+        {/* FIX: the projects are in `projects` now, not in `our_work` itself */}
+        {projects.slice(0, 1).map((c) => (
+          <ICard
+            key={c.id}
+            sx={{ bgcolor: "transparent" }}
+            className="gap-[2em] flex"
+          >
             <IText fx={1.5} style="title">
               {c.title}
             </IText>
-            <Box className="flex gap-[1em] items-center" sx={{}}>
-              <DateRange sx={{ color: "primary.main" }} />
-              <IText color="primary.main">
-                {c.date} | {c.time}
-              </IText>
-            </Box>
+
+            {/* FIX: only the first project has a date, and `time` does not exist */}
+            {c.date && (
+              <Box className="flex gap-[1em] items-center">
+                <DateRange sx={{ color: "primary.main" }} />
+                <IText color="primary.main">{c.date}</IText>
+              </Box>
+            )}
+
             <Grid className="" container spacing={2}>
               <Grid size={{ xs: 12, sm: 6 }}>
-                <Box component={"img"} src={c.img || "/oxamap.webp"} />
+                {/* FIX: `img` is a list now. `cover` is the first picture, and
+                    the lightbox can move through all of them */}
+                <IImage
+                  src={c.cover || imageUrl("oxamap.webp")}
+                  srcset={c.img.map((m) => ({ src: m.src }))}
+                  alt={c.title}
+                />
               </Grid>
               <Grid size={{ xs: 12, sm: 6 }}>
                 <IText center>{c.desc}</IText>
@@ -49,7 +71,8 @@ const OurWork = ({ data }: { data: Record<string, any> }) => {
                 textcolor="primary.main"
                 disableStyle
                 bolder
-                onClick={() => navigate("eclasses/")}
+                // FIX: was "eclasses/", which is not a route
+                onClick={() => navigate(`/portifolio/${c.id}`)}
               >
                 Learn More
               </ITextIcon>
@@ -60,7 +83,7 @@ const OurWork = ({ data }: { data: Record<string, any> }) => {
 
       <Box className="flex justify-center py-[1em]">
         <ITextIcon
-          onClick={() => navigate("portifolio")}
+          onClick={() => navigate("/portifolio")}
           sx={{ borderRadius: "50px" }}
         >
           {cta}
@@ -71,4 +94,3 @@ const OurWork = ({ data }: { data: Record<string, any> }) => {
 };
 
 export default OurWork;
-//
