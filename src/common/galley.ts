@@ -3,7 +3,7 @@ import data from "../_data/GeoCartData.json";
 //==========================================================================
 // Importing Iamages
 
-import adoption from "../assets/sample/Adoption.png";
+import adoption from "../assets/sample/Adoption.webp";
 import drMphande from "../assets/sample/Dr Mphande.webp";
 import fikiraGeo from "../assets/sample/Fikira Geo.webp";
 import kelz from "../assets/sample/KELZ.webp";
@@ -68,7 +68,7 @@ export const galleryData = {
   ...data,
   pages: {
     ...data.pages,
-    services: data.pages.services.map((service, index) => {
+    services: data.pages.services.map((service) => {
       const serviceImages = {
         "Geospatial Analysis": [malingunde, nkhomaTopography, shaloBundaFarm],
         Cartography: [fikiraGeo, kelz, khexy],
@@ -117,7 +117,6 @@ export const galleryData = {
   },
 };
 
-export type AppData = typeof galleryData;
 
 if (import.meta.env.DEV) {
   console.info("[gallery] imported WebP images and rebuilt loader data", {

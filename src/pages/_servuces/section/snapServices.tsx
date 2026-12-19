@@ -10,11 +10,12 @@ import {
 } from "@mui/icons-material";
 import { useNavigate, useOutletContext } from "react-router-dom";
 import { IText, ITextIcon } from "../../../iui/i-material";
-import { imageUrl } from "../../../common/galley";
-import type { AppData } from "../../../common/galley";
+import pcmap from "../../../assets/pcmap.webp";
 
-// A service exactly as gallery.ts delivers it (id, title, desc, cover, img...)
-type Service = AppData["pages"]["services"][number];
+
+type Service = { title: string; desc: string; cover: string };
+
+type ServicesContext = { pages: { services: Service[] } };
 
 const badgeIcon = { fontSize: "1.6em" };
 
@@ -23,13 +24,13 @@ const short = (text: string, max = 85) =>
   text.length > max ? `${text.slice(0, max).trimEnd()}...` : text;
 
 const SnapService = ({ id }: { id?: string }) => {
-  const dataset = useOutletContext<AppData>();
+  const dataset = useOutletContext<ServicesContext>();
   const navigate = useNavigate();
   const scrollRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
   // FIX: typed, so `item` is no longer an implicit `any`
-  const services: Service[] = dataset?.pages?.services ?? [];
+  const services = dataset.pages.services;
 
   // One icon per service, in the same order as the JSON.
   // FIX: there are 4 services now, so there are 4 icons
@@ -107,7 +108,7 @@ const SnapService = ({ id }: { id?: string }) => {
               <Box sx={{ position: "relative", height: "12em", flexShrink: 0 }}>
                 <Box
                   component="img"
-                  src={cover || imageUrl("pcmap.webp")}
+                  src={cover || pcmap}
                   alt={title}
                   loading="lazy"
                   decoding="async"

@@ -1,10 +1,12 @@
 import { AdsCard, ISection, IText, ITextIcon } from "../../../iui/i-material";
 import { Box } from "@mui/material";
 import { useNavigate } from "react-router-dom";
-import type { AppData } from "../../../common/galley";
 
 interface AdsProps {
-  data: AppData["pages"];
+  data: {
+    services: { title: string; desc: string; cover: string }[];
+    sections: { services: { home: { title: string; desc: string; cta: string } } };
+  };
 }
 
 const AdsSection = ({ data }: AdsProps) => {

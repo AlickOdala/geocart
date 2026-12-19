@@ -619,7 +619,7 @@ export const ISection = ({
       pointerEvents: "none",
     },
     pt: "3em",
-    px: { xs: "1em", sm: disableGitter ? "1em" :"6em" },
+    px: { xs: "1em", sm: disableGitter ? "1em" : "6em" },
   } satisfies SxProps<Theme>;
 
   const noStyle = {
@@ -1156,7 +1156,11 @@ export const IMenu = ({
                 width: "100%",
               }}
             >
-              <IText bold className="p-[0] gap-[1em] flex items-center" fx={0.8}>
+              <IText
+                bold
+                className="p-[0] gap-[1em] flex items-center"
+                fx={0.8}
+              >
                 <>
                   {item.icon} {item.name}
                 </>
@@ -1288,7 +1292,7 @@ export const IGalleryViewer = ({ srcset }: Record<string, unknown>) => {
       <ImageList
         variant={isMd ? "standard" : "masonry"}
         gap={10}
-        cols={xs ? 1 : sm ? 3 : isMd && 4}
+        cols={xs ? 1 : sm ? 2 : isMd && 2}
         //rowHeight={isMd ? 300 : undefined}
         sx={{
           height: "auto !important",

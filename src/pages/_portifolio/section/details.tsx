@@ -10,14 +10,11 @@ import {
   IText,
   ITextIcon,
 } from "../../../iui/i-material";
-import { imageUrl } from "../../../common/galley";
-import type { AppData } from "../../../common/galley";
-
+import bgImage from "../../../assets/manmap.webp";
 // Tighter spacing for text inside lists (IText adds py-2 by default)
 const tight = { className: "py-[0.2em]" };
 
 interface DetailsProps {
-  dataset: AppData["pages"]; // `pages`, from the portfolio layout
   toView?: string; // the project id from /portifolio/:id
 }
 
@@ -127,9 +124,7 @@ const Details = ({ dataset, toView }: DetailsProps) => {
         </Box>
 
         {/* ---------- Online lessons ---------- */}
-        {/* FIX: the background was the bare text "manmap.webp", which only
-            works from the site root. imageUrl() gives the real address. */}
-        <ICard background={imageUrl("manmap.webp")}>
+        <ICard background={bgImage}>
           <Box className="">
             <IText style="title" fx={1.5}>
               Online Lessons

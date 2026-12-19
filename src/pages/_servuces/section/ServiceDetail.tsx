@@ -12,12 +12,11 @@ import { Box, Grid } from "@mui/material";
 import { CheckCircle, Email, LocationOn, Phone } from "@mui/icons-material";
 import { motion } from "framer-motion";
 import { useParams } from "react-router-dom";
-import type { GalleryImage } from "../../../common/galley";
 
 export type ServiceItem = {
   label?: string;
   title: string;
-  img: GalleryImage[];
+  img: { src: string }[];
   points: { point: string; desc: string }[];
   desc: string;
 };
