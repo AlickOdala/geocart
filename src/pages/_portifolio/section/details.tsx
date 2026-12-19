@@ -30,7 +30,7 @@ type PagesData = {
     title: string;
     date?: string;
     details?: string;
-    img?: string;
+    img: { src: string; desc: string; service: string }[];
     desc?: string;
   }[];
 };
@@ -112,22 +112,33 @@ const Hero = ({ dataset, ref, toView }: AboutProps) => {
                   </IText>
                 )}
                 <Grid className="" container spacing={2}>
-                  {w.img && (
+                  {w.img.length > 0 && (
                     <>
                       <Grid size={{ xs: 12, sm: 4 }}>
-                        <Box component={"img"} src={w.img} />
+                      <Box className="flex flex-col gap-[1em]">
+                        {w.img.map((image) => (
+                          <Box
+                            key={image.src}
+                            component="img"
+                            src={image.src}
+                            alt={image.desc || w.title}
+                            loading="lazy"
+                            sx={{ width: "100%", height: "auto" }}
+                          />
+                        ))}
+                      </Box>
                       </Grid>
                       <Grid size={{ xs: 12, sm: 6 }}>
-                        <IText center smAlign="left">
-                          {w.desc}
-                        </IText>
+                      <IText center smAlign="left">
+                        {w.details}
+                      </IText>
                       </Grid>
                     </>
                   )}
-                  {!w.img && (
+                  {w.img.length === 0 && (
                     <Grid size={{ xs: 12 }}>
                       <IText center smAlign="left">
-                        {w.desc}
+                      {w.details}
                       </IText>
                     </Grid>
                   )}

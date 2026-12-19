@@ -37,10 +37,21 @@ const OurWork = ({ data }: { data: Record<string, any> }) => {
             </Box>
             <Grid className="" container spacing={2}>
               <Grid size={{ xs: 12, sm: 6 }}>
-                <Box component={"img"} src={c.img || "/oxamap.webp"} />
+                <Box className="flex flex-col gap-[1em]">
+                  {c.img.map((image) => (
+                    <Box
+                      key={image.src}
+                      component="img"
+                      src={image.src}
+                      alt={image.desc || c.title}
+                      loading="lazy"
+                      sx={{ width: "100%", height: "auto" }}
+                    />
+                  ))}
+                </Box>
               </Grid>
               <Grid size={{ xs: 12, sm: 6 }}>
-                <IText center>{c.desc}</IText>
+                <IText center>{c.details}</IText>
               </Grid>
             </Grid>
 

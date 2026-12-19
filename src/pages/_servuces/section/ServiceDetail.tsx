@@ -14,10 +14,9 @@ import { motion } from "framer-motion";
 import { useParams } from "react-router-dom";
 
 export type ServiceItem = {
-  label: string;
-  title: string | string[]; // one text or a list of texts
-  img?: string;
-  points: string[];
+  title: string;
+  img: { src: string; desc: string; service: string }[];
+  points: { point: string; desc: string }[];
   desc: string;
 };
 
@@ -120,7 +119,7 @@ const ServiceSection = ({ services, ref }: ServiceProps) => {
             <Box className="flex flex-wrap gap-[0.5em]">
               {services?.map((item, i) => (
                 <ITextIcon
-                  key={item.label}
+                  key={item.title}
                   disableStyle
                   bolder
                   textcolor="primary.light"
@@ -176,7 +175,13 @@ const ServiceSection = ({ services, ref }: ServiceProps) => {
                       size={{ xs: 12, sm: 4 }}
                       //sx={{ order: { xs: 1, md: flipped ? 1 : 2 } }}
                     >
-                      <IImage src={img} disableClick />
+                      {img.map((image) => (
+                        <IImage
+                          key={image.src}
+                          src={image.src}
+                          disableClick
+                        />
+                      ))}
                     </Box>
                     <Box
                       component={Grid}
@@ -210,7 +215,7 @@ const ServiceSection = ({ services, ref }: ServiceProps) => {
                         </Box>
                       ))}
                       <Box className="pt-[1em]">
-                        <ITextIcon onClick={() => requestService(item.label)}>
+                        <ITextIcon onClick={() => requestService(String(title))}>
                           Request this service
                         </ITextIcon>
                       </Box>

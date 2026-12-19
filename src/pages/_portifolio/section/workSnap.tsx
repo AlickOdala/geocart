@@ -32,19 +32,30 @@ const WorkSnap = ({ id }: { id?: string }) => {
               </IText>
             )}
             <Grid className="" container spacing={2}>
-              {w.img && (
+              {w.img?.length > 0 && (
                 <>
                   <Grid size={{ xs: 12, sm: 4 }}>
-                    <Box component={"img"} src={w.img} />
+                    <Box className="flex flex-col gap-[1em]">
+                      {w.img.map((image) => (
+                        <Box
+                          key={image.src}
+                          component="img"
+                          src={image.src}
+                          alt={image.desc || w.title}
+                          loading="lazy"
+                          sx={{ width: "100%", height: "auto" }}
+                        />
+                      ))}
+                    </Box>
                   </Grid>
                   <Grid size={{ xs: 12, sm: 6 }}>
-                    <IText>{w.desc.slice(0, 150)}</IText>
+                    <IText>{w.details.slice(0, 150)}</IText>
                   </Grid>
                 </>
               )}
-              {!w.img && (
+              {w.img?.length === 0 && (
                 <Grid size={{ xs: 12 }}>
-                  <IText>{w.desc.slice(0, 150)}</IText>
+                  <IText>{w.details.slice(0, 150)}</IText>
                 </Grid>
               )}
             </Grid>

@@ -1,7 +1,7 @@
 import React, { lazy } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import ErrorPage from "./pages/errorPage";
-import appdata from "./_data/GeoCartData.json";
+import { galleryData } from "./common/galley";
 
 const MainLayout = lazy(() => import("./layout/Layout"));
 const HomePage = lazy(() => import("./pages/home/Home"));
@@ -17,10 +17,7 @@ export const views = createBrowserRouter([
     path: "/",
     element: <MainLayout />,
     errorElement: <ErrorPage />,
-    loader: async () => {
-      const data = await appdata;
-      return data;
-    },
+    loader: () => galleryData,
     children: [
       { index: true, element: <HomePage /> },
       { path: "/about", element: <AboutPage /> },

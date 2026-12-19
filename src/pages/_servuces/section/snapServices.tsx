@@ -13,7 +13,7 @@ import { IText, ITextIcon } from "../../../iui/i-material";
 // A service as it appears in the JSON
 type ServiceData = {
   title: string;
-  img?: string;
+  img: { src: string; desc: string; service: string }[];
   desc: string;
   points: { point: string; desc: string }[];
 };
@@ -48,6 +48,7 @@ const SnapService = ({ id }: { id: string }) => {
     <Insights sx={badgeIcon} />,
     <Map sx={badgeIcon} />,
     <School sx={badgeIcon} />,
+    <CheckCircle sx={badgeIcon} />,
   ];
 
   // The first 3 services become cards. A service with points shows the point
@@ -93,7 +94,7 @@ const SnapService = ({ id }: { id: string }) => {
         }}
       >
         {services.map((item, j) => {
-          const { title, desc, img, icon } = item;
+          const { title, desc, img } = item;
           const points = Array.isArray(desc)
             ? desc.slice(0, 2)
             : desc
@@ -130,7 +131,7 @@ const SnapService = ({ id }: { id: string }) => {
               <Box sx={{ position: "relative", height: "12em" }}>
                 <Box
                   component="img"
-                  src={img || "/pcmap.webp"}
+                  src={img?.[0]?.src || "/pcmap.webp"}
                   alt={title}
                   loading="lazy"
                   sx={{
@@ -224,7 +225,7 @@ const SnapService = ({ id }: { id: string }) => {
       >
         {services.map((item, i) => (
           <Box
-            key={item.label}
+            key={item.title}
             sx={{
               width: i === active ? "1.4em" : "0.5em",
               height: "0.5em",
