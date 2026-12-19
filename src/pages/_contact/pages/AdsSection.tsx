@@ -75,7 +75,6 @@ const AdsSection = ({ dateset, handleContact }: AdsProps) => {
 
   const { title, desc, cta } = sections;
 
-  console.log("contact", handleContact);
 
   return (
     <ISection title="Our Contacts" disableGitter>

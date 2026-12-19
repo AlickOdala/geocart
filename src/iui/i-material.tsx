@@ -438,10 +438,10 @@ export const IImage = ({
           decoding="async"
           // a picture that was cached may already be loaded
           ref={(el: HTMLImageElement | null) => {
-            if (el?.complete && !loaded) setLoaded(true);
+            if (el?.complete && !loaded) setLoaded(el.naturalWidth > 0);
           }}
           onLoad={() => setLoaded(true)}
-          onError={() => setLoaded(true)} // do not show the skeleton forever
+          onError={() => setLoaded(false)}
           sx={{
             position: "absolute",
             inset: 0,

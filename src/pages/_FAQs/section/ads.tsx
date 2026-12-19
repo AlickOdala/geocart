@@ -18,7 +18,7 @@ const Ads = ({ dataset }: { dataset: Record<string, any> }) => {
   const section = dataset;
   const { accordion_sections, hero_banner, title } = section;
 
-  console.log("faq", section);
+
   const list: FaqCategory[] = accordion_sections;
 
   const [expand, setExpand] = useState<string | null>(null);

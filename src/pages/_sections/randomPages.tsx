@@ -10,7 +10,7 @@ const FAQSection = lazy(() => import("../_FAQs/faqs"));
 
 const RandomPages = () => {
   const pageIn = useParams();
-  console.log(pageIn);
+
 
   const pages = {
     support: <SupportSection />,

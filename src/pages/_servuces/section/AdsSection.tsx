@@ -1,14 +1,12 @@
 import { AdsCard, ISection, IText, ITextIcon } from "../../../iui/i-material";
-import type { listProps } from "../../../iui/i-material";
 import { Box } from "@mui/material";
 import { useNavigate } from "react-router-dom";
+import type { AppData } from "../../../common/galley";
 
 interface AdsProps {
-  data: Record<string, any>; // a list of services, shared with AdsCard
+  data: AppData["pages"];
 }
 
-// BUG FIX: props were typed as `itemType` (a single service), so `list`
-// did not exist on it. They now use AdsProps.
 const AdsSection = ({ data }: AdsProps) => {
   const services = data.services;
   const sections = data.sections;
@@ -16,7 +14,10 @@ const AdsSection = ({ data }: AdsProps) => {
   const color = "text.primary";
 
   const { title, desc, cta } = sections.services.home;
-  // const {};
+  const featuredServices = services.slice(0, 2).map((service) => ({
+    ...service,
+    img: service.cover,
+  }));
 
   return (
     <ISection title="Our Service">
@@ -30,7 +31,7 @@ const AdsSection = ({ data }: AdsProps) => {
           </IText>
         </Box>
         <Box className="">
-          <AdsCard list={services.slice(0, 2)} ref={"service"} />
+          <AdsCard list={featuredServices} />
         </Box>
 
         <Box className="">

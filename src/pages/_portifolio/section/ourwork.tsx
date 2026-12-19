@@ -36,18 +36,19 @@ interface OurWorkData {
 
 const OurWork = ({ data }: { data: OurWorkData }) => {
   const navigate = useNavigate();
-  const { our_work: projects, sections } = data;
-  const section = sections.our_work;
+  const projects = data.our_work;
+  const { title, home } = data.sections.our_work;
   const project = projects[0];
+  const portfolioPath = "/portifolio";
 
   return (
-    <ISection title={section.title}>
+    <ISection title={title}>
       <Box className="flex flex-col gap-[2em]">
         <IText style="title" center smAlign="left">
-          {section.home.title}
+          {home.title}
         </IText>
         <IText center smAlign="left">
-          {section.home.desc}
+          {home.desc}
         </IText>
       </Box>
 
@@ -88,7 +89,7 @@ const OurWork = ({ data }: { data: OurWorkData }) => {
               textcolor="primary.main"
               disableStyle
               bolder
-              onClick={() => navigate("/portifolio")}
+              onClick={() => navigate(portfolioPath)}
             >
               Learn More
             </ITextIcon>
@@ -98,10 +99,10 @@ const OurWork = ({ data }: { data: OurWorkData }) => {
 
       <Box className="flex justify-center py-[1em]">
         <ITextIcon
-          onClick={() => navigate("/portifolio")}
+          onClick={() => navigate(portfolioPath)}
           sx={{ borderRadius: "50px" }}
         >
-          {section.home.cta}
+          {home.cta}
         </ITextIcon>
       </Box>
     </ISection>

@@ -62,7 +62,7 @@ const BioSection = ({ members, memberIn, setMember }: BioProps) => {
     : [];
 
   const otherMembers = members.filter((member) => member.name !== memberName);
-  console.log("bio", bio);
+
   return (
     <Box className=" " sx={{ minHeight: "100dvh" }}>
       <Box className="pt-[1em] px-[1em] flex justify-right items-right ">

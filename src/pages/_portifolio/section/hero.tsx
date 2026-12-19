@@ -8,7 +8,8 @@ const HeroSection = ({
   data: Record<string, any>;
   setView: () => void;
 }) => {
-  const home = data.home;
+  const home = data;
+  console.log("hero", data);
 
   const { title, desc, cta } = home;
 

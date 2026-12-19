@@ -1,5 +1,6 @@
 import { IBgImage, IText, ITextIcon, ICard } from "../../../iui/i-material";
 import { Box, Grid } from "@mui/material";
+import bgImage from "../../../assets/manmap.webp";
 
 const HeroSection = ({
   data,
@@ -13,7 +14,7 @@ const HeroSection = ({
   const { title, desc, cta } = home;
 
   return (
-    <IBgImage img="/manmap.webp" opacity={1} height="50%">
+    <IBgImage img={bgImage} opacity={1} height="50%">
       <Box
         component={Grid}
         container
@@ -30,7 +31,13 @@ const HeroSection = ({
             sx={{ position: "absolute", bottom: "5%" }}
           >
             <Box className=" py-[1em]">
-              <IText style="title" smAlign="left" fx={1.3} color="text.primary" className="sm:w-[70%]">
+              <IText
+                style="title"
+                smAlign="left"
+                fx={1.3}
+                color="text.primary"
+                className="sm:w-[70%]"
+              >
                 {"GeoCart Spatial Solutions Services. Explore and Feel Free!"}
               </IText>
             </Box>
@@ -39,7 +46,7 @@ const HeroSection = ({
                 style="title"
                 smAlign="left"
                 fx={1.3}
-                color="secondary.main" 
+                color="secondary.main"
               >
                 {title}
               </IText>

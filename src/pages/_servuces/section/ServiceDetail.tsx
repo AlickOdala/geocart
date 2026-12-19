@@ -12,12 +12,13 @@ import { Box, Grid } from "@mui/material";
 import { CheckCircle, Email, LocationOn, Phone } from "@mui/icons-material";
 import { motion } from "framer-motion";
 import { useParams } from "react-router-dom";
+import type { GalleryImage } from "../../../common/galley";
 
 export type ServiceItem = {
-  label: string;
-  title: string | string[]; // one text or a list of texts
-  img?: string;
-  points: string[];
+  label?: string;
+  title: string;
+  img: GalleryImage[];
+  points: { point: string; desc: string }[];
   desc: string;
 };
 
@@ -85,6 +86,7 @@ const scrollToId = (id: string) =>
 const ServiceSection = ({ services, ref }: ServiceProps) => {
   const { itemName } = useParams();
 
+
   const formRef = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState("");
   const paramRef = useParams<HTMLDivElement>(null);
@@ -136,6 +138,7 @@ const ServiceSection = ({ services, ref }: ServiceProps) => {
           <Box>
             {services.map((item, i) => {
               const { title, img, desc, points } = item;
+              const cover = img[0]?.src;
 
               const flipped = i % 2 === 1;
               return (
@@ -170,18 +173,19 @@ const ServiceSection = ({ services, ref }: ServiceProps) => {
                         {String(i + 1).padStart(2, "0")} {title}
                       </IText>
                     </Box>{" "}
-                    <Box
-                      component={Grid}
-                      className=""
-                      size={{ xs: 12, sm: 4 }}
-                      //sx={{ order: { xs: 1, md: flipped ? 1 : 2 } }}
-                    >
-                      <IImage src={img} disableClick />
-                    </Box>
+                    {cover && (
+                      <Box
+                        component={Grid}
+                        className=""
+                        size={{ xs: 12, sm: 4 }}
+                      >
+                        <IImage src={cover} disableClick />
+                      </Box>
+                    )}
                     <Box
                       component={Grid}
                       className=" flex items-center"
-                      size={{ xs: 12, sm: 8 }}
+                      size={{ xs: 12, sm: cover ? 8 : 12 }}
                       //sx={{ order: { xs: 1, md: flipped ? 1 : 2 } }}
                     >
                       <IText style="title">{desc}</IText>
@@ -210,7 +214,9 @@ const ServiceSection = ({ services, ref }: ServiceProps) => {
                         </Box>
                       ))}
                       <Box className="pt-[1em]">
-                        <ITextIcon onClick={() => requestService(item.label)}>
+                        <ITextIcon
+                          onClick={() => requestService(item.label ?? title)}
+                        >
                           Request this service
                         </ITextIcon>
                       </Box>

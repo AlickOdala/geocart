@@ -11,12 +11,6 @@ interface TeamProps {
   ads?: boolean;
 }
 
-const teamImg = [
-  { name: "Tikondwere Chilinde", img: "/team/tiko.webp" },
-  { name: "Gabriel Ngwira", img: "/team/gab.webp" },
-  { name: "Samuel Lymon", img: "/team/samu.webp" },
-];
- 
 const Team = ({ ads }: TeamProps) => {
   // useParams returns an object, not a string. Read the `id` param directly.
   const { id } = useParams<{ id: string }>();
@@ -32,10 +26,7 @@ const Team = ({ ads }: TeamProps) => {
     setMember(id ?? "");
   }, [id]);
 
-  const cleaned: Member[] = team.map((m) => {
-    const memberImage = teamImg.find((item) => item.name === m.name);
-    return { ...m, img: memberImage?.img }; // `?.` because it may not be found
-  });
+  const cleaned = team;
 
   if (ads) return <AdsSection team={cleaned} dataset={section} />;
 
@@ -54,4 +45,3 @@ const Team = ({ ads }: TeamProps) => {
 };
 
 export default Team;
-

@@ -1,9 +1,10 @@
 import { IText, ITextIcon, IBgImage, ICard } from "../../../iui/i-material";
-import { motion } from "framer-motion";
+//import { motion } from "framer-motion";
 import { useNavigate, useOutletContext } from "react-router-dom";
 import { Insights, Map, Public, School } from "@mui/icons-material";
-import { Box, Stack, Grid, Toolbar } from "@mui/material";
+import { Box, Grid } from "@mui/material";
 
+import bgimage from "../../../assets/pcmap.webp";
 type Welcome = {
   heading: string;
   subhead: string;
@@ -34,7 +35,7 @@ const HelloPage = () => {
   ];
 
   return (
-    <IBgImage img="/pcmap.webp" blur={0.5} sx={{ pb: { sm: "2em" } }}>
+    <IBgImage img={bgimage} blur={0.5} sx={{ pb: { sm: "2em" } }}>
       <Box className=" red" sx={{ height: "92dvh" }}>
         <Box
           component={Grid}

@@ -32,19 +32,19 @@ const WorkSnap = ({ id }: { id?: string }) => {
               </IText>
             )}
             <Grid className="" container spacing={2}>
-              {w.img && (
+              {w.img[0] && (
                 <>
                   <Grid size={{ xs: 12, sm: 4 }}>
-                    <Box component={"img"} src={w.img} />
+                      <Box component="img" src={w.img[0].src} alt={w.title} />
                   </Grid>
                   <Grid size={{ xs: 12, sm: 6 }}>
-                    <IText>{w.desc.slice(0, 150)}</IText>
+                      <IText>{w.details.slice(0, 150)}</IText>
                   </Grid>
                 </>
               )}
-              {!w.img && (
+                {!w.img[0] && (
                 <Grid size={{ xs: 12 }}>
-                  <IText>{w.desc.slice(0, 150)}</IText>
+                    <IText>{w.details.slice(0, 150)}</IText>
                 </Grid>
               )}
             </Grid>
@@ -52,7 +52,9 @@ const WorkSnap = ({ id }: { id?: string }) => {
               <ITextIcon
                 disableStyle
                 textcolor="primary.main"
-                onClick={() => navigate(`/portifolio/${w.title}`)}
+                onClick={() =>
+                  navigate(`/portifolio/${encodeURIComponent(w.title)}`)
+                }
               >
                 <IText style="caption">Learn More</IText>
                 <ArrowForward />

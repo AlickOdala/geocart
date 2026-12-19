@@ -9,8 +9,8 @@ import {
   IText,
   ITextIcon,
 } from "../../../iui/i-material";
-import { imageUrl } from "../../../gallery";
-import type { AppData } from "../../../gallery";
+import { imageUrl } from "../../../common/galley";
+import type { AppData } from "../../../common/galley";
 
 // Tighter spacing for text inside lists (IText adds py-2 by default)
 const tight = { className: "py-[0.2em]" };
@@ -23,9 +23,13 @@ interface DetailsProps {
 const Details = ({ dataset, toView }: DetailsProps) => {
   const navigate = useNavigate();
 
-  // our_work is one stand-alone section:
-  // { title, intro, home, projects, images }
-  const { title, intro, projects, images } = dataset.our_work;
+  const { title, intro } = dataset.sections.our_work;
+  const projects = dataset.our_work.map((work) => ({
+    ...work,
+    id: work.title,
+    desc: work.details,
+  }));
+  const images = projects.flatMap((work) => work.img);
 
   // The pictures of the whole gallery, for the lightbox to swipe through
   const allSlides = images.map((m) => ({ src: m.src }));
@@ -57,7 +61,7 @@ const Details = ({ dataset, toView }: DetailsProps) => {
         <Box className=" flex flex-col gap-[2em]">
           {projects.map((w) => {
             const slides = w.img.map((m) => ({ src: m.src }));
-            const active = w.id === toView;
+            const active = w.title === toView;
 
             return (
               <ICard
@@ -69,7 +73,7 @@ const Details = ({ dataset, toView }: DetailsProps) => {
                 }}
               >
                 <Box
-                  id={w.id}
+                  id={w.title}
                   className="flex flex-col gap-[0.4em]"
                   sx={{ scrollMarginTop: "1em" }}
                 >
@@ -95,8 +99,6 @@ const Details = ({ dataset, toView }: DetailsProps) => {
                     {w.desc}
                   </IText>
 
-                  {/* FIX: `img` is a list now (an empty list is still "true",
-                      so the old `w.img && ...` always ran) */}
                   {w.img.length > 0 && (
                     <Grid container spacing={2} sx={{ pt: "0.5em" }}>
                       {w.img.map((m, i) => (
