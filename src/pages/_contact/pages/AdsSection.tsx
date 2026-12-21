@@ -113,7 +113,6 @@ const AdsSection = ({ dateset, handleContact }: AdsProps) => {
                       {name}
                     </IContactButton>
                     </Box>
-                    
                   );
                 })}
               </Box>

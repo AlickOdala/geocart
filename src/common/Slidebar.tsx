@@ -92,11 +92,9 @@ const Slidebar = ({
             <>
               <ICard>
                 <>
-                  <ITextIcon disableStyle>
-                    <>
-                      <NotificationImportant />
-                      Nofications
-                    </>
+                  <ITextIcon disableStyle sx={{coloer:"text.primary"}} className="py-[1.5em] w-full">
+                    <NotificationImportant sx={{ color: "text.primary" }} />
+                    <IText>Nofications</IText>
                   </ITextIcon>
                   <Box className=" items-center justify-center flex gap-4">
                     <School sx={{ fontSize: "8em" }} />

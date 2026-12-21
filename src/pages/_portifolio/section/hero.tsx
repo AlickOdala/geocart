@@ -1,6 +1,6 @@
 import { IBgImage, IText, ITextIcon, ICard } from "../../../iui/i-material";
 import { Box, Grid } from "@mui/material";
-import bgimage from "../../../assets/webuse/pcmap.webp";
+import bgimage from "../../../assets/webuse/oxamap.webp";
 const HeroSection = ({
   data,
   setView,
@@ -14,7 +14,7 @@ const HeroSection = ({
   const { title, desc, cta } = home;
 
   return (
-    <IBgImage img={bgimage} opacity={1} height="50%">
+    <IBgImage img={bgimage} opacity={1} height="90%" top="auto" bottom={0}>
       <Box
         component={Grid}
         container
