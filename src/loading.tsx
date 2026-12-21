@@ -1,5 +1,5 @@
 import { Box, Typography } from "@mui/material";
-import { GeocartBrand } from "./common/geocart";
+import logo from "./assets/logo.webp";
 
 interface LoadingProps {
   message?: string;
@@ -49,7 +49,50 @@ const Loading = ({ message = "Getting things ready" }: LoadingProps) => (
         zIndex: 1,
       }}
     >
-      <GeocartBrand size="large" />
+      <Box
+        aria-label="GeoCart Spatial Solutions"
+        role="img"
+        sx={{ alignItems: "center", display: "flex", gap: 1.5 }}
+      >
+        <Box
+          component="img"
+          src={logo}
+          alt=""
+          sx={{
+            height: { xs: 64, sm: 80 },
+            objectFit: "contain",
+            width: { xs: 64, sm: 80 },
+          }}
+        />
+        <Box sx={{ display: "flex", flexDirection: "column", lineHeight: 1 }}>
+          <Typography
+            component="span"
+            sx={{
+              color: "secondary.main",
+              fontSize: { xs: "2rem", sm: "2.6rem" },
+              fontWeight: 800,
+              letterSpacing: "-0.04em",
+            }}
+          >
+            Geo
+            <Box component="span" sx={{ color: "primary.main" }}>
+              Cart
+            </Box>
+          </Typography>
+          <Typography
+            component="span"
+            sx={{
+              color: "rgba(213, 232, 241, 0.7)",
+              fontSize: "0.68rem",
+              letterSpacing: "0.18em",
+              mt: 0.65,
+              textTransform: "uppercase",
+            }}
+          >
+            Spatial Solutions
+          </Typography>
+        </Box>
+      </Box>
 
       <Box sx={{ alignItems: "center", display: "flex", flexDirection: "column", gap: 1 }}>
         <Typography
