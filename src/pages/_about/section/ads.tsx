@@ -67,9 +67,9 @@ const Ads = ({ section }: { section: string }) => {
                       ? "portifolio"
                       : c == "faq"
                         ? "about/render/faq"
-                        : c == "about"
-                          ? "about"
-                          : "service";
+                        : c == "service"
+                          ? "service"
+                          : "about";
                   return (
                     <ITextIcon
                       onClick={() => navigate(`/${link}`)}
