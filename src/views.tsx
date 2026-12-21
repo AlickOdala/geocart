@@ -30,7 +30,7 @@ export const views = createBrowserRouter([
       { path: "/portifolio/:id", element: <PortifolioPage /> },
       { path: "/team", element: <TeamPage /> },
       { path: "/team/:id", element: <TeamPage /> },
-      { path: "render/:id", element: <RenderPage /> },
+      { path: "/render/:id", element: <RenderPage /> },
       { path: "about/render/:id", element: <RenderPage /> },
     ],
   },

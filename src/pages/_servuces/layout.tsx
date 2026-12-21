@@ -29,7 +29,11 @@ const ServiceLayout = ({ ads }: ServiceProps) => {
   return (
     <>
       <HeroSection setView={hundleView} data={sections.services} />
-      <DetailSection ref={viewRef} services={services}/>
+      <DetailSection
+        ref={viewRef}
+        services={services}
+        contacts={pages.contacts}
+      />
     </>
   );
 };

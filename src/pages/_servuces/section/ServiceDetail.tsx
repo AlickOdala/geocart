@@ -9,9 +9,13 @@ import {
 } from "../../../iui/i-material";
 import type { FormImputProps } from "../../../iui/i-material";
 import { Box, Grid } from "@mui/material";
-import { CheckCircle, Email, LocationOn, Phone } from "@mui/icons-material";
+import { CheckCircle } from "@mui/icons-material";
 import { motion } from "framer-motion";
 import { useParams } from "react-router-dom";
+import {
+  ContactMethods,
+  type ContactMethod,
+} from "../../_contact/pages/details";
 
 export type ServiceItem = {
   label?: string;
@@ -23,19 +27,9 @@ export type ServiceItem = {
 
 interface ServiceProps {
   services: ServiceItem[];
+  contacts: ContactMethod[];
   ref?: any;
 }
-
-// TODO: replace these with your real contact details
-const contactInfo = [
-  { icon: <Phone />, label: "Phone", value: "+265 882 968 479" },
-  {
-    icon: <Email />,
-    label: "Email",
-    value: "geocartspatialsolutions@gmail.com",
-  },
-  { icon: <LocationOn />, label: "Location", value: "Blantyre, Malawi" },
-];
 
 const formInput: FormImputProps = [
   {
@@ -82,9 +76,8 @@ const scrollToId = (id: string) =>
     block: "start",
   });
 
-const ServiceSection = ({ services, ref }: ServiceProps) => {
+const ServiceSection = ({ services, contacts, ref }: ServiceProps) => {
   const { itemName } = useParams();
-
 
   const formRef = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState("");
@@ -126,6 +119,11 @@ const ServiceSection = ({ services, ref }: ServiceProps) => {
                   bolder
                   textcolor="primary.light"
                   onClick={() => scrollToId(`${item.title}-${i}`)}
+                  sx={{
+                    textAlign: "center",
+                    justifyContent: "center",
+                    width: { xs: "100% !important", sm: "fit-content" },
+                  }}
                 >
                   {item.title}
                 </ITextIcon>
@@ -178,7 +176,7 @@ const ServiceSection = ({ services, ref }: ServiceProps) => {
                         className=""
                         size={{ xs: 12, sm: 4 }}
                       >
-                        <IImage src={cover} disableClick />
+                        <IImage src={cover} />
                       </Box>
                     )}
                     <Box
@@ -258,30 +256,7 @@ const ServiceSection = ({ services, ref }: ServiceProps) => {
                     <IText style="title" fx={1}>
                       Contact Us
                     </IText>
-                    {contactInfo.map((c) => (
-                      <Box
-                        key={c.label}
-                        className="flex gap-[1em] items-center  "
-                        //sx={{ overflow: "hidden" }}
-                      >
-                        <Box sx={{ color: "primary.light", display: "flex" }}>
-                          {c.icon}
-                        </Box>
-                        <Box className="flex flex-col gap-[0.2em] ">
-                          <IText style="caption" sx={{ p: 0 }}>
-                            {c.label}
-                          </IText>
-                          <IText
-                            bold
-                            sx={{ p: 0 }}
-                            className="flex flex-wrap w-full"
-                            fx={0.7}
-                          >
-                            {c.value}
-                          </IText>
-                        </Box>
-                      </Box>
-                    ))}
+                    <ContactMethods contacts={contacts} expandable />
                   </Box>
                 </ICard>
               </Grid>

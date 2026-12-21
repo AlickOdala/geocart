@@ -27,6 +27,8 @@ const Details = ({ dataset, toView }: DetailsProps) => {
     id: work.title,
     desc: work.details,
   }));
+
+  console.log("projects", dataset);
   const images = projects.flatMap((work) => work.img);
 
   // The pictures of the whole gallery, for the lightbox to swipe through

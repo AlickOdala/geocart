@@ -1,28 +1,134 @@
+import { useState } from "react";
+import { Box, Button, Collapse, Grid, Stack } from "@mui/material";
+import {
+  Call,
+  Email,
+  ExpandLess,
+  ExpandMore,
+  Facebook,
+  LinkedIn,
+  WhatsApp,
+} from "@mui/icons-material";
 import {
   ICard,
+  IContactButton,
   IForm,
   ISection,
   IText,
   ITextIcon,
 } from "../../../iui/i-material";
-import { Box, Grid, Stack } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import type { formImputProps } from "../../../iui/i-material";
-type contactItemProps = {
+export type ContactMethod = {
   name: string;
-  icon: React.ReactElement;
   link: string;
-  contact: string;
+  contact?: string;
 };
 
 interface DetailProps {
   formImput: formImputProps;
-  contact: contactItemProps;
+  contact: ContactMethod[];
   ref: any;
 }
 
+const contactIcons: Record<string, React.ReactNode> = {
+  email: <Email />,
+  whatsapp: <WhatsApp />,
+  call: <Call />,
+  facebook: <Facebook />,
+  linkedin: <LinkedIn />,
+};
+
+export const ContactMethods = ({
+  contacts,
+  expandable = false,
+}: {
+  contacts: ContactMethod[];
+  expandable?: boolean;
+}) => {
+  const [expanded, setExpanded] = useState(!expandable);
+
+  return (
+    <Stack spacing={2} alignItems="flex-start" sx={{ width: "100%" }}>
+      {expandable && (
+        <Button
+          onClick={() => setExpanded((open) => !open)}
+          endIcon={expanded ? <ExpandLess /> : <ExpandMore />}
+          aria-expanded={expanded}
+          sx={{ alignSelf: "flex-start" }}
+        >
+          {expanded ? "Hide contact details" : "Show contact details"}
+        </Button>
+      )}
+      {contacts.map((item, index) => {
+        const icon = contactIcons[item.name.toLowerCase()];
+
+        return (
+          <Box
+            key={`${item.name}-${item.link}`}
+            sx={{
+              width: "100%",
+              p: 2,
+              borderRadius: 2,
+              boxShadow: 2,
+            }}
+          >
+            <Box
+              sx={{
+                width: "100%",
+                "& > div": {
+                  width: "100% !important",
+                  height: "auto !important",
+                  minHeight: "3.5rem",
+                },
+              }}
+            >
+              <IContactButton i={index} url={item.link}>
+                <Box
+                  className="flex items-center justify-start gap-[0.7em]"
+                  sx={{ width: "100%", color: "primary.light" }}
+                >
+                  <Box
+                    sx={{ display: "flex", "& svg": { fontSize: "2.5rem" } }}
+                  >
+                    {icon}
+                  </Box>
+                  <IText bold fx={1.1} sx={{ color: "text.primary" }}>
+                    {item.name}
+                  </IText>
+                </Box>
+              </IContactButton>
+            </Box>
+            <Collapse in={expanded} sx={{ width: "100%" }}>
+              {item.contact && (
+                <IText
+                  sx={{
+                    pt: 1,
+                    overflowWrap: "anywhere",
+                    textAlign: "left",
+                  }}
+                  fx={0.8}
+                >
+                  {item.contact}
+                </IText>
+              )}
+            </Collapse>
+          </Box>
+        );
+      })}
+    </Stack>
+  );
+};
+
 const DetailSection = ({ formImput, contact, ref }: DetailProps) => {
   const navigate = useNavigate();
+
+  const links = [
+    { label: "faqs", link: "/render/faq" },
+    { label: "Support", link: "/render/support" },
+    { label: "Policy", link: "/render/policy" },
+    { label: "Team", link: "/team" },
+  ];
   return (
     <Box ref={ref}>
       <ISection title="Contact Details">
@@ -38,16 +144,7 @@ const DetailSection = ({ formImput, contact, ref }: DetailProps) => {
             <Grid container className="" spacing={4}>
               <Grid size={{ xs: 12, sm: 6 }}>
                 <ICard>
-                  <Stack spacing={4}>
-                    {contact.map((item: any) => (
-                      <Box className="">
-                        <IText bold sx={{ lineHeight: "0.5" }}>
-                          {item.name}:
-                        </IText>
-                        <IText>{item.contact}</IText>
-                      </Box>
-                    ))}
-                  </Stack>
+                  <ContactMethods contacts={contact} expandable/>
                 </ICard>
               </Grid>
               <Grid size={{ xs: 12, sm: 6 }}>
@@ -56,22 +153,23 @@ const DetailSection = ({ formImput, contact, ref }: DetailProps) => {
                   about our Team, Policy and FAQs.
                 </IText>
                 <Stack
-                  direction="row"
+                  direction="column"
                   className="flex-wrap"
                   sx={{ columnGap: 2, rowGap: 2 }}
                 >
-                  <ITextIcon onClick={() => navigate("faq")} disableStyle>
-                    FAQs
-                  </ITextIcon>
-                  <ITextIcon onClick={() => navigate("faq")} disableStyle>
-                    Support
-                  </ITextIcon>
-                  <ITextIcon onClick={() => navigate("faq")} disableStyle>
-                    Policy
-                  </ITextIcon>
-                  <ITextIcon onClick={() => navigate("faq")} disableStyle>
-                    Team
-                  </ITextIcon>
+                  {links.map((c, i) => (
+                    <ITextIcon
+                      onClick={() => navigate(c.link)}
+                      sx={{
+                        bgcolor: "transparent",
+                        color: "primary.main",
+                        backdropFilter: "none",
+                      }}
+                      disableStyle
+                    >
+                      {c.label}
+                    </ITextIcon>
+                  ))}
                 </Stack>
               </Grid>
             </Grid>

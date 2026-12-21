@@ -1,16 +1,17 @@
-import { Box, Drawer, Stack, useTheme, useMediaQuery } from "@mui/material";
+import { Box, Drawer, Stack } from "@mui/material";
 import {
   Book,
   Build,
   Close,
   Gavel,
+  Groups,
   Help,
   NotificationImportant,
   Policy,
   School,
   SupportAgent,
 } from "@mui/icons-material";
-import { useState, type Dispatch, type SetStateAction } from "react";
+import { type Dispatch, type SetStateAction } from "react";
 import {
   ICard,
   IIcon,
@@ -26,14 +27,14 @@ type ListProps = {
   link: string;
   icon: React.ReactNode;
 };
-const top: ListProps = [
-  { id: 1, name: "Services", link: "/service", icon: <Build /> },
-  { id: 2, name: "Courses", link: "/course", icon: <School /> },
-  { id: 3, name: "Support", link: "/render/support", icon: <SupportAgent /> },
-  { id: 3, name: "Portifolio", link: "/portifolio", icon: <Book /> },
-  { id: 4, name: "Policy", link: `/render/${"policy"}`, icon: <Policy /> },
-  { id: 5, name: "Terms", link: "/render/terms", icon: <Gavel /> },
-  { id: 6, name: "FAQ", link: "/render/faq", icon: <Help /> },
+const top: ListProps[] = [
+  { id: 1, name: "Portfolio", link: "/portifolio", icon: <Book /> },
+  { id: 3, name: "Courses", link: "/course", icon: <School /> },
+  { id: 2, name: "Team", link: "/team", icon: <Groups /> },
+  { id: 5, name: "Support", link: "/render/support", icon: <SupportAgent /> },
+  { id: 6, name: "FAQs", link: "/render/faq", icon: <Help /> },
+  { id: 7, name: "Policy", link: "/render/policy", icon: <Policy /> },
+  { id: 8, name: "Terms", link: "/render/terms", icon: <Gavel /> },
 ];
 
 const Slidebar = ({
@@ -43,9 +44,6 @@ const Slidebar = ({
   open?: boolean;
   setClose: Dispatch<SetStateAction<boolean>>;
 }) => {
-  const theme = useTheme();
-  const xs = useMediaQuery(theme.breakpoints.only("xs"), { noSsr: true });
-
   return (
     <Box className="" sx={{}}>
       <Drawer
@@ -68,14 +66,14 @@ const Slidebar = ({
           spacing={4}
         >
           <Box
-            className="dbg"
+            className=""
             sx={{
               display: "flex",
               justifyContent: "right",
               position: "sticky",
             }}
           >
-            <Box className="dbg relative flex w-fit">
+            <Box className=" relative flex w-fit">
               <IIcon className="  w-fit">
                 <Close />
               </IIcon>
@@ -90,7 +88,7 @@ const Slidebar = ({
             </Box>
           </Box>
 
-          <ISection disableGitter sx={{padding:0}}>
+          <ISection disableGitter sx={{ padding: 0 }}>
             <>
               <ICard>
                 <>

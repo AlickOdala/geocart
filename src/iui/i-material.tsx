@@ -419,12 +419,15 @@ export const IImage = ({
         sx={{
           position: "relative",
           width: "100%",
-          aspectRatio: disableClick ? 1 : ratio,
+          // Previously the fixed ratio depended on click behavior:
+          // aspectRatio: disableClick ? 1 : ratio,
+          // Keep the ratio only as a loading placeholder; loaded images size naturally.
+          aspectRatio: loaded ? "auto" : ratio,
           overflow: "hidden",
           boxSizing: "border-box",
           borderRadius: 2,
           background: "#2443503a",
-          cursor: disableClick ? "unset" : "zoom-in",
+          cursor: disableClick ? "default" : "zoom-in",
         }}
       >
         {!loaded && (
@@ -448,12 +451,13 @@ export const IImage = ({
           onLoad={() => setLoaded(true)}
           onError={() => setLoaded(false)}
           sx={{
-            position: "absolute",
-            inset: 0,
+            position: loaded ? "relative" : "absolute",
+            inset: loaded ? "auto" : 0,
+            display: "block",
             width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            objectPosition: position ?? (disableClick ? "top" : "center"),
+            height: loaded ? "auto" : "100%",
+            objectFit: loaded ? "contain" : "cover",
+            objectPosition: position ?? "center",
             opacity: loaded ? 1 : 0,
             transition: "opacity 0.3s",
           }}
@@ -933,12 +937,12 @@ export const IContactButton = ({
           delay: 0.3,
         }}
         viewport={{ once: true }}
-        style={{ height: "7em", width: "7em" }}
+        style={{  width: "" }}
         className=""
       >
         <Box
           component="a"
-          className="items-center justify-center"
+          className="items-center justify-center "
           sx={variant.tile}
           href={url}
           target="_blank" // was "_none", which does not open a new tab

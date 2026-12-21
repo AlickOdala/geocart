@@ -298,6 +298,16 @@
         "name": "Call",
         "link": "tel:+265882968479",
         "contact": "+265 882 968 479"
+      },
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/search/top?q=GeoCart%20Spatial%20Solutions",
+        "contact": "GeoCart Spatial Solutions"
+      },
+      {
+        "name": "LinkedIn",
+        "link": "https://www.linkedin.com/search/results/companies/?keywords=GeoCart%20Spatial%20Solutions",
+        "contact": "GeoCart Spatial Solutions"
       }
     ],
     "faq": {

@@ -1,81 +1,123 @@
-import { useEffect, type Dispatch, type SetStateAction } from "react";
+import {
+  type Dispatch,
+  type RefObject,
+  type SetStateAction,
+  useEffect,
+  useState,
+} from "react";
 import {
   AppBar,
+  IconButton,
+  Menu as MuiMenu,
+  MenuItem,
   Stack,
   Toolbar,
   Slide,
-  useScrollTrigger,
   useTheme,
   useMediaQuery,
+  Typography,
 } from "@mui/material";
 
 import {
   Menu,
-  Groups,
+  Build,
   Info,
   Home,
   Call,
   WhatsApp,
   Facebook,
   LinkedIn,
+  MoreVert,
 } from "@mui/icons-material";
-import { useMatch, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { IIcon, IText } from "../iui/i-material";
 import Geocart from "./geocart";
 
-const HideOnScroll = ({ children }: { children: React.ReactElement }) => {
-  const trigger = useScrollTrigger();
+type ContactLink = {
+  name: string;
+  link: string;
+};
+
+const socialIcons: Record<string, React.ReactNode> = {
+  WhatsApp: <WhatsApp />,
+  Facebook: <Facebook />,
+  LinkedIn: <LinkedIn />,
+};
+
+const HideOnScroll = ({
+  children,
+  scrollTarget,
+}: {
+  children: React.ReactElement;
+  scrollTarget: RefObject<HTMLDivElement | null>;
+}) => {
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    const target = scrollTarget.current;
+    if (!target) return;
+
+    let previousScrollTop = target.scrollTop;
+    const handleScroll = () => {
+      const currentScrollTop = target.scrollTop;
+
+      if (currentScrollTop <= 0) {
+        setHidden(false);
+      } else if (currentScrollTop > previousScrollTop) {
+        setHidden(true);
+      } else if (currentScrollTop < previousScrollTop) {
+        setHidden(false);
+      }
+
+      previousScrollTop = currentScrollTop;
+    };
+
+    target.addEventListener("scroll", handleScroll, { passive: true });
+    return () => target.removeEventListener("scroll", handleScroll);
+  }, [scrollTarget]);
+
   return (
-    <Slide appear={false} direction="down" in={!trigger}>
+    <Slide appear={false} direction="down" in={!hidden}>
       {children}
     </Slide>
   );
 };
 const Navbar = ({
   openSlide,
+  contacts,
+  scrollTarget,
 }: {
   openSlide: Dispatch<SetStateAction<boolean>>;
+  contacts: ContactLink[];
+  scrollTarget: RefObject<HTMLDivElement | null>;
 }) => {
   const theme = useTheme();
-  const md = useMediaQuery(theme.breakpoints.only("xs"), { noSsr: true });
-  const isHome = useMatch("/");
+  const isXs = useMediaQuery(theme.breakpoints.only("xs"), { noSsr: true });
+  const { pathname } = useLocation();
   const navigate = useNavigate();
+  const [socialAnchor, setSocialAnchor] = useState<HTMLElement | null>(null);
 
   const menu = [
-    { label: "Home", icon: <Home />, link: () => navigate("/") },
-    { label: "Contacts", icon: <Call />, link: () => navigate("contact") },
-    { label: "About", icon: <Info />, link: () => navigate("about") },
-    { label: "Team", icon: <Groups />, link: () => navigate("team") },
+    { label: "Home", icon: <Home />, path: "/" },
+    { label: "Contacts", icon: <Call />, path: "/contact" },
+    { label: "About", icon: <Info />, path: "/about" },
+    { label: "Services", icon: <Build />, path: "/service" },
   ];
+  const visibleMenu = menu.filter(({ path }) => {
+    const isActivePage =
+      path === "/"
+        ? pathname === "/"
+        : pathname === path || pathname.startsWith(`${path}/`);
+    return !isActivePage;
+  });
 
-  const socialMedia = [
-    { labal: "WhatsApp", icon: <WhatsApp />, link: "link" },
-    { labal: "Facebook", icon: <Facebook />, link: "link" },
-    { labal: "LinkedIn", icon: <LinkedIn />, link: "link" },
-    { labal: "Info", icon: <Info />, link: "link" },
-  ];
-  const sx = {
-    geo: {
-      fontSize: { xs: "1em", sm: "1.3em" },
-      fontWeight: "bolder",
-      letterSpacing: "-0.02em",
-      TextAlign: "center",
-      color: "primary.main",
-    },
-    cart: {
-      fontSize: { xs: "1em", sm: "1.3em" },
-      fontWeight: "bolder",
-      letterSpacing: "-0.02em",
-      TextAlign: "center",
-      color: "secondary.main",
-    },
-  };
-
-  const icons = socialMedia.filter((i) => i.labal.toLowerCase() !== "info");
+  const socialLinks = contacts.filter((contact) =>
+    Object.hasOwn(socialIcons, contact.name),
+  );
 
   return (
     <>
-      <HideOnScroll>
+      <HideOnScroll scrollTarget={scrollTarget}>
         <AppBar
           position="fixed"
           elevation={0}
@@ -93,8 +135,29 @@ const Navbar = ({
               direction={"row"}
               spacing={{ sm: 2, md: 3 }}
             >
-              <IIcon disableStyle onClick={() => openSlide(true)}>
+              <IIcon
+                disableStyle
+                onClick={() => openSlide(true)}
+                sx={{
+                  flexDirection: "column",
+                  gap: 0.1,
+                  minWidth: 48,
+                  px: 0.25,
+                  py: 0.4,
+                }}
+              >
                 <Menu />
+                <Typography
+                  component="span"
+                  sx={{
+                    fontSize: "0.58rem",
+                    lineHeight: 1,
+                    whiteSpace: "nowrap",
+                    display: { xs: "block", sm: "none" },
+                  }}
+                >
+                  {"Menu"}
+                </Typography>
               </IIcon>
 
               <Geocart />
@@ -104,27 +167,95 @@ const Navbar = ({
               direction={"row"}
               spacing={{ sm: 2, md: 3 }}
             >
-              {menu.map((icon, i) => {
-                if (md)
+              {visibleMenu.map((item) => {
+                if (isXs)
                   return (
-                    <IIcon key={i} disableStyle onClick={icon.link}>
-                      {icon.icon}{" "}
+                    <IIcon
+                      key={item.path}
+                      disableStyle
+                      onClick={() => navigate(item.path)}
+                      sx={{
+                        flexDirection: "column",
+                        gap: 0.1,
+                        minWidth: 48,
+                        px: 0.25,
+                        py: 0.4,
+                      }}
+                    >
+                      {item.icon}
+                      <Typography
+                        component="span"
+                        sx={{
+                          fontSize: "0.58rem",
+                          lineHeight: 1,
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {item.label}
+                      </Typography>
                     </IIcon>
                   );
                 return (
                   <IIcon
+                    key={item.path}
                     disableStyle
-                    onClick={icon.link}
+                    onClick={() => navigate(item.path)}
                     sx={{ color: "text.primary", fontWeight: "bold" }}
                   >
-                    <IText fm={0.7}>{icon.label}</IText>
+                    <IText fm={0.7}>{item.label}</IText>
                   </IIcon>
                 );
               })}
-              {!md && (
+              {isXs ? (
+                <>
+                  <IconButton
+                    aria-label="Open social media links"
+                    aria-controls={socialAnchor ? "social-links-menu" : undefined}
+                    aria-haspopup="true"
+                    onClick={(event) => setSocialAnchor(event.currentTarget)}
+                    sx={{ color: "text.primary" }}
+                  >
+                    <MoreVert />
+                  </IconButton>
+                  <MuiMenu
+                    id="social-links-menu"
+                    anchorEl={socialAnchor}
+                    open={Boolean(socialAnchor)}
+                    onClose={() => setSocialAnchor(null)}
+                    anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+                    transformOrigin={{ vertical: "top", horizontal: "right" }}
+                  >
+                    {socialLinks.map((contact) => (
+                      <MenuItem
+                        key={contact.name}
+                        component="a"
+                        href={contact.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setSocialAnchor(null)}
+                      >
+                        <Stack direction="row" spacing={1} alignItems="center">
+                          {socialIcons[contact.name]}
+                          <span>{contact.name}</span>
+                        </Stack>
+                      </MenuItem>
+                    ))}
+                  </MuiMenu>
+                </>
+              ) : (
                 <Stack className=" items-center" direction="row" spacing={2}>
-                  {icons.map((icon, i) => (
-                    <IIcon key={i}>{icon.icon}</IIcon>
+                  {socialLinks.map((contact) => (
+                    <IconButton
+                      key={contact.name}
+                      component="a"
+                      href={contact.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={contact.name}
+                      sx={{ color: "text.primary" }}
+                    >
+                      {socialIcons[contact.name]}
+                    </IconButton>
                   ))}
                 </Stack>
               )}

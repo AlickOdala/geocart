@@ -29,7 +29,11 @@ const Layout = () => {
         sx={{ overflowY: "auto" }}
       >
         <Grid className="h-auto red" size={{ xs: 12 }}>
-          <Navbar openSlide={setSlide} />
+          <Navbar
+            openSlide={setSlide}
+            contacts={data.pages.contacts}
+            scrollTarget={scrollRef}
+          />
         </Grid>
         <Grid className="min-h-[100vh] relative box-border " size={xs}>
           <Toolbar />

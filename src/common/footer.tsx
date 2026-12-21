@@ -1,4 +1,3 @@
-;
 import { Box, Grid, IconButton, Stack } from "@mui/material";
 import Geocart from "./geocart";
 import { ICard, IContactButton, IText } from "../iui/i-material";
@@ -37,20 +36,20 @@ type ListProps = {
 };
 
 const menuIcon = {
-  fontSize:{xs:"1em", sm:"1.3em"}
-}
+  fontSize: { xs: "1em", sm: "1.3em" },
+};
 
 const menu = [
-  { label: "Home", icon: <Home sx={menuIcon}/>, link: "/" },
-  { label: "Contacts", icon: <Call sx={menuIcon}/>, link: "contact" },
-  { label: "About", icon: <Info sx={menuIcon}/>, link: "about" },
-  { label: "Team", icon: <Groups sx={menuIcon}/>, link: "team" },
-  { label: "Services", link: "/service", icon: <Build sx={menuIcon}/> },
-  { label: "Courses", link: "/course", icon: <School sx={menuIcon}/> },
-  { label: "Support", link: "/support", icon: <SupportAgent sx={menuIcon}/> },
-  { label: "Policy", link: "/policy", icon: <Policy sx={menuIcon}/> },
-  { label: "Terms", link: "/terms", icon: <Gavel sx={menuIcon}/> },
-  { label: "FAQ", link: "/faq", icon: <Help sx={menuIcon}/> },
+  { label: "Home", icon: <Home sx={menuIcon} />, link: "/" },
+  { label: "Contacts", icon: <Call sx={menuIcon} />, link: "contact" },
+  { label: "About", icon: <Info sx={menuIcon} />, link: "about" },
+  { label: "Team", icon: <Groups sx={menuIcon} />, link: "team" },
+  { label: "Services", link: "/service", icon: <Build sx={menuIcon} /> },
+  { label: "Courses", link: "/course", icon: <School sx={menuIcon} /> },
+  { label: "Support", link: "/support", icon: <SupportAgent sx={menuIcon} /> },
+  { label: "Policy", link: "/policy", icon: <Policy sx={menuIcon} /> },
+  { label: "Terms", link: "/terms", icon: <Gavel sx={menuIcon} /> },
+  { label: "FAQ", link: "/faq", icon: <Help sx={menuIcon} /> },
 ];
 
 const size = {
@@ -101,7 +100,9 @@ const Footer = ({ dataset }: { dataset: any }) => {
                       sx={{ borderRadius: "unset", color: "white", pt: 0 }}
                     >
                       {item.icon}
-                      <IText fm={1.5} fx={0.6}>{item.label}</IText>
+                      <IText fm={1.5} fx={0.6}>
+                        {item.label}
+                      </IText>
                     </IconButton>
                   </Box>
                 ))}
@@ -114,13 +115,21 @@ const Footer = ({ dataset }: { dataset: any }) => {
             <IText bold>Start Chat</IText>
           </Box>
 
-          <Stack className="" direction={{ xs: "row", sm: "column" }}>
+          <Box
+            component={Grid}
+            container
+            spacing={{ xs: 2, sm: 2 }}
+            className=" "
+            //direction={{ xs: "row", sm: "column" }}
+          >
             {cleaned.map((item) => (
-              <IContactButton url={item.link}>
-                {item.icon} {item.name}
-              </IContactButton>
+              <Box component={Grid} className="" size={4}>
+                <IContactButton url={item.link}>
+                  {item.icon} {item.name}
+                </IContactButton>
+              </Box>
             ))}
-          </Stack>
+          </Box>
         </Grid>
         <Grid className=" h-[8em]" size={12}>
           <Box className="items-center justify-center">

@@ -15,7 +15,7 @@ import nkhomaTopography from "../assets/sample/Nkhoma_Topography.webp";
 import shaloBundaFarm from "../assets/sample/ShaloBundaFarm.webp";
 import manmap from "../assets/manmap.webp";
 import pcmap from "../assets/pcmap.webp";
-
+import firstCourser from "../assets/sample/geocart-short-course.webp";
 
 //==========================================================================
 
@@ -33,15 +33,65 @@ import tikondwere from "../assets/team/tiko.webp";
 
 const sampleGallery: GalleryImage[] = [
   { id: "adoption", title: "Adoption", src: adoption, desc: "", service: "" },
-  { id: "dr-mphande", title: "Dr Mphande", src: drMphande, desc: "", service: "" },
-  { id: "fikira-geo", title: "Fikira Geo", src: fikiraGeo, desc: "", service: "" },
+  {
+    id: "dr-mphande",
+    title: "Dr Mphande",
+    src: drMphande,
+    desc: "",
+    service: "",
+  },
+  {
+    id: "fikira-geo",
+    title: "Fikira Geo",
+    src: fikiraGeo,
+    desc: "",
+    service: "",
+  },
   { id: "kelz", title: "KELZ", src: kelz, desc: "", service: "" },
   { id: "khexy", title: "Khexy", src: khexy, desc: "", service: "" },
   { id: "king", title: "King1", src: king, desc: "", service: "" },
-  { id: "malingunde", title: "Malingunde", src: malingunde, desc: "", service: "" },
-  { id: "mernings-final", title: "Mernings Final", src: merningsFinal, desc: "", service: "" },
-  { id: "nkhoma-topography", title: "Nkhoma Topography", src: nkhomaTopography, desc: "", service: "" },
-  { id: "shalo-bunda-farm", title: "Shalo Bunda Farm", src: shaloBundaFarm, desc: "", service: "" },
+  {
+    id: "malingunde",
+    title: "Malingunde",
+    src: malingunde,
+    desc: "",
+    service: "",
+  },
+  {
+    id: "mernings-final",
+    title: "Mernings Final",
+    src: merningsFinal,
+    desc: "",
+    service: "",
+  },
+  {
+    id: "nkhoma-topography",
+    title: "Nkhoma Topography",
+    src: nkhomaTopography,
+    desc: "",
+    service: "",
+  },
+  {
+    id: "shalo-bunda-farm",
+    title: "Shalo Bunda Farm",
+    src: shaloBundaFarm,
+    desc: "",
+    service: "",
+  },
+  {
+    id: "shalo-bunda-farm",
+    title: "Shalo Bunda Farm",
+    src: shaloBundaFarm,
+    desc: "",
+    service: "",
+  },
+  {
+    id: "first-traing",
+    title: "Bigginers Course",
+    src: firstCourser,
+    desc: "",
+    service: "",
+  },
 ];
 
 export const gallery = sampleGallery;
@@ -62,6 +112,7 @@ export const siteImages = {
   gabriel,
   samuel,
   tikondwere,
+  firstCourser,
 };
 
 export const galleryData = {
@@ -72,16 +123,18 @@ export const galleryData = {
       const serviceImages = {
         "Geospatial Analysis": [malingunde, nkhomaTopography, shaloBundaFarm],
         Cartography: [fikiraGeo, kelz, khexy],
-        "GIS Training and Capacity Building": [king],
+        "GIS Training and Capacity Building": [firstCourser],
         "Individualised GIS Coaching": [adoption],
       } as Record<string, string[]>;
-      const img = (serviceImages[service.title] ?? []).map((src, imageIndex) => ({
-        id: `${service.title}-${imageIndex}`,
-        title: service.title,
-        src,
-        desc: "",
-        service: service.title,
-      }));
+      const img = (serviceImages[service.title] ?? []).map(
+        (src, imageIndex) => ({
+          id: `${service.title}-${imageIndex}`,
+          title: service.title,
+          src,
+          desc: "",
+          service: service.title,
+        }),
+      );
 
       return {
         ...service,
@@ -91,11 +144,7 @@ export const galleryData = {
     }),
 
     our_work: data.pages.our_work.map((work, index) => {
-      const projectImages = [
-        [king],
-        [],
-        [drMphande, merningsFinal, adoption],
-      ];
+      const projectImages = [[firstCourser], [], [drMphande, merningsFinal, adoption]];
       const img = (projectImages[index] ?? []).map((src, imageIndex) => ({
         id: `${work.title}-${imageIndex}`,
         title: work.title,
@@ -117,7 +166,6 @@ export const galleryData = {
   },
 };
 
-
 if (import.meta.env.DEV) {
   console.info("[gallery] imported WebP images and rebuilt loader data", {
     gallery,
@@ -133,4 +181,6 @@ if (import.meta.env.DEV) {
   });
 }
 
+
+console.log("galley", galleryData)
 export const lazyImg = { loading: "lazy", decoding: "async" } as const;
