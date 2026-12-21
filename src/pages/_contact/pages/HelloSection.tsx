@@ -1,6 +1,6 @@
 import { IBgImage, ICard, IText, ITextIcon } from "../../../iui/i-material";
 import { Box, Grid } from "@mui/material";
-import bgIamge from "../../../assets/webuse/travel-composition-with-blank-notebook-others-decorative-objects.webp";
+import bgIamge from "../../../assets/webuse/tabmap.webp";
 
 const HelloSection = ({
   data,
@@ -14,7 +14,7 @@ const HelloSection = ({
   const { title, desc, cta } = home;
 
   return (
-    <IBgImage img={bgIamge} opacity={1} height="80%" bottom="10%" top="auto">
+    <IBgImage img={bgIamge} opacity={1} height="90%" bottom="0%" top="auto">
       <Box
         component={Grid}
         container

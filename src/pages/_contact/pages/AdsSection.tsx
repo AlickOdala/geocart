@@ -7,7 +7,7 @@ import {
   ITextIcon,
   AdsCard,
 } from "../../../iui/i-material";
-import { Box } from "@mui/material";
+import { Box, Grid } from "@mui/material";
 import type { FormImputProps } from "../../../iui/i-material";
 import { useNavigate } from "react-router-dom";
 import contactBackground from "../../../assets/webuse/travel-set-with-magnifying-glass-map.webp";
@@ -78,7 +78,7 @@ const AdsSection = ({ dateset, handleContact }: AdsProps) => {
 
 
   return (
-    <ISection title="Our Contacts" disableGitter>
+    <ISection title="Our Contacts" disableGitter sx={{px:"0em !important"}}>
       <IBgImage
         img={contactBackground}
         parallax
@@ -103,14 +103,17 @@ const AdsSection = ({ dateset, handleContact }: AdsProps) => {
               <IText center style="title" smAlign="left">
                 You Can Contact Us Direct
               </IText>
-              <Box className="items-center flex">
+              <Box component={Grid} container spacing={2} className="items-center flex">
                 {handleContact.map((item: any, i: number) => {
                   const { icon, link, name } = item;
                   return (
-                    <IContactButton i={i} url={link}>
+                    <Box className="" component={Grid} size={4}>
+                      <IContactButton i={i} url={link}>
                       {icon}
                       {name}
                     </IContactButton>
+                    </Box>
+                    
                   );
                 })}
               </Box>

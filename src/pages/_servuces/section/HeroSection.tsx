@@ -14,7 +14,7 @@ const HeroSection = ({
   const { title, desc, cta } = home;
 
   return (
-    <IBgImage img={bgImage} opacity={1} height="50%">
+    <IBgImage img={bgImage} opacity={0.5} bottom={0} top={"auto"} height="90%">
       <Box
         component={Grid}
         container
