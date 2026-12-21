@@ -5,7 +5,7 @@ import {
   ISection,
   IText,
 } from "../../../iui/i-material";
-import bgImage from "../../../assets/manmap.webp";
+import bgImage from "../../../assets/webuse/manmap.webp";
 
 type GalleryImage = {
   id: string;

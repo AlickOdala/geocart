@@ -5,6 +5,7 @@ import type { FormImputProps } from "../../../iui/i-material";
 import { QuestionMark } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import type { FaqCategory } from "./ads";
+import faqBackground from "../../../assets/webuse/african-american-woman-with-checkpoint-symbol.webp";
 
 type HeroData = {
   title: string;
@@ -41,7 +42,7 @@ const Hero = ({ data }: { data: HeroData }) => {
 
   return (
     <Box className="py-[2em] px-[1em]">
-      <IBgImage>
+      <IBgImage img={faqBackground}>
         <Box className=" flex gap-[1em] items-center">
           <Box className=" aspect-[1/1] h-[4em]">
             <QuestionMark sx={{ fontSize: "4em" }} />

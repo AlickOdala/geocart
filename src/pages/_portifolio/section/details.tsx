@@ -9,7 +9,7 @@ import {
   IText,
   ITextIcon,
 } from "../../../iui/i-material";
-import bgImage from "../../../assets/manmap.webp";
+import bgImage from "../../../assets/webuse/manmap.webp";
 import GallerySection from "./Gallery";
 // Tighter spacing for text inside lists (IText adds py-2 by default)
 const tight = { className: "py-[0.2em]" };
@@ -289,7 +289,7 @@ const Hero = ({ dataset, ref, toView }: AboutProps) => {
             ))}
           </Box>
 
-          <ICard background="manmap.webp">
+          <ICard background={bgImage}>
             <Box className="">
               <IText style="title" fx={1.5}>
                 {"Online Lessions"}

@@ -1,6 +1,6 @@
 import { IBgImage, IText, ITextIcon, ICard } from "../../../iui/i-material";
 import { Box, Grid } from "@mui/material";
-import bgimage from "../../../assets/tabmap.webp"
+import bgimage from "../../../assets/webuse/tabmap.webp";
 
 
 const Hero = ({

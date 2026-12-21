@@ -10,6 +10,7 @@ import {
 import { Box } from "@mui/material";
 import type { FormImputProps } from "../../../iui/i-material";
 import { useNavigate } from "react-router-dom";
+import contactBackground from "../../../assets/webuse/travel-set-with-magnifying-glass-map.webp";
 
 type contactsTypes = {
   name: string;
@@ -78,7 +79,13 @@ const AdsSection = ({ dateset, handleContact }: AdsProps) => {
 
   return (
     <ISection title="Our Contacts" disableGitter>
-      <IBgImage parallax blur={2} opacity={0.5} height="100%">
+      <IBgImage
+        img={contactBackground}
+        parallax
+        blur={2}
+        opacity={0.5}
+        height="100%"
+      >
         <Box className="flex flex-col gap-[3em] px-[1em] pt-[1px]">
           <Box className=" flex flex-col gap-[2em]">
             <IText style="title" center smAlign="left">

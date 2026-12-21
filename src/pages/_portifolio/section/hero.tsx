@@ -1,6 +1,6 @@
 import { IBgImage, IText, ITextIcon, ICard } from "../../../iui/i-material";
 import { Box, Grid } from "@mui/material";
-import bgimage from "../../../assets/pcmap.webp"
+import bgimage from "../../../assets/webuse/pcmap.webp";
 const HeroSection = ({
   data,
   setView,

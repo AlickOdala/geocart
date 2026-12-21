@@ -21,6 +21,7 @@ import { motion } from "framer-motion";
 import Lightbox from "yet-another-react-lightbox";
 import Zoom from "yet-another-react-lightbox/plugins/zoom";
 import "yet-another-react-lightbox/styles.css";
+import pcmap from "../assets/webuse/pcmap.webp";
 import type {
   ButtonProps,
   IconButtonProps,
@@ -402,7 +403,7 @@ export const IImage = ({
   const [loaded, setLoaded] = useState(false); // false = show the skeleton
   const [index, setIndex] = useState(-1); // -1 = lightbox closed
 
-  const picture = src || "/pcmap.webp";
+  const picture = src || pcmap;
 
   // With a `srcset` the lightbox can swipe through all of them.
   // Without one it shows just this picture.
@@ -543,7 +544,7 @@ export const IBgImage = ({
     content: '""',
     position: "absolute",
     zIndex: -1,
-    backgroundImage: `url(${img || "/pcmap.webp"})`,
+    backgroundImage: `url(${img || pcmap})`,
     backgroundSize: "cover",
     backgroundRepeat: "no-repeat",
     // "fixed" pins the picture to the screen, so the page scrolls over it

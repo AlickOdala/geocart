@@ -84,7 +84,7 @@ const Footer = ({ dataset }: { dataset: any }) => {
     >
       <Grid container className="h-full" spacing={2}>
         <Grid className="" size={{ xs: 12, sm: 6 }}>
-          <Geocart />
+          <Geocart showName />
           <Box className="">
             <ICard sx={{ px: { xs: 1, sm: 2 } }}>
               <Stack

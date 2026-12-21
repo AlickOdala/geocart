@@ -11,6 +11,7 @@ import {
 import type { FormImputProps } from "../../iui/i-material";
 import { Grid, Box } from "@mui/material";
 import { ArrowForward, CheckCircle } from "@mui/icons-material";
+import tabmap from "../../assets/webuse/tabmap.webp";
 
 //=================================================================================
 //Props & Ttypes
@@ -296,8 +297,8 @@ const Links = ({ otherPages }: { otherPages: OtherPages }) => {
   const navigate = useNavigate();
 
   return (
-    <ICard sx={{ mx: "1em", height: "60dvh" }} className="items-center" background="tabmap.webp">
-      <IBgImage bottom={0} bgPosition="center top">
+    <ICard sx={{ mx: "1em", height: "60dvh" }} className="items-center" background={tabmap}>
+      <IBgImage img={tabmap} bottom={0} bgPosition="center top">
         <Box className=" red h-full">
           <Box
             component={Grid}

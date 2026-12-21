@@ -13,8 +13,8 @@ import malingunde from "../assets/sample/Malingunde.webp";
 import merningsFinal from "../assets/sample/Mernings_final.webp";
 import nkhomaTopography from "../assets/sample/Nkhoma_Topography.webp";
 import shaloBundaFarm from "../assets/sample/ShaloBundaFarm.webp";
-import manmap from "../assets/manmap.webp";
-import pcmap from "../assets/pcmap.webp";
+import manmap from "../assets/webuse/manmap.webp";
+import pcmap from "../assets/webuse/pcmap.webp";
 import firstCourser from "../assets/sample/geocart-short-course.webp";
 
 //==========================================================================

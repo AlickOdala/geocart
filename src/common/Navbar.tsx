@@ -160,7 +160,7 @@ const Navbar = ({
                 </Typography>
               </IIcon>
 
-              <Geocart />
+              <Geocart showName hideNameOnMobile />
             </Stack>
             <Stack
               className=" h-[2.8rem] xs:max-w-[70%] items-right pr-2 context-border"

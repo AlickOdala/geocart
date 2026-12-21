@@ -10,7 +10,7 @@ import {
 } from "@mui/icons-material";
 import { useNavigate, useOutletContext } from "react-router-dom";
 import { IText, ITextIcon } from "../../../iui/i-material";
-import pcmap from "../../../assets/pcmap.webp";
+import pcmap from "../../../assets/webuse/pcmap.webp";
 
 
 type Service = { title: string; desc: string; cover: string };
@@ -359,7 +359,7 @@ const SnapService = ({ id }: { id: string }) => {
               <Box sx={{ position: "relative", height: "12em" }}>
                 <Box
                   component="img"
-                  src={img || "/pcmap.webp"}
+                  src={img || pcmap}
                   alt={title}
                   loading="lazy"
                   sx={{

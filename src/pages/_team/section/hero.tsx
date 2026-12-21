@@ -1,10 +1,11 @@
 ;
 import { Box } from "@mui/material";
 import { IBgImage, ICard, IText } from "../../../iui/i-material";
+import teamBackground from "../../../assets/webuse/active-lifestyle-travel-tourism-cheerful-fashionable-young-dark-skinned-traveler-with-backpack-holding-map-feeling-excited-about-road-trip-mountain-area-standing-nature-surroundings.webp";
 
 const HeroSection = () => {
   return (
-    <IBgImage>
+    <IBgImage img={teamBackground}>
       <Box
         className=" pt-[8em] px-[2em] flex flex-col justify-between"
         sx={{ minHeight: { xs: "90dvh" } }}

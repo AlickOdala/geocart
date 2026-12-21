@@ -4,7 +4,7 @@ import { useNavigate, useOutletContext } from "react-router-dom";
 import { Insights, Map, Public, School } from "@mui/icons-material";
 import { Box, Grid } from "@mui/material";
 
-import bgimage from "../../../assets/pcmap.webp";
+import bgimage from "../../../assets/webuse/african-american-woman-with-checkpoint-symbol.webp";
 type Welcome = {
   heading: string;
   subhead: string;
@@ -35,7 +35,13 @@ const HelloPage = () => {
   ];
 
   return (
-    <IBgImage img={bgimage} blur={0.5} sx={{ pb: { sm: "2em" } }}>
+    <IBgImage
+      img={bgimage}
+      blur={0.2}
+      sx={{ pb: { sm: "2em" } }}
+      opacity={0.9}
+      height="90%"
+    >
       <Box className=" red" sx={{ height: "92dvh" }}>
         <Box
           component={Grid}
@@ -51,17 +57,17 @@ const HelloPage = () => {
             sx={{ minHeight: { xs: "60dvh" } }}
           >
             <Box className="red">
-              <IText style="title" fx={1.5}>
+              <IText style="title" fx={2} color="secondary.main">
                 Welcome!
               </IText>
-              <IText style="caption" fx={1.5}>
+              <IText style="caption" fx={1.5} color="secondary.main">
                 To GeoCart Spatial Solutions, Feel Free!.
               </IText>
             </Box>
             <ICard
               className="gap-[1em] flex flex-col "
               sx={{
-                background: "transparent",
+                //background: "transparent",
                 border: "1px solid primary.main",
               }}
             >

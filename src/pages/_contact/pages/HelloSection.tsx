@@ -1,6 +1,6 @@
 import { IBgImage, ICard, IText, ITextIcon } from "../../../iui/i-material";
 import { Box, Grid } from "@mui/material";
-import bgIamge from "../../../assets/manmap.webp";
+import bgIamge from "../../../assets/webuse/travel-composition-with-blank-notebook-others-decorative-objects.webp";
 
 const HelloSection = ({
   data,

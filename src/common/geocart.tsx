@@ -57,42 +57,65 @@ export const GeocartBrand = ({ size = "normal" }: { size?: "normal" | "large" })
   </Box>
 );
 
-type textProps = IconButtonProps & {
+type TextProps = IconButtonProps & {
   xs?: number;
   sm?: number;
+  showName?: boolean;
+  hideNameOnMobile?: boolean;
 };
 
-const Geocart = ({ xs = 1, sm = 1.3, ...props }: textProps) => {
+const Geocart = ({
+  xs = 1,
+  sm = 1.3,
+  showName = false,
+  hideNameOnMobile = false,
+  ...props
+}: TextProps) => {
   const navigate = useNavigate();
-  const sx = {
-    geo: {
-      fontSize: { xs: `${xs}em`, sm: `${sm}em` },
-      fontWeight: "bolder",
-      letterSpacing: "-0.02em",
-      TextAlign: "center",
-      color: "secondary.main",
-      display: { xs: "none", sm: "block" },
-    },
-    cart: {
-      fontSize: { xs: `${xs}em`, sm: `${sm}em` },
-      fontWeight: "bolder",
-      letterSpacing: "-0.02em",
-      TextAlign: "center",
-      color: "primary.main",
-      display: { xs: "none", sm: "block" },
-    },
-  };
+
   return (
     <IconButton
       {...props}
+      aria-label="GeoCart home"
       onClick={() => navigate("/")}
-      className="border-sm h-[1.6em] aspect-[1/1] text-lg"
+      className={`items-center gap-[0.5em] text-lg ${props.className ?? ""}`}
+      sx={[
+        { minWidth: 0, p: 0.5 },
+        ...(Array.isArray(props.sx) ? props.sx : props.sx ? [props.sx] : []),
+      ]}
     >
-      <Box className="h-[32px] aspect-[1/1] mr-[0.5em]" component="img" src={logo} />
-
-        <Typography sx={sx.geo}>Geo</Typography>
-      <Typography sx={sx.cart}>Cart</Typography>
-      
+      <Box
+        component="img"
+        src={logo}
+        alt=""
+        sx={{
+          width: { xs: 32, sm: 36 },
+          height: { xs: 32, sm: 36 },
+          aspectRatio: "1 / 1",
+          objectFit: "contain",
+          flexShrink: 0,
+        }}
+      />
+      {showName && (
+        <Typography
+          component="span"
+          sx={{
+            display: hideNameOnMobile
+              ? { xs: "none", sm: "inline-flex" }
+              : "inline-flex",
+            fontSize: { xs: `${xs}em`, sm: `${sm}em` },
+            fontWeight: "bolder",
+            letterSpacing: "-0.02em",
+            color: "secondary.main",
+            whiteSpace: "nowrap",
+          }}
+        >
+          Geo
+          <Box component="span" sx={{ color: "primary.main" }}>
+            Cart
+          </Box>
+        </Typography>
+      )}
     </IconButton>
   );
 };
