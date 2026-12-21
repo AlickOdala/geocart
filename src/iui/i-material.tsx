@@ -1305,7 +1305,6 @@ const GalleryViewerCard = ({
         src={item.src}
         i={index}
         srcset={srcset}
-        disableClick
         alt={item.title}
       />
       <IText bold fx={1} props={tight}>
