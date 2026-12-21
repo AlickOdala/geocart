@@ -3,6 +3,7 @@ import {
   Alert,
   Box,
   Button,
+  Collapse,
   Grid,
   IconButton,
   Snackbar,
@@ -937,7 +938,7 @@ export const IContactButton = ({
           delay: 0.3,
         }}
         viewport={{ once: true }}
-        style={{  width: "" }}
+        style={{ width: "" }}
         className=""
       >
         <Box
@@ -1268,35 +1269,89 @@ export const AdsCard = ({ list, basePath = "/service" }: ItemsProps) => {
   );
 };
 
-export const IGalleryViewer = ({ srcset }: Record<string, unknown>) => {
+type GalleryViewerItem = {
+  id: string;
+  title: string;
+  src: string;
+  desc?: string;
+  service?: string;
+};
+
+const GalleryViewerCard = ({
+  item,
+  index,
+  srcset,
+}: {
+  item: GalleryViewerItem;
+  index: number;
+  srcset: GalleryViewerItem[];
+}) => {
+  const [expanded, setExpanded] = useState(false);
+
+  return (
+    <ImageListItem
+      sx={{
+        width: "100%",
+        borderRadius: "1em",
+        overflow: "hidden",
+        marginBottom: "1em !important",
+        position: "relative",
+        p: 1.5,
+        boxShadow: 2,
+      }}
+    >
+      <IImage
+        src={item.src}
+        i={index}
+        srcset={srcset}
+        disableClick
+        alt={item.title}
+      />
+      <IText bold fx={1} props={tight}>
+        {item.title}
+      </IText>
+      {item.service && (
+        <IText fx={0.75} color="primary.main" props={tight}>
+          {item.service}
+        </IText>
+      )}
+      {item.desc && (
+        <>
+          <Button
+            size="small"
+            onClick={() => setExpanded((open) => !open)}
+            aria-expanded={expanded}
+            sx={{ alignSelf: "flex-start", px: 0 }}
+          >
+            {expanded ? "Hide details" : "Show details"}
+          </Button>
+          <Collapse in={expanded}>
+            <IText fx={0.8} color="text.primary" props={tight}>
+              {item.desc}
+            </IText>
+          </Collapse>
+        </>
+      )}
+    </ImageListItem>
+  );
+};
+
+export const IGalleryViewer = ({ srcset }: { srcset: GalleryViewerItem[] }) => {
   const theme: Theme = useTheme();
   const xs = useMediaQuery(theme.breakpoints.only("xs"), { noSsr: true });
   const sm = useMediaQuery(theme.breakpoints.only("sm"), { noSsr: true });
   const isMd = useMediaQuery(theme.breakpoints.up("md"), { noSsr: true });
-  const [image, setImage] = useState(srcset);
-  const cols = xs ? 2 : sm ? 3 : 4;
   const [page, setPage] = useState(1);
-  const perPage = 10;
-
-  //useEffect(() => {
-  // if (image && image.length <= 0) {
-  //    const initialLoad = RandomPick(srcset, 10);
-  //    setImage(initialLoad);
-  // }
-  //}, [image]);
-
-  useEffect(() => {
-    const start = (page - 1) * perPage;
-    const paginatedImage = srcset.slice(start, start + perPage);
-    setImage(paginatedImage);
-  }, [page]);
+  const perPage = 3;
+  const start = (page - 1) * perPage;
+  const images = srcset.slice(start, start + perPage);
 
   return (
     <Box className="" sx={{ pb: 4 }}>
       <ImageList
         variant={isMd ? "standard" : "masonry"}
         gap={10}
-        cols={xs ? 1 : sm ? 2 : isMd && 2}
+        cols={xs ? 1 : sm ? 2 : 3}
         //rowHeight={isMd ? 300 : undefined}
         sx={{
           height: "auto !important",
@@ -1307,40 +1362,14 @@ export const IGalleryViewer = ({ srcset }: Record<string, unknown>) => {
           rowGap: "1em",
         }}
       >
-        {image.map((c, i) => {
-          const photo = Object.values(c).includes("webp");
-          const check = Object.values(c).filter((ext) => ext.includes("webp"));
-
-          return (
-            <ImageListItem
-              sx={{
-                width: "100%",
-                borderRadius: "1em",
-                overflow: "hidden",
-                marginBottom: "1em !important",
-                position: "relative",
-              }}
-            >
-              <IImage
-                src={c.src}
-                i={i}
-                position={"absolute"}
-                srcset={srcset}
-                disableClick
-              />
-              {c.service && (
-                <IText fx={0.8} color="primary.main" props={tight}>
-                  {c.service}
-                </IText>
-              )}
-              {c.desc! && (
-                <IText fx={0.8} color="text.secondary" props={tight}>
-                  {c.desc}
-                </IText>
-              )}
-            </ImageListItem>
-          );
-        })}
+        {images.map((item, index) => (
+          <GalleryViewerCard
+            key={item.id}
+            item={item}
+            index={start + index}
+            srcset={srcset}
+          />
+        ))}
       </ImageList>
       <Box className="">
         <Pagination

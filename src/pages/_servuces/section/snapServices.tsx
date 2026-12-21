@@ -177,6 +177,7 @@ const SnapService = ({ id }: { id?: string }) => {
                   <ITextIcon
                     disableStyle
                     textcolor="primary.light"
+                    // Pass the title so ServiceDetail can scroll to this service.
                     onClick={() =>
                       navigate(`/service/${encodeURIComponent(title)}`)
                     }
@@ -429,7 +430,10 @@ const SnapService = ({ id }: { id: string }) => {
                   <ITextIcon
                     disableStyle
                     textcolor="primary.light"
-                    onClick={() => navigate(`/service/${title}`)}
+                    // Pass the title so ServiceDetail can scroll to this service.
+                    onClick={() =>
+                      navigate(`/service/${encodeURIComponent(title)}`)
+                    }
                   >
                     Learn more
                     <ArrowForward fontSize="small" />

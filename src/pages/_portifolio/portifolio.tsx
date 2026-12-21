@@ -20,8 +20,7 @@ const Portifolio = ({ ads }: PortifolioProps) => {
   // a project id, e.g. "study-area-maps-for-researchers"
   const { id } = useParams<{ id: string }>();
 
-  // The stand-alone Our Work section: title, intro, home, projects, images
-  const work = pages.our_work;
+  const work = pages.sections.our_work.home;
 
   const hundleView = () => {
     viewRef.current?.scrollIntoView({ behavior: "smooth" });

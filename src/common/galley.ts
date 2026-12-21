@@ -32,65 +32,70 @@ import samuel from "../assets/team/samu.webp";
 import tikondwere from "../assets/team/tiko.webp";
 
 const sampleGallery: GalleryImage[] = [
-  { id: "adoption", title: "Adoption", src: adoption, desc: "", service: "" },
+  {
+    id: "adoption",
+    title: "Adoption",
+    src: adoption,
+    desc: "A thematic map analyzing climate-smart agricultural adoption across six districts in Malawi (Balaka, Dedza, Kasungu, Mangochi, Mzimba, and Zomba), built from household survey data. Pie charts at each district centroid break down adoption into four categories while the choropleth fill highlights the percentage of joint adoption by district. Produced in QGIS using diagram-based symbology to combine district-level aggregates with proportional visual comparison in a single view.",
+    service: "Geospatial Analysis",
+  },
   {
     id: "dr-mphande",
     title: "Dr Mphande",
     src: drMphande,
-    desc: "",
-    service: "",
+    desc: "Turbidity Index Analysis — Lilongwe River, Kamuzu Dam Section A remote sensing analysis mapping water turbidity along the Lilongwe River at the Kamuzu Dam section, extending toward Dzalanyama Forest Reserve. Turbidity index values were derived from Sentinel-2 imagery (median composite, Jan 2024 – Dec 2025) using green, red, and near-infrared bands to detect suspended sediment concentration — higher values indicate more turbid water. Processing was carried out in Google Earth Engine, with final cartographic styling and layout completed in QGIS",
+    service: "Remote Sensing",
   },
   {
     id: "fikira-geo",
     title: "Fikira Geo",
     src: fikiraGeo,
     desc: "",
-    service: "",
+    service: "Cartography",
   },
-  { id: "kelz", title: "KELZ", src: kelz, desc: "", service: "" },
-  { id: "khexy", title: "Khexy", src: khexy, desc: "", service: "" },
-  { id: "king", title: "King1", src: king, desc: "", service: "" },
+  { id: "kelz", title: "KELZ", src: kelz, desc: "", service: "Cartography" },
+  {
+    id: "khexy",
+    title: "Khexy",
+    src: khexy,
+    desc: "Land cover change map of Chongoni Forest Reserve, Malawi, comparing 2016 and 2024 — showing measurable tree cover loss over the period.",
+    service: "Cartography",
+  },
+  { id: "king", title: "King1", src: king, desc: "", service: "Cartography" },
   {
     id: "malingunde",
     title: "Malingunde",
     src: malingunde,
     desc: "",
-    service: "",
+    service: "Geospatial Analysis",
   },
   {
     id: "mernings-final",
     title: "Mernings Final",
     src: merningsFinal,
-    desc: "",
-    service: "",
+    desc: "Dual-panel locator map showing Malawi’s position in Africa and six study districts, built for academic/research publication use.",
+    service: "Cartography",
   },
   {
     id: "nkhoma-topography",
     title: "Nkhoma Topography",
     src: nkhomaTopography,
     desc: "",
-    service: "",
+    service: "Geospatial Analysis",
   },
   {
     id: "shalo-bunda-farm",
     title: "Shalo Bunda Farm",
     src: shaloBundaFarm,
     desc: "",
-    service: "",
-  },
-  {
-    id: "shalo-bunda-farm",
-    title: "Shalo Bunda Farm",
-    src: shaloBundaFarm,
-    desc: "",
-    service: "",
+    service: "Geospatial Analysis",
   },
   {
     id: "first-traing",
     title: "Bigginers Course",
     src: firstCourser,
     desc: "",
-    service: "",
+    service: "GIS Training and Capacity Building",
   },
 ];
 
@@ -119,6 +124,10 @@ export const galleryData = {
   ...data,
   pages: {
     ...data.pages,
+    gallery: {
+      ...data.pages.gallery,
+      images: gallery,
+    },
     services: data.pages.services.map((service) => {
       const serviceImages = {
         "Geospatial Analysis": [malingunde, nkhomaTopography, shaloBundaFarm],
@@ -131,7 +140,7 @@ export const galleryData = {
           id: `${service.title}-${imageIndex}`,
           title: service.title,
           src,
-          desc: "",
+          desc: service.desc,
           service: service.title,
         }),
       );
@@ -144,12 +153,16 @@ export const galleryData = {
     }),
 
     our_work: data.pages.our_work.map((work, index) => {
-      const projectImages = [[firstCourser], [], [drMphande, merningsFinal, adoption]];
+      const projectImages = [
+        [firstCourser],
+        [],
+        [drMphande, merningsFinal, adoption],
+      ];
       const img = (projectImages[index] ?? []).map((src, imageIndex) => ({
         id: `${work.title}-${imageIndex}`,
         title: work.title,
         src,
-        desc: "",
+        desc: work.desc,
         service: "",
       }));
 
@@ -182,5 +195,4 @@ if (import.meta.env.DEV) {
 }
 
 
-console.log("galley", galleryData)
 export const lazyImg = { loading: "lazy", decoding: "async" } as const;

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   IForm,
   IImage,
@@ -77,21 +77,26 @@ const scrollToId = (id: string) =>
   });
 
 const ServiceSection = ({ services, contacts, ref }: ServiceProps) => {
-  const { itemName } = useParams();
+  const { id } = useParams();
 
   const formRef = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState("");
-  const paramRef = useParams<HTMLDivElement>(null);
-  //const { toView, setToView } = useState("");
+  // Service links put the title in the route; map each title to its section ref.
+  const serviceRefs = useRef(new Map<string, HTMLDivElement>());
 
-  const hundleParam = () => {
-    //if (name == itemName) {
+  useEffect(() => {
+    if (!id) return;
 
-    paramRef.current?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-  };
+    // Let the animated service sections mount before scrolling to the target.
+    const timeout = window.setTimeout(() => {
+      serviceRefs.current.get(id)?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 200);
+
+    return () => window.clearTimeout(timeout);
+  }, [id]);
 
   // "Request this service" -> remember the service, then jump to the form
   const requestService = (label: string) => {
@@ -140,10 +145,12 @@ const ServiceSection = ({ services, contacts, ref }: ServiceProps) => {
               const flipped = i % 2 === 1;
               return (
                 <Box
-                  ref={paramRef}
+                  ref={(element: HTMLDivElement | null) => {
+                    if (element) serviceRefs.current.set(title, element);
+                    else serviceRefs.current.delete(title);
+                  }}
                   key={title}
                   id={`${title}-${i}`}
-                  onChange={() => hundleParam(title)}
                   component={motion.div}
                   initial={{ y: 40, opacity: 0 }}
                   whileInView={{ y: 0, opacity: 1 }}

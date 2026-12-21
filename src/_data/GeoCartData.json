@@ -124,7 +124,6 @@
     "services": [
       {
         "title": "Geospatial Analysis",
-        "img": "/sample/Malingunde.webp",
         "desc": "We analyse spatial data to answer real questions and support evidence-based decisions. Our work includes:",
         "points": [
           {
@@ -163,19 +162,16 @@
       },
       {
         "title": "Cartography",
-        "img": "/sample/Fikira Geo.png",
         "desc": "We design clear, accurate and visually engaging maps for reports, publications, proposals and presentations. Each map follows sound cartographic principles and is formatted to the standard your audience expects.",
         "points": []
       },
       {
         "title": "GIS Training and Capacity Building",
-        "img": "",
         "desc": "We deliver structured courses and workshops for organisations, institutions and groups. Training is practical and hands-on, and it is tailored to the participants' background and the tools they will use.",
         "points": []
       },
       {
         "title": "Individualised GIS Coaching",
-        "img": "",
         "desc": "We offer one-on-one coaching shaped around your specific needs. It suits students, researchers and professionals who want focused support on a particular project or software.",
         "points": []
       }
@@ -195,6 +191,10 @@
         "details": "We have produced over 25 study area maps for researchers, for use in theses, articles and technical reports. Each map is designed to a clear, publication-ready standard."
       }
     ],
+    "gallery": {
+      "title": "GeoCart Project Gallery",
+      "desc": "Explore maps, research outputs and training projects that show how we turn spatial data into clear, decision-ready visuals."
+    },
     "why_choose_us": [
       {
         "title": "Publication-standard maps",
@@ -228,7 +228,6 @@
     "team": [
       {
         "name": "Gabriel Ngwira",
-        "img": "/team/gab.webp",
         "role": "Managing Director and Lead Geospatial Analyst",
         "skills": ["Geospatial analysis", "Cartography", "GIS training"],
         "education": [
@@ -243,7 +242,6 @@
       },
       {
         "name": "Samuel Lymon",
-        "img": "/team/samu.webp",
         "role": "Operations and Marketing Coordinator and Geospatial Analyst",
         "skills": [
           "Weighted overlay analysis",
@@ -262,7 +260,6 @@
       },
       {
         "name": "Tikondwere Chilinde",
-        "img": "/team/tiko.webp",
         "role": "Treasurer and Geospatial Analyst",
         "skills": [
           "GIS",
@@ -301,12 +298,12 @@
       },
       {
         "name": "Facebook",
-        "link": "https://www.facebook.com/search/top?q=GeoCart%20Spatial%20Solutions",
+        "link": "https://www.facebook.com/profile.php?id=61585187415847",
         "contact": "GeoCart Spatial Solutions"
       },
       {
         "name": "LinkedIn",
-        "link": "https://www.linkedin.com/search/results/companies/?keywords=GeoCart%20Spatial%20Solutions",
+        "link": "https://www.linkedin.com/company/geocart-spatial-solutions/",
         "contact": "GeoCart Spatial Solutions"
       }
     ],

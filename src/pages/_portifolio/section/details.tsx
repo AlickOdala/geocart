@@ -4,13 +4,13 @@ import { Notifications } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import {
   ICard,
-  IGalleryViewer,
   IImage,
   ISection,
   IText,
   ITextIcon,
 } from "../../../iui/i-material";
 import bgImage from "../../../assets/manmap.webp";
+import GallerySection from "./Gallery";
 // Tighter spacing for text inside lists (IText adds py-2 by default)
 const tight = { className: "py-[0.2em]" };
 
@@ -29,10 +29,7 @@ const Details = ({ dataset, toView }: DetailsProps) => {
   }));
 
   console.log("projects", dataset);
-  const images = projects.flatMap((work) => work.img);
-
-  // The pictures of the whole gallery, for the lightbox to swipe through
-  const allSlides = images.map((m) => ({ src: m.src }));
+  const { title: galleryTitle, desc: galleryDesc, images } = dataset.gallery;
 
   // FIX: a link like /portifolio/study-area-maps-for-researchers scrolls to
   // that project. (The old code shared one ref between all projects, so it
@@ -48,109 +45,107 @@ const Details = ({ dataset, toView }: DetailsProps) => {
   }, [toView]);
 
   return (
-    <ISection>
-      <Box className="">
-        <IText style="title" fx={1.5}>
-          {title}
-        </IText>
-        <IText>{intro}</IText>
-      </Box>
-
-      <Box className=" m-[auto] " sx={{ width: { xs: "auto", sm: "80%" } }}>
-        {/* ---------- Projects ---------- */}
-        <Box className=" flex flex-col gap-[2em]">
-          {projects.map((w) => {
-            const slides = w.img.map((m) => ({ src: m.src }));
-            const active = w.title === toView;
-
-            return (
-              <ICard
-                key={w.id}
-                sx={{
-                  bgcolor: "transparent",
-                  border: "1px solid",
-                  borderColor: active ? "primary.main" : "transparent",
-                }}
-              >
-                <Box
-                  id={w.title}
-                  className="flex flex-col gap-[0.4em]"
-                  sx={{ scrollMarginTop: "1em" }}
-                >
-                  <IText
-                    bold
-                    fx={1.5}
-                    fm={2.5}
-                    props={tight}
-                    center
-                    smAlign="left"
-                    color="primary.main"
-                  >
-                    {w.title}
-                  </IText>
-
-                  {w.date && (
-                    <IText fx={0.85} color="text.secondary" props={tight}>
-                      {w.date}
-                    </IText>
-                  )}
-                  {w.img.length > 0 && (
-                    <Grid container spacing={2} sx={{ pt: "0.5em" }}>
-                      {w.img.map((m, i) => (
-                        <Grid key={m.id} size={{ xs: 12, sm: 4 }}>
-                          <IImage
-                            src={m.src}
-                            srcset={slides}
-                            i={i}
-                            alt={m.title}
-                          />
-                        </Grid>
-                      ))}
-                    </Grid>
-                  )}
-                  <IText center smAlign="left">
-                    {w.desc}
-                  </IText>
-                </Box>
-              </ICard>
-            );
-          })}
-        </Box>
-
-        {/* ---------- All the pictures ---------- */}
-        <Box className="flex flex-col gap-[1em] pt-[3em]">
+    <>
+      <ISection>
+        <Box className="">
           <IText style="title" fx={1.5}>
-            Gallery
+            {title}
           </IText>
-          <IGalleryViewer srcset={images} />
+          <IText>{intro}</IText>
         </Box>
 
-        {/* ---------- Online lessons ---------- */}
-        <ICard background={bgImage}>
-          <Box className="">
-            <IText style="title" fx={1.5}>
-              Online Lessons
-            </IText>
+        <Box className=" m-[auto] " sx={{ width: { xs: "auto", sm: "80%" } }}>
+          <Box className=" flex flex-col gap-[2em]">
+            {projects.map((w) => {
+              const slides = w.img.map((m) => ({ src: m.src }));
+              const active = w.title === toView;
+
+              return (
+                <ICard
+                  key={w.id}
+                  sx={{
+                    bgcolor: "transparent",
+                    border: "1px solid",
+                    borderColor: active ? "primary.main" : "transparent",
+                  }}
+                >
+                  <Box
+                    id={w.title}
+                    className="flex flex-col gap-[0.4em]"
+                    sx={{ scrollMarginTop: "1em" }}
+                  >
+                    <IText
+                      bold
+                      fx={1.5}
+                      fm={2.5}
+                      props={tight}
+                      center
+                      smAlign="left"
+                      color="primary.main"
+                    >
+                      {w.title}
+                    </IText>
+
+                    {w.date && (
+                      <IText fx={0.85} color="text.secondary" props={tight}>
+                        {w.date}
+                      </IText>
+                    )}
+                    {w.img.length > 0 && (
+                      <Grid container spacing={2} sx={{ pt: "0.5em" }}>
+                        {w.img.map((m, i) => (
+                          <Grid key={m.id} size={{ xs: 12, sm: 4 }}>
+                            <IImage
+                              src={m.src}
+                              srcset={slides}
+                              i={i}
+                              alt={m.title}
+                            />
+                          </Grid>
+                        ))}
+                      </Grid>
+                    )}
+                    <IText center smAlign="left">
+                      {w.desc}
+                    </IText>
+                  </Box>
+                </ICard>
+              );
+            })}
           </Box>
-          <IText>Feel Free To Join Our Online classes!</IText>
-          <ITextIcon disableStyle textcolor="primary.main" bolder>
-            <Notifications color="primary" />
-            Not Yet Available!
-          </ITextIcon>
-        </ICard>
-
-        <Box className=" py-[3em]">
-          <ITextIcon
-            disableStyle
-            textcolor="primary.main"
-            bolder
-            onClick={() => navigate("/contact")}
-          >
-            Contact Us
-          </ITextIcon>
         </Box>
-      </Box>
-    </ISection>
+      </ISection>
+
+      <GallerySection title={galleryTitle} desc={galleryDesc} images={images} />
+
+      <ISection>
+        <Box className=" m-[auto] " sx={{ width: { xs: "auto", sm: "80%" } }}>
+          <ICard background={bgImage}>
+            <Box className="">
+              <IText style="title" fx={1.5}>
+                Online Lessons
+              </IText>
+            </Box>
+            <IText>Feel Free To Join Our Online classes!</IText>
+            <ITextIcon disableStyle textcolor="primary.main" bolder>
+              <Notifications color="primary" />
+              Not Yet Available!
+            </ITextIcon>
+          </ICard>
+
+          <Box className=" py-[3em]">
+            <ITextIcon
+              disableStyle
+              textcolor="primary.main"
+              bolder
+              onClick={() => navigate("/contact")}
+            >
+              Contact Us
+            </ITextIcon>
+          </Box>
+        </Box>
+      </ISection>
+    </>
   );
 };
 
