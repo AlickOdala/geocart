@@ -8,11 +8,11 @@ interface LoadingProps {
 const Loading = ({ message = "Getting things ready" }: LoadingProps) => (
   <Dialog open fullScreen>
     <Box
-      fullScreen
+      
       role="status"
       aria-live="polite"
       aria-label={message}
-      className="dbg"
+      className=""
       sx={{
         alignItems: "center",
         background:
