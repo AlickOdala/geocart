@@ -11,6 +11,7 @@ const ContactPage = lazy(() => import("./pages/_contact/Contact"));
 const PortifolioPage = lazy(() => import("./pages/_portifolio/portifolio"));
 const TeamPage = lazy(() => import("./pages/_team/team"));
 const RenderPage = lazy(() => import("./pages/_sections/randomPages"));
+const Loading = lazy (()=>import("./loading"))
 
 export const views = createBrowserRouter([
   {
@@ -32,6 +33,7 @@ export const views = createBrowserRouter([
       { path: "/team/:id", element: <TeamPage /> },
       { path: "/render/:id", element: <RenderPage /> },
       { path: "about/render/:id", element: <RenderPage /> },
+      {path:"/loading", element:<Loading/>}
     ],
   },
 ]);

@@ -135,8 +135,7 @@ const DetailSection = ({ formImput, contact, ref }: DetailProps) => {
         <>
           <IText style="title">Send to US Direct</IText>
           <IText>
-            Fill the form to send us request or contact us direct thrrough on of
-            our contacts.
+            Fill in to get in touch with us!
           </IText>
           <IForm formInput={formImput} />
 
@@ -148,7 +147,22 @@ const DetailSection = ({ formImput, contact, ref }: DetailProps) => {
                 </ICard>
               </Grid>
               <Grid size={{ xs: 12, sm: 6 }}>
-                <IText>
+                <IText>Cartography
+                Cartography
+                
+                We design clear, accurate and visually engaging maps for reports, publications, propo...
+                
+                GIS Training and Capacity Building
+                GIS Training and Capacity Building
+                
+                We deliver structured courses and workshops for organisations, institutions and group...
+                
+                Individualised GIS Coaching
+                Individualised GIS Coaching
+                
+                We offer one-on-one coaching shaped around your specific needs. It suits students, re...
+                
+                
                   For More Information contact Our Support team, and find more
                   about our Team, Policy and FAQs.
                 </IText>
